@@ -159,6 +159,73 @@ footer a:hover{color:var(--ink)}
     <div class="grid" id="grid"></div>
   </section>
 </div>
+<style>
+.quote{background:var(--dark);color:#fff;margin-top:24px;scroll-margin-top:0}
+.quote .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(28px,5vw,72px);padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(48px,7vw,96px);align-items:start}
+.quote .kicker{margin-bottom:14px}
+.quote h2{font:800 clamp(34px,5vw,60px)/1 Archivo,sans-serif;letter-spacing:-.02em;text-wrap:balance;max-width:14ch}
+.quote .lead{color:#cfccc4;font-size:17px;margin:18px 0 28px;max-width:52ch}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.svc div{border:1px solid #2a2a2a;border-radius:12px;padding:16px 18px}
+.svc b{display:flex;gap:10px;align-items:center;font:700 16px Archivo,sans-serif}
+.svc b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--y);flex:none}
+.svc span{display:block;color:#a9a6a0;font-size:14px;margin-top:6px}
+.qcard{background:var(--bg);color:var(--ink);border-radius:16px;padding:26px 24px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.qcard h3{font:700 22px/1.2 Archivo,sans-serif;margin-bottom:4px}
+.qcard p{color:var(--mute);font-size:14px}
+.qcard .lbl{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+.qcard input:not([type=checkbox]),.qcard textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:16px Inter,sans-serif;background:#fff;color:var(--ink)}
+.qcard input:not([type=checkbox]){height:48px}
+.qcard textarea{min-height:96px;resize:vertical}
+.qcard input:focus,.qcard textarea:focus{outline:2px solid var(--y);border-color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;display:inline-flex}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:500;font-size:14px;cursor:pointer;transition:background .2s,border-color .2s}
+.chips input:checked+span{background:var(--y);border-color:var(--y)}
+.chips input:focus-visible+span{outline:2px solid var(--ink)}
+.qcard .btn{width:100%;justify-content:center;margin-top:16px}
+.qok{display:none;margin-top:12px;color:#1d6b3a!important}
+.qcard.sent .qok{display:block}
+.qalt{margin-top:12px;font-size:13px}
+.qalt a{text-decoration:underline}
+@media(max-width:860px){.quote .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="quote" id="cotiza">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Cotizaciones</p>
+      <h2>¿Tienes un proyecto en mente?</h2>
+      <p class="lead">Cotiza fotografía y producción audiovisual para tu evento, empresa o marca. Cuéntanos qué necesitas y te enviamos una propuesta a tu medida.</p>
+      <div class="svc">
+        <div><b>Fotografía</b><span>Eventos, retratos, corporativo y producto.</span></div>
+        <div><b>Producción audiovisual</b><span>Videos para redes, cápsulas y registro de eventos.</span></div>
+        <div><b>Drone</b><span>Tomas aéreas en foto y video.</span></div>
+        <div><b>Edición y postproducción</b><span>Color, montaje y entrega en alta resolución.</span></div>
+      </div>
+    </div>
+    <form class="qcard" id="qForm" novalidate>
+      <h3>Pide tu cotización</h3>
+      <p>Te respondemos por WhatsApp o correo.</p>
+      <span class="lbl">¿Qué necesitas?</span>
+      <div class="chips">
+        <label><input type="checkbox" name="svc" value="Fotografía"><span>Fotografía</span></label>
+        <label><input type="checkbox" name="svc" value="Video"><span>Video</span></label>
+        <label><input type="checkbox" name="svc" value="Drone"><span>Drone</span></label>
+        <label><input type="checkbox" name="svc" value="Edición"><span>Edición</span></label>
+      </div>
+      <label class="lbl" for="qName">Nombre</label><input id="qName" autocomplete="name">
+      <label class="lbl" for="qContact">WhatsApp o correo</label><input id="qContact" autocomplete="email">
+      <label class="lbl" for="qWhen">Fecha aproximada</label><input id="qWhen" type="date">
+      <label class="lbl" for="qMsg">Cuéntanos del proyecto</label><textarea id="qMsg" placeholder="Tipo de evento, lugar, duración y qué te gustaría recibir"></textarea>
+      <input id="qHp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="gerr" id="qErr" role="alert"></div>
+      <button class="btn y" type="submit"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.3A8.5 8.5 0 1 1 20.5 11.6z"/></svg> Enviar por WhatsApp</button>
+      <p class="qok">¡Gracias! Recibimos tu solicitud. Si WhatsApp no se abrió, igual te contactaremos.</p>
+      <p class="qalt">O escríbeme directo por <a href="https://wa.me/56934344425?text=Hola%20Diego%2C%20quiero%20cotizar%20un%20proyecto%20con%20DVSHOOT" target="_blank" rel="noopener">WhatsApp</a> o a <a href="mailto:diegogallardoph@gmail.com">diegogallardoph@gmail.com</a></p>
+    </form>
+  </div>
+</section>
 <footer>
   <div class="wrap">
     <div><div id="flogo"></div><p id="foot" style="margin-top:12px"></p></div>
@@ -237,6 +304,21 @@ footer a:hover{color:var(--ink)}
 (async () => {
 const API = 'https://script.google.com/macros/s/AKfycbxTHLoED4uGu9Pyd8LggDN5ARyj1IAuShGHYpCLJvJ_aQ3dWmrBwGMk20f95ARXJ_1K/exec';
 const G = new URLSearchParams(location.search).get('g') || '';
+
+/* cotizaciones: abre WhatsApp con el mensaje listo y guarda la solicitud en la hoja */
+document.getElementById('qForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.currentTarget, v = id => document.getElementById(id).value.trim();
+  if (v('qHp')) return;
+  const services = [...f.querySelectorAll('input[name=svc]:checked')].map(i => i.value).join(', ');
+  const name = v('qName'), contact = v('qContact'), msg = v('qMsg'), when = v('qWhen').split('-').reverse().join('-');
+  if (!name || contact.length < 6) { document.getElementById('qErr').textContent = 'Escribe tu nombre y un WhatsApp o correo para responderte.'; return; }
+  document.getElementById('qErr').textContent = '';
+  const text = 'Hola Diego, quiero cotizar un proyecto con DVSHOOT.\n\nNombre: ' + name + '\nContacto: ' + contact + (services ? '\nServicios: ' + services : '') + (when ? '\nFecha: ' + when : '') + (msg ? '\n\n' + msg : '');
+  window.open('https://wa.me/56934344425?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  try { fetch(API, { method: 'POST', body: JSON.stringify({ type: 'cotizacion', name: name, contact: contact, services: services, when: when, message: msg, gallery: document.title }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', keepalive: true }).catch(() => {}); } catch (er) {}
+  f.classList.add('sent');
+});
 const dataP = fetch(API + '?format=json' + (G ? '&g=' + encodeURIComponent(G) : ''), { credentials: 'omit' }).then(r => r.json());
 let D;
 try { D = await dataP; } catch (e) {
@@ -325,7 +407,7 @@ if (albumOnly) {
   $('#fotos').hidden = true;
 } else if (!P.length) { $('#see').hidden = true; $('#all').hidden = true; }
 $('#see').addEventListener('click', () => $(albumOnly ? '#albums' : '#fotos').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }));
-$('#topnav').innerHTML = (D.isRoot ? '' : '<a class="back" href="' + esc(D.baseUrl) + '"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Galerías</a>') +
+$('#topnav').innerHTML = '<a class="back" href="#cotiza">Cotizar</a>' + (D.isRoot ? '' : '<a class="back" href="' + esc(D.baseUrl) + '"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Galerías</a>') +
   (P.length || AL.length ? '<a class="btn y" data-dl="all" href="' + esc(D.folderUrl) + '" target="_blank" rel="noopener">' + ICON_DL + '<span>Descargar todo</span></a>' : '');
 const topbar = $('#top');
 addEventListener('scroll', () => topbar.classList.toggle('solid', scrollY > innerHeight * .6), { passive: true });
