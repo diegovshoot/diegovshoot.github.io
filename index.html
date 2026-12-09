@@ -188,6 +188,21 @@ footer a:hover{color:var(--ink)}
 .lb.loading .bar{opacity:1;animation:load 2.5s cubic-bezier(.1,.7,.2,1) forwards}
 @keyframes load{from{width:0}to{width:85%}}
 @media(max-width:600px){.nav{display:none}.ui .btn span{display:none}.ui .btn{width:42px;padding:0;justify-content:center}}
+.gate{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(20,18,14,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.gate.on{opacity:1;visibility:visible}
+.gcard{position:relative;width:min(420px,100%);background:#fff;border-radius:16px;padding:28px 24px 22px;box-shadow:0 30px 80px rgba(0,0,0,.25);transform:translateY(18px) scale(.98);transition:transform .45s var(--ease)}
+.gate.on .gcard{transform:none}
+.gcard .lg{font-size:22px;margin-bottom:18px}.gcard .lg .w{color:var(--ink)}.gcard .lg .s{color:var(--mute)}
+.gcard h3{font:700 22px/1.2 Archivo,sans-serif;margin-bottom:6px}
+.gcard p{color:var(--mute);font-size:14px;margin-bottom:6px}
+.gcard label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
+.gcard input{width:100%;height:48px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font:16px Inter,sans-serif;background:var(--bg);color:var(--ink)}
+.gcard input:focus{outline:2px solid var(--y);border-color:transparent}
+.gcard .btn{width:100%;justify-content:center;margin-top:10px}
+.gcard small{display:block;color:var(--mute);font-size:12px;margin-top:12px;line-height:1.45}
+.gerr{color:#b42318;font-size:13px;min-height:18px;margin-top:8px}
+.gx{position:absolute;top:10px;right:10px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 </style>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visor de fotos">
   <div class="bg"></div>
@@ -201,6 +216,21 @@ footer a:hover{color:var(--ink)}
   <button class="nav p" id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button class="nav n" id="next" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   <div class="bar"></div>
+</div>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gT">
+  <form class="gcard" id="gateForm" novalidate>
+    <button type="button" class="ic gx" id="gClose" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div id="gLogo"></div>
+    <h3 id="gT">Antes de descargar</h3>
+    <p>Déjanos tu nombre y correo. Solo te lo pediremos una vez.</p>
+    <label for="gName">Nombre</label><input id="gName" autocomplete="name" required>
+    <label for="gMail">Correo</label><input id="gMail" type="email" autocomplete="email" inputmode="email" required>
+    <input id="gHp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="gerr" id="gErr" role="alert"></div>
+    <button class="btn y" type="submit"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 17v3h16v-3"/></svg>Descargar</button>
+    <small>Usamos estos datos solo para saber quién descargó las fotos y poder contactarte sobre tu sesión. No los compartimos con nadie.</small>
+  </form>
 </div>
 
 <script>
@@ -228,6 +258,35 @@ const DL = id => 'https://drive.google.com/uc?export=download&id=' + encodeURICo
 const THUMB = innerWidth < 600 ? 600 : 1000;
 const HI = () => Math.min(3200, Math.ceil(Math.max(innerWidth, innerHeight) * DPR / 200) * 200);
 const ICON_DL = '<svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 17v3h16v-3"/></svg>';
+
+/* registro de descargas: nombre y correo una sola vez, luego cada descarga se anota */
+const getUser = () => { try { return JSON.parse(localStorage.getItem('dvUser') || 'null') || window.dvUser || null; } catch (e) { return window.dvUser || null; } };
+const LOG = (kind, photo) => { const u = getUser(); if (!u) return; try { fetch(API, { method: 'POST', body: JSON.stringify({ name: u.name, email: u.email, gallery: D.title, photo: photo || '', kind: kind, ua: navigator.userAgent }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', keepalive: true }).catch(() => {}); } catch (e) {} };
+let pending = null;
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.dl, a#dl, a#all, a[data-dl]'); if (!a) return;
+  const kind = (a.id === 'all' || a.dataset.dl === 'all') ? 'Descargar todo' : 'Foto';
+  const photo = kind === 'Foto' ? (a.getAttribute('aria-label') || '').replace(/^Descargar /, '') : '';
+  if (getUser()) { LOG(kind, photo); return; }
+  e.preventDefault(); e.stopPropagation();
+  pending = { href: a.href, kind: kind, photo: photo };
+  document.getElementById('gate').classList.add('on');
+  setTimeout(() => document.getElementById('gName').focus(), 60);
+}, true);
+const closeGate = () => document.getElementById('gate').classList.remove('on');
+document.getElementById('gClose').addEventListener('click', closeGate);
+document.getElementById('gate').addEventListener('click', e => { if (e.target.id === 'gate') closeGate(); });
+document.getElementById('gateForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('gName').value.trim(), email = document.getElementById('gMail').value.trim();
+  if (document.getElementById('gHp').value) return;
+  if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { document.getElementById('gErr').textContent = 'Escribe tu nombre y un correo válido.'; return; }
+  const u = { name: name, email: email };
+  window.dvUser = u;
+  try { localStorage.setItem('dvUser', JSON.stringify(u)); } catch (er) {}
+  closeGate();
+  if (pending) { window.open(pending.href, '_blank', 'noopener'); LOG(pending.kind, pending.photo); pending = null; }
+});
 const P = D.photos.map((p, i) => Object.assign({}, p, { i: i, r: p.w && p.h ? p.w / p.h : 1.5 }));
 const AL = D.albums || [];
 const albumOnly = !P.length && AL.length > 0;
@@ -250,6 +309,7 @@ document.documentElement.style.overflow = 'hidden';
 /* textos */
 $('#mark').innerHTML = LOGO;
 $('#flogo').innerHTML = LOGO;
+$('#gLogo').innerHTML = LOGO;
 $('#title').textContent = D.title;
 $('#mark').href = D.baseUrl || '#';
 const bytes = P.reduce((a, p) => a + (p.size || 0), 0);
@@ -266,7 +326,7 @@ if (albumOnly) {
 } else if (!P.length) { $('#see').hidden = true; $('#all').hidden = true; }
 $('#see').addEventListener('click', () => $(albumOnly ? '#albums' : '#fotos').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }));
 $('#topnav').innerHTML = (D.isRoot ? '' : '<a class="back" href="' + esc(D.baseUrl) + '"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Galerías</a>') +
-  (P.length || AL.length ? '<a class="btn y" href="' + esc(D.folderUrl) + '" target="_blank" rel="noopener">' + ICON_DL + '<span>Descargar todo</span></a>' : '');
+  (P.length || AL.length ? '<a class="btn y" data-dl="all" href="' + esc(D.folderUrl) + '" target="_blank" rel="noopener">' + ICON_DL + '<span>Descargar todo</span></a>' : '');
 const topbar = $('#top');
 addEventListener('scroll', () => topbar.classList.toggle('solid', scrollY > innerHeight * .6), { passive: true });
 $('#foot').textContent = '© ' + new Date().getFullYear() + ' ' + BRAND + ' · ' + (D.tagline || '');
