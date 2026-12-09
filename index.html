@@ -334,6 +334,8 @@ try { D = await dataP; } catch (e) {
   return;
 }
 D.baseUrl = location.origin + location.pathname;
+const TITLE = 'Acto solemne día del médico 2026'; // título de la portada principal; vacío = nombre de la carpeta de Drive
+if (D.isRoot && TITLE) D.title = TITLE;
 document.title = D.title + ' · DVSHOOT';
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
