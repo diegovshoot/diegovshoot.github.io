@@ -35,6 +35,18 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .lg .w{font:200 1em/1 Poppins,sans-serif;color:var(--y);letter-spacing:0;margin-left:-.06em}
 .lg .s{font:300 .252em/1 Poppins,sans-serif;color:#fff;letter-spacing:.9em;margin-top:.16em;white-space:nowrap}
 
+/* logo del cliente (Colegio Médico de Chile) */
+.intro .cli{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:clamp(28px,5vh,52px);opacity:0;transform:translateY(12px);animation:cli 1.1s var(--ease) 1.6s forwards}
+.intro .cli span{color:#8d8a84;font:300 12px Poppins,sans-serif;letter-spacing:.32em;text-transform:uppercase}
+.intro .cli img{height:clamp(44px,7vw,76px);width:auto}
+@keyframes cli{to{opacity:1;transform:none}}
+.hcli{display:block;height:clamp(40px,5vw,62px);width:auto;margin-bottom:20px;filter:drop-shadow(0 2px 14px rgba(0,0,0,.35))}
+.go .fade:nth-child(5){animation-delay:1.7s}
+.fcli{display:inline-flex;align-items:center;gap:12px;margin-top:16px;background:#0C0C0C;border-radius:10px;padding:10px 14px}
+.fcli span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#a9a6a0}
+.fcli img{height:38px;width:auto}
+@media (prefers-reduced-motion:reduce){.intro .cli,.intro .w,.intro .s,.fade{opacity:1!important;transform:none!important;filter:none!important}.intro .dots i{transform:none!important}}
+
 /* intro cinematográfica */
 .intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;cursor:pointer}
 .intro::before,.intro::after{content:"";position:absolute;left:0;right:0;height:50.5%;background:var(--dark);transition:transform 1.6s cubic-bezier(.77,0,.18,1) .5s}
@@ -98,7 +110,7 @@ h1{font:800 clamp(40px,7.5vw,104px)/.95 Archivo,sans-serif;letter-spacing:-.025e
 </head>
 <body>
 <div class="intro" id="intro" aria-hidden="true">
-  <div id="inBox"><div class="lg"><div class="dots"><i class="" style="animation-delay:0.08s"></i><i class="" style="animation-delay:0.13s"></i><i class="" style="animation-delay:0.18s"></i><i class="" style="animation-delay:0.23s"></i><i class="" style="animation-delay:0.28s"></i><i class="" style="animation-delay:0.33s"></i><i class="" style="animation-delay:0.38s"></i><i class="" style="animation-delay:0.43s"></i><i class="" style="animation-delay:0.48s"></i><i class="" style="animation-delay:0.13s"></i><i class="" style="animation-delay:0.18s"></i><i class="" style="animation-delay:0.23s"></i><i class="" style="animation-delay:0.28s"></i><i class="" style="animation-delay:0.33s"></i><i class="" style="animation-delay:0.38s"></i><i class="" style="animation-delay:0.43s"></i><i class="" style="animation-delay:0.48s"></i><i class="x" style="animation-delay:0.53s"></i><i class="" style="animation-delay:0.18s"></i><i class="" style="animation-delay:0.23s"></i><i class="" style="animation-delay:0.28s"></i><i class="" style="animation-delay:0.33s"></i><i class="" style="animation-delay:0.38s"></i><i class="" style="animation-delay:0.43s"></i><i class="" style="animation-delay:0.48s"></i><i class="x" style="animation-delay:0.53s"></i><i class="x" style="animation-delay:0.58s"></i></div><div class="tx"><span class="w">DVSHOOT</span><span class="s">PHOTO AND FILM</span></div></div></div>
+  <div id="inBox"><div class="lg"><div class="dots"><i class="" style="animation-delay:0.08s"></i><i class="" style="animation-delay:0.13s"></i><i class="" style="animation-delay:0.18s"></i><i class="" style="animation-delay:0.23s"></i><i class="" style="animation-delay:0.28s"></i><i class="" style="animation-delay:0.33s"></i><i class="" style="animation-delay:0.38s"></i><i class="" style="animation-delay:0.43s"></i><i class="" style="animation-delay:0.48s"></i><i class="" style="animation-delay:0.13s"></i><i class="" style="animation-delay:0.18s"></i><i class="" style="animation-delay:0.23s"></i><i class="" style="animation-delay:0.28s"></i><i class="" style="animation-delay:0.33s"></i><i class="" style="animation-delay:0.38s"></i><i class="" style="animation-delay:0.43s"></i><i class="" style="animation-delay:0.48s"></i><i class="x" style="animation-delay:0.53s"></i><i class="" style="animation-delay:0.18s"></i><i class="" style="animation-delay:0.23s"></i><i class="" style="animation-delay:0.28s"></i><i class="" style="animation-delay:0.33s"></i><i class="" style="animation-delay:0.38s"></i><i class="" style="animation-delay:0.43s"></i><i class="" style="animation-delay:0.48s"></i><i class="x" style="animation-delay:0.53s"></i><i class="x" style="animation-delay:0.58s"></i></div><div class="tx"><span class="w">DVSHOOT</span><span class="s">PHOTO AND FILM</span></div></div><div class="cli"><span>para</span><img alt="Colegio Médico de Chile" src="/img/colegio-medico.webp"></div></div>
 </div>
 
 <header class="top" id="top">
@@ -109,6 +121,7 @@ h1{font:800 clamp(40px,7.5vw,104px)/.95 Archivo,sans-serif;letter-spacing:-.025e
 <section class="hero" id="hero">
   <div id="slides"></div>
   <div class="wrap">
+    <img class="hcli fade" alt="Colegio Médico de Chile" src="/img/colegio-medico.webp">
     <p class="kicker fade">Entrega de fotografías</p>
     <h1 class="fade" id="title">Galería</h1>
     <p class="meta fade" id="meta"></p>
@@ -232,7 +245,7 @@ footer a:hover{color:var(--ink)}
 </section>
 <footer>
   <div class="wrap">
-    <div><div id="flogo"></div><p id="foot" style="margin-top:12px"></p></div>
+    <div><div id="flogo"></div><p id="foot" style="margin-top:12px"></p><div class="fcli"><span>Cliente</span><img alt="Colegio Médico de Chile" src="/img/colegio-medico.webp"></div></div>
     <nav id="links"></nav>
   </div>
 </footer>
