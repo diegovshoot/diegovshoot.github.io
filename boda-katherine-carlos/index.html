@@ -333,6 +333,7 @@ const BODA = {
   enVivo:   true,                     // true mientras sigues subiendo fotos: la página se actualiza sola
   hasta:    '',                       // opcional: '31 de marzo 2027' para avisar hasta cuándo estará disponible
   resena:   '',                       // opcional: link para dejar reseña
+  web:      'https://vshootbodas.netlify.app',
   instagram:'vshootbodas',
   whatsapp: '56934344425',
   correo:   'visualshootls@gmail.com'
@@ -478,9 +479,11 @@ if (!sub && BODA.gracias) {
 const WA = 'https://wa.me/' + BODA.whatsapp + '?text=' + encodeURIComponent('Hola Diego, ' + (BODA.novios ? 'somos ' + BODA.novios : 'te escribo por las fotos de ' + NAME) + '. ¡Recibimos nuestras fotos!');
 $('#loveBtns').innerHTML = (BODA.resena ? '<a class="btn a" href="' + esc(BODA.resena) + '" target="_blank" rel="noopener">Dejar una reseña</a>' : '') +
   '<a class="btn ' + (BODA.resena ? 'o' : 'a') + '" href="https://instagram.com/' + esc(BODA.instagram) + '" target="_blank" rel="noopener">@' + esc(BODA.instagram) + '</a>' +
+  '<a class="btn o" href="' + esc(BODA.web) + '" target="_blank" rel="noopener">Conoce VS Wedding</a>' +
   '<a class="btn o" href="' + esc(WA) + '" target="_blank" rel="noopener">Escribirnos</a>';
 $('#foot').textContent = '© ' + new Date().getFullYear() + ' VS Wedding · Fotografía y video de matrimonios';
-$('#links').innerHTML = '<a href="https://instagram.com/' + esc(BODA.instagram) + '" target="_blank" rel="noopener">Instagram @' + esc(BODA.instagram) + '</a>' +
+$('#links').innerHTML = '<a href="' + esc(BODA.web) + '" target="_blank" rel="noopener">vshootbodas.netlify.app</a>' +
+  '<a href="https://instagram.com/' + esc(BODA.instagram) + '" target="_blank" rel="noopener">Instagram @' + esc(BODA.instagram) + '</a>' +
   '<a href="https://wa.me/' + esc(BODA.whatsapp) + '" target="_blank" rel="noopener">WhatsApp</a>' +
   '<a href="mailto:' + esc(BODA.correo) + '">' + esc(BODA.correo) + '</a>';
 
