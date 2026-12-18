@@ -155,19 +155,23 @@ h1 .amp{font-style:normal;color:var(--acc2);font-weight:300;margin:0 .08em}
 .sec h2{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 16px;font:400 clamp(30px,3.2vw,42px)/1.1 var(--serif);margin-bottom:24px;border-bottom:1px solid var(--line);padding-bottom:14px}
 .sec h2 .r{display:flex;gap:18px;align-items:center}
 .sec h2 .c{font:400 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
-.albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:18px}
-.album{position:relative;aspect-ratio:3/2;border-radius:2px;overflow:hidden;background:var(--panel);transition:transform .7s var(--ease),box-shadow .7s;opacity:0;transform:translateY(30px)}
+.albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:clamp(14px,2vw,26px);counter-reset:al}
+.album{position:relative;aspect-ratio:3/2;outline:1px solid rgba(255,255,255,.42);outline-offset:-14px;border-radius:2px;overflow:hidden;background:var(--panel);transition:transform .7s var(--ease),box-shadow .7s;opacity:0;transform:translateY(30px)}
 .album.vis{opacity:1;transform:none;transition:opacity 1s ease,transform 1s var(--ease),box-shadow .7s}
 .album:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(60,45,25,.16)}
 .album img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease),filter 1s,opacity .8s}
 .album:hover img{transform:scale(1.05)}
-.album div{position:absolute;inset:auto 0 0;padding:70px 22px 22px;background:linear-gradient(transparent,rgba(25,20,15,.7));color:#fff;text-align:center}
-.album b{display:block;font:italic 400 30px/1.1 var(--serif);text-transform:capitalize}
-.album small{display:block;margin-top:8px;font:400 11px var(--sans);letter-spacing:.26em;text-transform:uppercase;opacity:.85}
+.album:hover{outline-offset:-9px;outline-color:rgba(255,255,255,.75)}
+.album::after{counter-increment:al;content:"N\00B0  " counter(al,decimal-leading-zero);position:absolute;top:26px;left:30px;font:italic 400 20px/1 var(--serif);letter-spacing:.14em;color:rgba(255,255,255,.92);text-shadow:0 1px 12px rgba(0,0,0,.4)}
+@media(min-width:1150px){.album:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:21/9}}
+@media(max-width:600px){.album{aspect-ratio:4/3;outline-offset:-10px}.album::after{top:20px;left:24px;font-size:17px}.album div{padding:80px 20px 26px}.album b{font-size:36px}.album small{margin-top:10px;font-size:12px}}
+.album div{position:absolute;inset:auto 0 0;padding:100px 28px 34px;background:linear-gradient(transparent,rgba(25,20,15,.74));color:#fff;text-align:center}
+.album b{display:block;font:italic 400 clamp(36px,4vw,56px)/1.05 var(--serif);text-shadow:0 2px 24px rgba(0,0,0,.35);text-transform:capitalize}
+.album small{display:block;margin-top:12px;font:400 12px var(--sans);letter-spacing:.3em;text-transform:uppercase;opacity:.85}
 .album em{display:inline-block;margin-top:14px;font:400 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;font-style:normal;color:var(--acc2);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .5s var(--ease)}
 .album:hover em,.album:focus-visible em{opacity:1;transform:none}
 @media (hover:none){.album em{opacity:1;transform:none}}
-.album.new::before{content:"Nuevas fotos";position:absolute;top:14px;left:14px;z-index:1;background:var(--acc);color:#fff;font:400 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.album.new::before{content:"Nuevas fotos";position:absolute;top:22px;right:26px;z-index:1;background:var(--acc);color:#fff;font:400 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
 .grid{padding-bottom:40px}
 .row{display:flex;gap:var(--gap);margin-bottom:var(--gap)}
 .ph{position:relative;flex:none;overflow:hidden;background:var(--panel);border-radius:2px;cursor:zoom-in;opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s var(--ease)}
@@ -343,7 +347,7 @@ const BODA = {
   // Mensaje de agradecimiento. Cada línea en blanco es un párrafo nuevo.
   gracias:  'Gracias por abrirnos las puertas de un día que guardarán para siempre. Fue un privilegio estar ahí, cerca de cada mirada, cada abrazo y cada momento que no se repite.\n\nEsperamos que al recorrer estas fotos vuelvan a sentir lo que vivieron. Las hicimos con todo nuestro cariño.',
   firma:    'Diego',
-  enVivo:   true,                     // true mientras sigues subiendo fotos: la página se actualiza sola
+  enVivo:   false,                    // true mientras sigues subiendo fotos (muestra "En vivo"); la página igual revisa cambios cada pocos minutos
   hasta:    '',                       // opcional: '31 de marzo 2027' para avisar hasta cuándo estará disponible
   resena:   '',                       // opcional: link para dejar reseña
   web:      'https://vshootbodas.netlify.app',
@@ -650,7 +654,7 @@ async function landCover(al, a) {
   if (!id || id === al.cover) return;
   const img = a.querySelector('img'), n = new Image();
   n.onload = () => { if (img) { img.style.opacity = 0; setTimeout(() => { img.src = n.src; img.style.opacity = 1; }, 400); } else { const m = document.createElement('img'); m.alt = ''; m.src = n.src; a.prepend(m); } };
-  n.src = IMG(id, 1000);
+  n.src = IMG(id, 1400);
 }
 function renderAlbums(list, fresh) {
   const key = JSON.stringify(list.map(a => [a.id, a.count, a.cover, a.name]));
@@ -666,7 +670,7 @@ function renderAlbums(list, fresh) {
     const a = document.createElement('a');
     a.className = 'album' + (!fresh && (prev[al.id] === undefined || al.count > prev[al.id]) ? ' new' : '');
     a.href = BASE + '?g=' + encodeURIComponent(al.id);
-    a.innerHTML = (al.cover ? '<img loading="lazy" alt="" src="' + esc(IMG(covGet(al.id) || al.cover, 1000)) + '">' : '') +
+    a.innerHTML = (al.cover ? '<img loading="lazy" alt="" src="' + esc(IMG(covGet(al.id) || al.cover, 1400)) + '">' : '') +
       '<div><b>' + esc(cap(al.name)) + '</b><small>' + (al.count ? al.count + ' fotos' : 'Subiendo fotos…') + '</small><em>Entrar →</em></div>';
     a.style.transitionDelay = (fresh ? k * 0.12 : 0) + 's';
     a.addEventListener('click', e => enterAlbum(e, al, a));
