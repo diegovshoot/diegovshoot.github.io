@@ -161,6 +161,7 @@ h1 .amp{font-style:normal;color:var(--acc2);font-weight:300;margin:0 .08em}
 .album:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(60,45,25,.16)}
 .album img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease),filter 1s,opacity .8s}
 .album:hover img{transform:scale(1.05)}
+[hidden]{display:none!important}
 .album:hover{outline-offset:-9px;outline-color:rgba(255,255,255,.75)}
 .album::after{counter-increment:al;content:"N\00B0  " counter(al,decimal-leading-zero);position:absolute;top:26px;left:30px;font:italic 400 20px/1 var(--serif);letter-spacing:.14em;color:rgba(255,255,255,.92);text-shadow:0 1px 12px rgba(0,0,0,.4)}
 @media(min-width:1150px){.album:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:21/9}}
