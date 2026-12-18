@@ -22,7 +22,8 @@
 :root{--bg:#F8F1E2;--panel:#EDE4D0;--ink:#13202F;--mute:#6E6C66;--line:#E4D9C2;--acc:#A3966C;--acc2:#CDBF93;--dark:#13202F;--gap:8px;--ease:cubic-bezier(.2,.8,.2,1);--cine:cubic-bezier(.77,0,.18,1);--serif:'Cormorant Garamond',Georgia,serif;--sans:Jost,system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;min-width:0}
 html{background:var(--bg)}
-body{background:var(--bg);color:var(--ink);font:300 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{--grain:linear-gradient(transparent,transparent);--grainL:linear-gradient(transparent,transparent);--wash:radial-gradient(ellipse 70% 40% at 12% 0,rgba(205,191,147,.26),transparent 70%),radial-gradient(ellipse 50% 45% at 100% 38%,rgba(205,191,147,.16),transparent 70%),radial-gradient(ellipse 60% 40% at 0 78%,rgba(163,150,108,.17),transparent 70%),radial-gradient(ellipse 70% 30% at 80% 100%,rgba(205,191,147,.22),transparent 70%)}
+body{background-color:var(--bg);background-image:var(--wash),var(--grain);background-size:100% 100%,100% 100%,100% 100%,100% 100%,220px 220px;color:var(--ink);font:300 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -38,7 +39,7 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 
 /* intro: logo que entra en foco y cortina que se abre */
 .intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;cursor:pointer}
-.intro::before,.intro::after{content:"";position:absolute;left:0;right:0;height:50.5%;background:var(--bg);transition:transform 1.7s var(--cine) .45s}
+.intro::before,.intro::after{content:"";position:absolute;left:0;right:0;height:50.5%;background:var(--grain),var(--bg);transition:transform 1.7s var(--cine) .45s}
 .intro::before{top:0}.intro::after{bottom:0}
 .intro.out{pointer-events:none}
 .intro.out::before{transform:translateY(-100%)}.intro.out::after{transform:translateY(100%)}
@@ -85,7 +86,7 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 
 /* velo para volver: cortina marfil que se cierra */
 .veil{position:fixed;inset:0;z-index:130;pointer-events:none}
-.veil::before,.veil::after{content:"";position:absolute;left:0;right:0;height:50.5%;background:var(--bg);transition:transform .9s var(--cine)}
+.veil::before,.veil::after{content:"";position:absolute;left:0;right:0;height:50.5%;background:var(--grain),var(--bg);transition:transform .9s var(--cine)}
 .veil::before{top:0;transform:translateY(-100%)}.veil::after{bottom:0;transform:translateY(100%)}
 .veil.on{pointer-events:auto}
 .veil.on::before,.veil.on::after{transform:none}
@@ -154,14 +155,14 @@ h1 .amp{font-style:normal;color:var(--acc2);font-weight:300;margin:0 .08em}
 .sec h2{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 16px;font:400 clamp(30px,3.2vw,42px)/1.1 var(--serif);margin-bottom:24px;border-bottom:1px solid var(--line);padding-bottom:14px}
 .sec h2 .r{display:flex;gap:18px;align-items:center}
 .sec h2 .c{font:400 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
-.albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
-.album{position:relative;aspect-ratio:4/5;border-radius:2px;overflow:hidden;background:var(--panel);transition:transform .7s var(--ease),box-shadow .7s;opacity:0;transform:translateY(30px)}
+.albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:18px}
+.album{position:relative;aspect-ratio:3/2;border-radius:2px;overflow:hidden;background:var(--panel);transition:transform .7s var(--ease),box-shadow .7s;opacity:0;transform:translateY(30px)}
 .album.vis{opacity:1;transform:none;transition:opacity 1s ease,transform 1s var(--ease),box-shadow .7s}
 .album:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(60,45,25,.16)}
-.album img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease),filter 1s}
+.album img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease),filter 1s,opacity .8s}
 .album:hover img{transform:scale(1.05)}
-.album div{position:absolute;inset:auto 0 0;padding:90px 22px 26px;background:linear-gradient(transparent,rgba(25,20,15,.7));color:#fff;text-align:center}
-.album b{display:block;font:italic 400 32px/1.1 var(--serif);text-transform:capitalize}
+.album div{position:absolute;inset:auto 0 0;padding:70px 22px 22px;background:linear-gradient(transparent,rgba(25,20,15,.7));color:#fff;text-align:center}
+.album b{display:block;font:italic 400 30px/1.1 var(--serif);text-transform:capitalize}
 .album small{display:block;margin-top:8px;font:400 11px var(--sans);letter-spacing:.26em;text-transform:uppercase;opacity:.85}
 .album em{display:inline-block;margin-top:14px;font:400 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;font-style:normal;color:var(--acc2);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .5s var(--ease)}
 .album:hover em,.album:focus-visible em{opacity:1;transform:none}
@@ -182,7 +183,7 @@ h1 .amp{font-style:normal;color:var(--acc2);font-weight:300;margin:0 .08em}
 .empty .live{display:flex;justify-content:center;margin-bottom:14px}
 
 /* cierre */
-.love{background:var(--dark);color:#f3efe8;margin-top:32px;text-align:center}
+.love{background:radial-gradient(ellipse 60% 50% at 50% 0,rgba(163,150,108,.2),transparent 70%),radial-gradient(ellipse 50% 40% at 100% 100%,rgba(163,150,108,.12),transparent 70%),var(--grainL),var(--dark);color:#f3efe8;margin-top:32px;text-align:center}
 .love .wrap{padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(64px,9vw,120px);display:flex;flex-direction:column;align-items:center}
 .love h2{font:italic 300 clamp(40px,6vw,76px)/1 var(--serif);text-wrap:balance;max-width:16ch}
 .love .lead{color:#c9c1b4;font-size:17px;margin:20px 0 36px;max-width:50ch}
@@ -239,6 +240,10 @@ footer a:hover{color:var(--acc)}
 .gx{position:absolute;top:10px;right:10px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 </style>
+<script>
+/* textura de papel: grano generado en el navegador (sin costuras) */
+(function(){try{var mk=function(r,g,b,a){var S=220,c=document.createElement('canvas');c.width=c.height=S;var x=c.getContext('2d'),im=x.createImageData(S,S),d=im.data;for(var i=0;i<d.length;i+=4){var v=Math.random();d[i]=r;d[i+1]=g;d[i+2]=b;d[i+3]=v*v*a}x.putImageData(im,0,0);return 'url('+c.toDataURL()+')'},s=document.documentElement.style;s.setProperty('--grain',mk(92,72,40,50));s.setProperty('--grainL',mk(245,236,214,26))}catch(e){}})();
+</script>
 </head>
 <body>
 <div class="intro" id="intro" aria-hidden="true"><div id="inBox"></div></div>
@@ -628,6 +633,25 @@ function enterAlbum(e, al, card) {
   setTimeout(() => { location.href = href; }, 1500);
   addEventListener('pageshow', ev => { if (ev.persisted) { z.remove(); card.style.visibility = ''; } }, { once: true });
 }
+const covGet = id => { try { return localStorage.getItem('vsCov1:' + id); } catch (e) { return null; } };
+// portadas de los momentos en horizontal: si la portada es vertical se busca una foto horizontal del mismo momento
+async function landCover(al, a) {
+  let id = covGet(al.id);
+  if (!id) {
+    try {
+      const x = await fetch(API + '?format=json&g=' + encodeURIComponent(al.id), { credentials: 'omit' }).then(r => r.json());
+      const ph = x.photos || [], used = new Set(HERO || []), land = p => p.w && p.h && p.w >= p.h;
+      const cur = ph.find(p => p.id === al.cover);
+      if (cur && land(cur)) id = cur.id;
+      else { const i = Math.floor(ph.length * .55); for (let k = 0; k < ph.length; k++) { const p = ph[(i + k) % ph.length]; if (land(p) && !used.has(p.id)) { id = p.id; break; } } }
+      if (id) { try { localStorage.setItem('vsCov1:' + al.id, id); } catch (e) {} }
+    } catch (e) {}
+  }
+  if (!id || id === al.cover) return;
+  const img = a.querySelector('img'), n = new Image();
+  n.onload = () => { if (img) { img.style.opacity = 0; setTimeout(() => { img.src = n.src; img.style.opacity = 1; }, 400); } else { const m = document.createElement('img'); m.alt = ''; m.src = n.src; a.prepend(m); } };
+  n.src = IMG(id, 1000);
+}
 function renderAlbums(list, fresh) {
   const key = JSON.stringify(list.map(a => [a.id, a.count, a.cover, a.name]));
   if (key === alKey) return; alKey = key;
@@ -642,11 +666,12 @@ function renderAlbums(list, fresh) {
     const a = document.createElement('a');
     a.className = 'album' + (!fresh && (prev[al.id] === undefined || al.count > prev[al.id]) ? ' new' : '');
     a.href = BASE + '?g=' + encodeURIComponent(al.id);
-    a.innerHTML = (al.cover ? '<img loading="lazy" alt="" src="' + esc(IMG(al.cover, 800)) + '">' : '') +
+    a.innerHTML = (al.cover ? '<img loading="lazy" alt="" src="' + esc(IMG(covGet(al.id) || al.cover, 1000)) + '">' : '') +
       '<div><b>' + esc(cap(al.name)) + '</b><small>' + (al.count ? al.count + ' fotos' : 'Subiendo fotos…') + '</small><em>Entrar →</em></div>';
     a.style.transitionDelay = (fresh ? k * 0.12 : 0) + 's';
     a.addEventListener('click', e => enterAlbum(e, al, a));
     wrap.appendChild(a);
+    landCover(al, a);
     if (fresh) reveal.observe(a); else a.classList.add('vis');
   });
 }
