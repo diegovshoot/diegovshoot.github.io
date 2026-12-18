@@ -395,7 +395,7 @@ if (sub) {
   zoomIn = Object.assign(zoomIn || {}, { el: z });
 } else {
   // el logo y los nombres se ven desde el primer instante, también mientras cargan los datos
-  const quick = ss('vsSeen');
+  const quick = ss('vsSeen'); ss('vsSeen', null); window.__quick = !!quick;
   document.documentElement.style.overflow = 'hidden';
   if (quick) intro.classList.add('fast');
   $('#inBox').innerHTML = MORPH + '<p class="who">' + esc(NAME) + (BODA.fecha ? '<small>' + esc(BODA.fecha) + '</small>' : '') + '</p><p class="wait" id="wait">Preparando sus fotografías</p>';
@@ -420,7 +420,6 @@ let introDone = false;
 const startPage = () => document.body.classList.add('go', 'reveal');
 const leaveIntro = () => {
   if (introDone || sub) return; introDone = true;
-  ss('vsSeen', '1');
   intro.classList.add('out'); startPage();
   setTimeout(() => { document.documentElement.style.overflow = ''; }, 900);
   setTimeout(() => intro.remove(), 2300);
@@ -446,7 +445,7 @@ try { D = cached && cached.photos ? cached : await fresh; if (!D || !D.photos) t
 }
 clearTimeout(waitT);
 if (!sub) {
-  const minT = ss('vsSeen') ? 900 : 5000;
+  const minT = window.__quick ? 900 : 5000;
   setTimeout(leaveIntro, Math.max(200, minT - performance.now()));
   intro.addEventListener('click', leaveIntro);
   addEventListener('keydown', leaveIntro, { once: true });
