@@ -164,6 +164,16 @@ h1{text-shadow:0 2px 26px rgba(8,16,28,.45),0 1px 2px rgba(8,16,28,.25)}
   .hero .btn.o{background:rgba(255,255,255,.2);color:#fff}
   .hero .btn.a{background:rgba(205,191,147,.94);color:#13202F}
 }
+/* celular: sin recuadro, los textos van directo sobre un degradado suave al pie de la foto */
+@media (max-aspect-ratio:3/4){
+  .hero .wrap{width:100%;margin:0;padding:0 22px calc(28px + env(safe-area-inset-bottom));border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .hero::after{background:radial-gradient(120% 50% at 15% 0,rgba(255,238,205,.26),transparent 60%),linear-gradient(180deg,rgba(19,32,47,.36) 0,rgba(19,32,47,0) 18%,rgba(19,32,47,0) 44%,rgba(19,32,47,.5) 62%,rgba(19,32,47,.9) 100%)}
+  .hero .kicker{font-size:10.5px;margin-bottom:12px;color:#F6EBC8}
+  .hero h1{font-size:clamp(34px,10.2vw,48px);text-shadow:0 2px 22px rgba(8,16,28,.55)}
+  .hero .meta{margin:14px 0 22px;font-size:11px;letter-spacing:.12em;color:#fff}
+  .hero .actions{gap:10px}
+  .hero .btn.o{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.55);color:#fff}
+}
 @media (prefers-reduced-motion:reduce){.intro .who,.fade,.zoom .zt *{opacity:1!important;transform:none!important;filter:none!important}}
 
 /* agradecimiento */
@@ -379,8 +389,8 @@ const BODA = {
   fecha:    '21 de noviembre 2026',
   lugar:    'El Quincho',             // opcional
   portada:  'SESION EXPRESS',         // opcional: nombre del momento cuyas fotos se usan en la portada (slide del inicio)
-  portadaFoco: {"134Vp4SJOKUYIjVnHN6CwjtkngUFTjVCO": [50, 30], "1Uau2OuVBNmcex-_bWoTTLLONmoBwrt5U": [50, 40], "1irzo2djwJMcV1eAItg8IOQx67jKXtq1N": [48, 28], "19mbP-nrPOeND2W4NE5c35uWoTqNAwvyR": [50, 35], "15EUyTbJJ2pYrL3_sdU6uqUtpahplcfFb": [58, 26], "1P7ULUPOJn3EiRBi4YQ1IqYq39Gy-8CsZ": [50, 35], "1Ma9MuuOI9AP6-TuN7MtQfFEzJSwEqu5n": [49, 30], "1-nlV04GNqm8u7SKRjR_yFHZ1uBfGMHLv": [50, 24]}, // centro de las cabezas (x%, y%) en cada foto de la portada: la página lo usa para no cortar a nadie (en el celular se recorta a lo ancho, así que x centra a la pareja)
-  portadaIds: ["134Vp4SJOKUYIjVnHN6CwjtkngUFTjVCO", "1Uau2OuVBNmcex-_bWoTTLLONmoBwrt5U", "1irzo2djwJMcV1eAItg8IOQx67jKXtq1N", "19mbP-nrPOeND2W4NE5c35uWoTqNAwvyR", "15EUyTbJJ2pYrL3_sdU6uqUtpahplcfFb", "1P7ULUPOJn3EiRBi4YQ1IqYq39Gy-8CsZ", "1Ma9MuuOI9AP6-TuN7MtQfFEzJSwEqu5n", "1-nlV04GNqm8u7SKRjR_yFHZ1uBfGMHLv"], // mezcla elegida a mano: sesión express + ceremonia, fotos de cuerpo entero y centradas para que en el celular no se recorten brazos ni piernas
+  portadaFoco: {"1Uau2OuVBNmcex-_bWoTTLLONmoBwrt5U": [50, 40], "1XowEUTcH3ZdxTSOio9wnK5vx5a3m7_4a": [33, 30], "17mIHCB8p35Ylx7spI74cDx1eJBMt-Jeg": [49, 24], "1P7ULUPOJn3EiRBi4YQ1IqYq39Gy-8CsZ": [50, 35], "12y9lNS7u3sn1bLReQIHPkW1rz7pDz6PR": [50, 30], "18JP513K2EkyrIV_8zs3_Mpuwj3PDRp6T": [44, 31], "15EUyTbJJ2pYrL3_sdU6uqUtpahplcfFb": [58, 26], "10-P5J0hyclve-B3j2YMavss_OY0HCxgC": [50, 32]}, // centro de las cabezas (x%, y%) en cada foto de la portada: la página lo usa para no cortar a nadie (en el celular se recorta a lo ancho, así que x centra a la pareja)
+  portadaIds: ["1Uau2OuVBNmcex-_bWoTTLLONmoBwrt5U", "1XowEUTcH3ZdxTSOio9wnK5vx5a3m7_4a", "17mIHCB8p35Ylx7spI74cDx1eJBMt-Jeg", "1P7ULUPOJn3EiRBi4YQ1IqYq39Gy-8CsZ", "12y9lNS7u3sn1bLReQIHPkW1rz7pDz6PR", "18JP513K2EkyrIV_8zs3_Mpuwj3PDRp6T", "15EUyTbJJ2pYrL3_sdU6uqUtpahplcfFb", "10-P5J0hyclve-B3j2YMavss_OY0HCxgC"], // mezcla elegida a mano: sesión express + ceremonia, fotos de cuerpo entero y centradas para que en el celular no se recorten brazos ni piernas
   portadaFija: true,                  // true = la portada usa siempre estas fotos (no las elige sola del momento)
   // Mensaje de agradecimiento. Cada línea en blanco es un párrafo nuevo.
   gracias:  'Gracias por abrirnos las puertas de un día que guardarán para siempre. Fue un privilegio estar ahí, cerca de cada mirada, cada abrazo y cada momento que no se repite.\n\nEsperamos que al recorrer estas fotos vuelvan a sentir lo que vivieron. Las hicimos con todo nuestro cariño.',
