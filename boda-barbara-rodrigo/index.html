@@ -149,6 +149,21 @@ html,body{overflow-x:hidden;overflow-x:clip}
   .hero .actions{flex-wrap:nowrap;gap:8px;width:100%}
   .hero .actions .btn{flex:1;justify-content:center;padding:0 8px;height:44px;font-size:11px;letter-spacing:.1em;gap:8px}
 }
+/* textos más legibles */
+.hero .kicker{font-weight:500;color:#F1E6C0;text-shadow:0 1px 12px rgba(8,16,28,.55)}
+.meta{color:#fff;font-weight:500;text-shadow:0 1px 14px rgba(8,16,28,.6)}
+h1{text-shadow:0 2px 26px rgba(8,16,28,.45),0 1px 2px rgba(8,16,28,.25)}
+.note .kicker{color:#7A6C3E;font-weight:500}
+.note p{color:#26313E}
+.note .sig{color:#7A6C3E}
+.note .sig small{color:#4A5563}
+@media (max-aspect-ratio:3/4){
+  .hero .wrap{background:linear-gradient(180deg,rgba(19,32,47,.34),rgba(19,32,47,.52));-webkit-backdrop-filter:blur(26px) saturate(1.5) brightness(.8);backdrop-filter:blur(26px) saturate(1.5) brightness(.8);border-color:rgba(255,255,255,.24)}
+  .hero .kicker{font-size:10.5px}
+  .hero .meta{font-size:11px;letter-spacing:.1em}
+  .hero .btn.o{background:rgba(255,255,255,.2);color:#fff}
+  .hero .btn.a{background:rgba(205,191,147,.94);color:#13202F}
+}
 @media (prefers-reduced-motion:reduce){.intro .who,.fade,.zoom .zt *{opacity:1!important;transform:none!important;filter:none!important}}
 
 /* agradecimiento */
