@@ -111,7 +111,8 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 .hero{position:relative;height:100svh;min-height:560px;max-height:1000px;display:flex;align-items:flex-end;overflow:hidden;background:linear-gradient(160deg,#4a4138,#26211c);color:#fff}
 .sl{position:absolute;inset:0;opacity:0;transition:opacity 2s ease}
 .sl.on{opacity:1}
-.sl img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.sl img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;will-change:transform}
+.sl .bk{position:absolute;inset:-8%;z-index:0;background-size:cover;background-position:center;filter:blur(30px) brightness(.72) saturate(1.1);opacity:0}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,12,.42) 0,rgba(20,16,12,0) 24%,rgba(20,16,12,0) 42%,rgba(20,16,12,.66) 100%)}
 .hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(40px,7vw,90px);text-align:center;display:flex;flex-direction:column;align-items:center}
 .kicker{display:inline-flex;align-items:center;gap:14px;font:400 12px var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--acc2);margin-bottom:18px}
@@ -562,14 +563,24 @@ $('#links').innerHTML = '<a href="' + esc(BODA.web) + '" target="_blank" rel="no
 /* ---------- portada: fotos que cambian con fundido y movimiento lento ---------- */
 const slideBox = $('#slides'), dots = $('#dots');
 const HW = Math.min(2400, Math.ceil(innerWidth * DPR / 200) * 200);
-const MOVES = [['-2%,-1%', '2%,1%'], ['2%,1%', '-1%,-2%'], ['0,2%', '0,-2%'], ['-1%,2%', '1%,-1%']];
+const MOVES = [['-.8%,-.4%', '.8%,.4%'], ['.8%,.4%', '-.4%,-.8%'], ['0,.8%', '0,-.8%'], ['-.4%,.8%', '.4%,-.4%']];
 let slides = [], slideIds = [], si = -1, slideTimer = 0;
 const load = d => new Promise(res => { const im = d.firstChild; if (im.complete && im.src) return res(); im.onload = im.onerror = res; if (!im.src) im.src = im.dataset.src; });
+// si la foto no calza con la pantalla, se muestra completa (sin cortar a nadie) sobre su propio fondo difuminado
+function fitSlide(d) {
+  const im = d.firstChild, bk = d.lastChild; if (!im.naturalWidth || !d.clientHeight) return;
+  const A = im.naturalWidth / im.naturalHeight, V = d.clientWidth / d.clientHeight, frac = A > V ? V / A : A / V, whole = frac < .92;
+  im.style.objectFit = whole ? 'contain' : 'cover';
+  if (whole && !bk.style.backgroundImage) bk.style.backgroundImage = 'url("' + im.src + '")';
+  bk.style.opacity = whole ? 1 : 0;
+}
+addEventListener('resize', () => slides.forEach(fitSlide));
 async function showSlide(n) {
   const d = slides[n]; if (!d) return;
   await load(d);
+  fitSlide(d);
   const mv = MOVES[n % MOVES.length];
-  if (!RM) d.firstChild.animate([{ transform: 'scale(1.04) translate(' + mv[0] + ')' }, { transform: 'scale(1.14) translate(' + mv[1] + ')' }], { duration: 9000, easing: 'linear', fill: 'forwards' });
+  if (!RM) d.firstChild.animate([{ transform: 'scale(1) translate(' + mv[0] + ')' }, { transform: 'scale(1.06) translate(' + mv[1] + ')' }], { duration: 9000, easing: 'linear', fill: 'forwards' });
   slides.forEach((s, k) => s.classList.toggle('on', k === n));
   [...dots.children].forEach((t, k) => t.classList.toggle('on', k === n));
   si = n;
@@ -582,6 +593,7 @@ function setSlides(ids) {
   ids.filter(id => !slideIds.includes(id)).forEach(id => {
     const d = document.createElement('div'); d.className = 'sl';
     const im = new Image(); im.alt = ''; im.dataset.src = IMG(id, HW); d.appendChild(im);
+    const bk = document.createElement('div'); bk.className = 'bk'; d.appendChild(bk);
     slideBox.appendChild(d); slides.push(d); slideIds.push(id);
   });
   dots.innerHTML = slides.length > 1 ? slides.map(() => '<i></i>').join('') : '';
