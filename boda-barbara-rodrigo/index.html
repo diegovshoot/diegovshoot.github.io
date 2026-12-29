@@ -610,7 +610,17 @@ const slideBox = $('#slides'), dots = $('#dots');
 const HW = Math.min(2400, Math.ceil(innerWidth * DPR / 200) * 200);
 const MOVES = [['-.8%,-.4%', '.8%,.4%'], ['.8%,.4%', '-.4%,-.8%'], ['0,.8%', '0,-.8%'], ['-.4%,.8%', '.4%,-.4%']];
 let slides = [], slideIds = [], si = -1, slideTimer = 0;
-const load = d => new Promise(res => { const im = d.firstChild; if (im.complete && im.src) return res(); im.onload = im.onerror = res; if (!im.src) im.src = im.dataset.src; });
+// carga la foto de un slide; si falla (red lenta o Drive ocupado) reintenta más liviana y, si sigue fallando, la marca para saltarla
+const load = d => new Promise(res => {
+  const im = d.firstChild; let tries = 0;
+  if (im.complete && im.naturalWidth) return res();
+  im.onload = () => res();
+  im.onerror = () => {
+    if (tries++ < 2) setTimeout(() => { im.src = im.dataset.src.replace(/=w\d+/, tries === 1 ? '=w1000' : '=w700') + '&r=' + tries; }, 600 * tries);
+    else { d.dataset.bad = '1'; res(); }
+  };
+  if (!im.src) im.src = im.dataset.src; else if (!im.complete) im.src = im.src;
+});
 // la foto llena toda la pantalla, centrada sobre las personas para que no queden cortadas
 function fitSlide(d) {
   const im = d.firstChild; if (!im.naturalWidth || !d.clientHeight) return;
@@ -626,6 +636,7 @@ addEventListener('resize', () => slides.forEach(fitSlide));
 async function showSlide(n) {
   const d = slides[n]; if (!d) return;
   await load(d);
+  if (d.dataset.bad) { if (slides.some(s => !s.dataset.bad)) return showSlide((n + 1) % slides.length); return; }   // foto que no cargó: pasa a la siguiente
   fitSlide(d);
   const mv = MOVES[n % MOVES.length];
   // en el celular (vertical) casi no hay zoom ni desplazamiento: así no se come los bordes y no se cortan brazos
@@ -644,6 +655,11 @@ function setSlides(ids) {
     const d = document.createElement('div'); d.className = 'sl';
     const im = new Image(); im.alt = ''; im.dataset.src = IMG(id, HW); d.appendChild(im);
     d.dataset.id = id;
+    // al entrar a un momento la primera foto sale al instante (ya está en caché desde la tarjeta) y luego sube a alta calidad
+    if (sub && zoomIn && zoomIn.cover === id) {
+      im.src = IMG(id, 1400);
+      if (HW > 1400) { const hi = new Image(); hi.onload = () => { im.src = hi.src; }; hi.src = IMG(id, HW); }
+    }
     slideBox.appendChild(d); slides.push(d); slideIds.push(id);
   });
   dots.innerHTML = slides.length > 1 ? slides.map(() => '<i></i>').join('') : '';
@@ -712,13 +728,14 @@ function enterAlbum(e, al, card) {
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
   e.preventDefault();
   const r = card.getBoundingClientRect();
-  ss('vsZoom', JSON.stringify({ id: al.id, cover: al.cover, name: al.name }));
+  const curCover = card.dataset.cur || al.cover;
+  ss('vsZoom', JSON.stringify({ id: al.id, cover: curCover, name: al.name }));
   const href = BASE + '?g=' + encodeURIComponent(al.id);
   if (RM) { location.href = href; return; }
   const z = document.createElement('div');
   z.className = 'zoom';
   Object.assign(z.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: '2px' });
-  z.innerHTML = (al.cover ? '<img alt="" src="' + IMG(al.cover, 800) + '">' : '') + '<div class="zt"><small>' + esc(NAME) + '</small><b>' + esc(cap(al.name)) + '</b></div>';
+  z.innerHTML = (curCover ? '<img alt="" src="' + IMG(curCover, 1400) + '">' : '') + '<div class="zt"><small>' + esc(NAME) + '</small><b>' + esc(cap(al.name)) + '</b></div>';
   document.body.appendChild(z);
   card.style.visibility = 'hidden';
   document.body.style.transition = 'opacity .8s';
@@ -730,23 +747,38 @@ function enterAlbum(e, al, card) {
   addEventListener('pageshow', ev => { if (ev.persisted) { z.remove(); card.style.visibility = ''; } }, { once: true });
 }
 const covGet = id => { try { return localStorage.getItem('vsCov1:' + id); } catch (e) { return null; } };
-// portadas de los momentos en horizontal: si la portada es vertical se busca una foto horizontal del mismo momento
+// portadas de los momentos: cada tarjeta cambia sola y al azar entre las fotos horizontales de su momento
+const covPool = {};
+const shuf = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 async function landCover(al, a) {
-  let id = covGet(al.id);
-  if (!id) {
+  let ph = covPool[al.id];
+  if (!ph) {
     try {
       const x = await fetch(API + '?format=json&g=' + encodeURIComponent(al.id), { credentials: 'omit' }).then(r => r.json());
-      const ph = x.photos || [], used = new Set(HERO || []), land = p => p.w && p.h && p.w >= p.h;
-      const cur = ph.find(p => p.id === al.cover);
-      if (cur && land(cur)) id = cur.id;
-      else { const i = Math.floor(ph.length * .55); for (let k = 0; k < ph.length; k++) { const p = ph[(i + k) % ph.length]; if (land(p) && !used.has(p.id)) { id = p.id; break; } } }
-      if (id) { try { localStorage.setItem('vsCov1:' + al.id, id); } catch (e) {} }
-    } catch (e) {}
+      ph = covPool[al.id] = (x.photos || []).filter(p => p.w && p.h && p.w >= p.h);
+    } catch (e) { ph = []; }
   }
-  if (!id || id === al.cover) return;
-  const img = a.querySelector('img'), n = new Image();
-  n.onload = () => { if (img) { img.style.opacity = 0; setTimeout(() => { img.src = n.src; img.style.opacity = 1; }, 400); } else { const m = document.createElement('img'); m.alt = ''; m.src = n.src; a.prepend(m); } };
-  n.src = IMG(id, 1400);
+  if (ph.length < 2) return;
+  const used = new Set(HERO || []);
+  let pool = ph.filter(p => !used.has(p.id)); if (pool.length < 2) pool = ph;
+  let order = shuf(pool.map(p => p.id)), i = 0;
+  const show = id => new Promise(res => {
+    const n = new Image();
+    n.onload = () => {
+      const img = a.querySelector('img');
+      if (img) { img.style.opacity = 0; setTimeout(() => { img.src = n.src; img.style.opacity = 1; a.dataset.cur = id; res(); }, 500); }
+      else { const m = document.createElement('img'); m.alt = ''; m.src = n.src; a.prepend(m); a.dataset.cur = id; res(); }
+    };
+    n.onerror = () => res();
+    n.src = IMG(id, 1400);
+  });
+  await show(order[i++]);
+  const tick = async () => {
+    if (!a.isConnected) return;
+    if (!document.hidden) { if (i >= order.length) { order = shuf(order); i = 0; } await show(order[i++]); }
+    setTimeout(tick, 5500 + Math.random() * 2500);
+  };
+  setTimeout(tick, 3500 + Math.random() * 3500);
 }
 function renderAlbums(list, fresh) {
   const key = JSON.stringify(list.map(a => [a.id, a.count, a.cover, a.name]));
