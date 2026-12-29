@@ -710,7 +710,27 @@ async function buildHero(d) {
   if (!BODA.portada) { try { localStorage.setItem(heroKey, JSON.stringify(r)); } catch (e) {} }
   return r;
 }
+// mezcla al azar y elección de fotos repartidas por todo el momento (nunca seguidas ni parecidas)
+const shuf = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const spread = (list, n) => {
+  const ids = list.map(p => p.id || p);
+  if (ids.length <= n) return shuf(ids);
+  const out = [], seg = ids.length / n;
+  for (let k = 0; k < n; k++) { const a = Math.floor(k * seg + seg * .2), b = Math.max(a + 1, Math.floor((k + 1) * seg - seg * .2)); out.push(ids[a + Math.floor(Math.random() * (b - a))]); }
+  return shuf(out);
+};
+let SUBPICK = null;
 const pickSlides = d => {
+  // dentro de un momento: banner con fotos repartidas por todo el álbum, distintas entre sí y distintas de la portada
+  if (sub && d.photos && d.photos.length >= 8) {
+    if (!SUBPICK) {
+      const wantL = innerWidth >= innerHeight, land = p => !p.w || p.w >= p.h, cov = zoomIn && zoomIn.cover;
+      let ph = d.photos.filter(p => p.id !== cov && land(p) === wantL);
+      if (ph.length < 8) ph = d.photos.filter(p => p.id !== cov);
+      SUBPICK = spread(ph, 7);
+    }
+    return (zoomIn && zoomIn.cover ? [zoomIn.cover] : []).concat(SUBPICK);
+  }
   const base = !sub && HERO && HERO.length ? HERO : d.slides && d.slides.length ? d.slides : d.photos.length ? d.photos.slice(0, 6).map(p => p.id) : (d.albums || []).filter(a => a.cover).map(a => a.cover);
   return (sub && zoomIn && zoomIn.cover ? [zoomIn.cover] : []).concat(base);
 };
@@ -748,8 +768,7 @@ function enterAlbum(e, al, card) {
 }
 const covGet = id => { try { return localStorage.getItem('vsCov1:' + id); } catch (e) { return null; } };
 // portadas de los momentos: cada tarjeta cambia sola y al azar entre las fotos horizontales de su momento
-const covPool = {};
-const shuf = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const covPool = {}, usedCov = new Set();
 async function landCover(al, a) {
   let ph = covPool[al.id];
   if (!ph) {
@@ -760,8 +779,9 @@ async function landCover(al, a) {
   }
   if (ph.length < 2) return;
   const used = new Set(HERO || []);
-  let pool = ph.filter(p => !used.has(p.id)); if (pool.length < 2) pool = ph;
-  let order = shuf(pool.map(p => p.id)), i = 0;
+  const pool = ph.filter(p => !used.has(p.id) && !usedCov.has(p.id));
+  let order = spread(pool.length >= 8 ? pool : ph, 8), i = 0;   // fotos repartidas por todo el momento, nunca vecinas ni repetidas entre tarjetas
+  order.forEach(id => usedCov.add(id));
   const show = id => new Promise(res => {
     const n = new Image();
     n.onload = () => {
@@ -775,7 +795,7 @@ async function landCover(al, a) {
   await show(order[i++]);
   const tick = async () => {
     if (!a.isConnected) return;
-    if (!document.hidden) { if (i >= order.length) { order = shuf(order); i = 0; } await show(order[i++]); }
+    if (!document.hidden) { if (i >= order.length) { const last = order[order.length - 1]; order = shuf(order); if (order[0] === last) order.push(order.shift()); i = 0; } await show(order[i++]); }
     setTimeout(tick, 5500 + Math.random() * 2500);
   };
   setTimeout(tick, 3500 + Math.random() * 3500);
@@ -790,6 +810,7 @@ function renderAlbums(list, fresh) {
   if (!AL.length) return;
   box.innerHTML = '<h2>Momentos <span class="r"><span class="live" id="live2"' + (BODA.enVivo ? '' : ' hidden') + '><i></i>En vivo</span><span class="c">' + AL.length + ' galerías · ' + AL.reduce((s, a) => s + a.count, 0) + ' fotos</span></span></h2><div class="albums"></div>';
   const wrap = box.querySelector('.albums');
+  usedCov.clear();
   AL.forEach((al, k) => {
     const a = document.createElement('a');
     a.className = 'album' + (!fresh && (prev[al.id] === undefined || al.count > prev[al.id]) ? ' new' : '');
