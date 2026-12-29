@@ -346,6 +346,7 @@ const BODA = {
   fecha:    '21 de noviembre 2026',
   lugar:    'El Quincho',             // opcional
   portada:  'SESION EXPRESS',         // opcional: nombre del momento cuyas fotos se usan en la portada (slide del inicio)
+  portadaIds: ["1CBHjabQZpS0J2_BswBlnxIv8kgyC-udD", "1ytzHfpk1MSuR5ew1vvr1SImpkE9apYPo", "1-phkGVM-GpAIXKD_MJdo9EHKuK2Ry-E4", "1zSguzoC3h-hGulHt8m8zUnyYwweWGxju", "1LLLphV_Wm9dMonhnErbdTT1EMUATGO8e", "1UtVEU1LjGKZs4j5hAOWzDLb95ugxAW7J", "1eE3JXtLjc0XtqoX5H7Rw5EtiRtBR-E_f", "1pfNecfyk_xUCOYIdSmFIn47Id_zz5W8T"], // fotos elegidas a mano (felices) que se usan mientras ese momento esté vacío
   // Mensaje de agradecimiento. Cada línea en blanco es un párrafo nuevo.
   gracias:  'Gracias por abrirnos las puertas de un día que guardarán para siempre. Fue un privilegio estar ahí, cerca de cada mirada, cada abrazo y cada momento que no se repite.\n\nEsperamos que al recorrer estas fotos vuelvan a sentir lo que vivieron. Las hicimos con todo nuestro cariño.',
   firma:    'Diego',
@@ -615,6 +616,7 @@ async function buildHero(d) {
   if (BODA.portada) {
     const r = await buildPortada(d).catch(() => null);
     if (r) { try { localStorage.setItem(heroKey, JSON.stringify(r)); } catch (e) {} return r; }
+    if (BODA.portadaIds && BODA.portadaIds.length) return BODA.portadaIds.slice();
   }
   const als = (d.albums || []).filter(a => a.count !== 0).slice(0, 8);
   if (!als.length) return null;
