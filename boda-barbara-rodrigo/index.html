@@ -136,8 +136,8 @@ html,body{overflow-x:hidden;overflow-x:clip}
 /* celular en vertical: la foto va arriba completa y los textos debajo, sin tapar a los novios */
 @media (max-aspect-ratio:3/4){
   .hero{display:block;height:auto;min-height:0;max-height:none;background:#26211c}
-  #slides{position:relative;inset:auto;height:min(112vw,56svh)}
-  .hero::after{bottom:auto;height:min(112vw,56svh);background:linear-gradient(180deg,rgba(20,16,12,.42) 0,rgba(20,16,12,0) 26%,rgba(20,16,12,0) 72%,#26211c 100%)}
+  #slides{position:relative;inset:auto;height:min(112vw,56svh);overflow:hidden}
+  .hero::after{bottom:auto;height:calc(min(112vw,56svh) + 2px);background:linear-gradient(180deg,rgba(20,16,12,.42) 0,rgba(20,16,12,0) 26%,rgba(20,16,12,0) 72%,#26211c 100%)}
   .hero .wrap{padding-top:6px;padding-bottom:44px}
   h1{font-size:clamp(44px,13vw,64px)}
   .meta{margin:18px 0 24px}
