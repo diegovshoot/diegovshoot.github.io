@@ -603,7 +603,9 @@ async function showSlide(n) {
   await load(d);
   fitSlide(d);
   const mv = MOVES[n % MOVES.length];
-  if (!RM) d.firstChild.animate([{ transform: 'scale(1) translate(' + mv[0] + ')' }, { transform: 'scale(1.06) translate(' + mv[1] + ')' }], { duration: 9000, easing: 'linear', fill: 'forwards' });
+  // en el celular (vertical) casi no hay zoom ni desplazamiento: así no se come los bordes y no se cortan brazos
+  const tall = innerWidth < innerHeight;
+  if (!RM) d.firstChild.animate([{ transform: tall ? 'scale(1)' : 'scale(1) translate(' + mv[0] + ')' }, { transform: tall ? 'scale(1.02)' : 'scale(1.06) translate(' + mv[1] + ')' }], { duration: 9000, easing: 'linear', fill: 'forwards' });
   slides.forEach((s, k) => s.classList.toggle('on', k === n));
   [...dots.children].forEach((t, k) => t.classList.toggle('on', k === n));
   si = n;
