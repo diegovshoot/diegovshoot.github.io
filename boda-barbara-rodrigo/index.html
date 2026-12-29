@@ -108,7 +108,6 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 .top .btn{height:40px;padding:0 18px;font-size:12px}
 
 /* portada */
-@media (max-aspect-ratio:3/4){.hero{height:min(100svh,138vw)!important;min-height:520px!important}}
 .hero{position:relative;height:100svh;min-height:560px;max-height:1000px;display:flex;align-items:flex-end;overflow:hidden;background:linear-gradient(160deg,#4a4138,#26211c);color:#fff}
 .sl{position:absolute;inset:0;opacity:0;transition:opacity 2s ease}
 .sl.on{opacity:1}
@@ -132,6 +131,17 @@ h1 .amp{font-style:normal;color:var(--acc2);font-weight:300;margin:0 .08em}
 .sub.go .fade{animation-delay:.5s}.sub.go .fade:nth-child(2){animation-delay:.65s}.sub.go .fade:nth-child(3){animation-delay:.8s}.sub.go .fade:nth-child(4){animation-delay:.95s}
 @keyframes up{to{opacity:1;transform:none}}
 @media(max-width:600px){.top .btn span{display:none}.top .btn{width:40px;padding:0;justify-content:center}.sdots{display:none}.meta{font-size:11px}}
+html,body{overflow-x:hidden;overflow-x:clip}
+@media(max-width:600px){.kicker{letter-spacing:.2em;gap:10px;font-size:11px}.kicker::before,.kicker::after{width:18px}.meta{gap:6px 18px}.meta span+span::before{display:none}}
+/* celular en vertical: la foto va arriba completa y los textos debajo, sin tapar a los novios */
+@media (max-aspect-ratio:3/4){
+  .hero{display:block;height:auto;min-height:0;max-height:none;background:#26211c}
+  #slides{position:relative;inset:auto;height:min(112vw,56svh)}
+  .hero::after{bottom:auto;height:min(112vw,56svh);background:linear-gradient(180deg,rgba(20,16,12,.42) 0,rgba(20,16,12,0) 26%,rgba(20,16,12,0) 72%,#26211c 100%)}
+  .hero .wrap{padding-top:6px;padding-bottom:44px}
+  h1{font-size:clamp(44px,13vw,64px)}
+  .meta{margin:18px 0 24px}
+}
 @media (prefers-reduced-motion:reduce){.intro .who,.fade,.zoom .zt *{opacity:1!important;transform:none!important;filter:none!important}}
 
 /* agradecimiento */
@@ -347,7 +357,7 @@ const BODA = {
   fecha:    '21 de noviembre 2026',
   lugar:    'El Quincho',             // opcional
   portada:  'SESION EXPRESS',         // opcional: nombre del momento cuyas fotos se usan en la portada (slide del inicio)
-  portadaFoco: {"1CBHjabQZpS0J2_BswBlnxIv8kgyC-udD": [45, 40], "1ytzHfpk1MSuR5ew1vvr1SImpkE9apYPo": [48, 50], "1-phkGVM-GpAIXKD_MJdo9EHKuK2Ry-E4": [46, 40], "1zSguzoC3h-hGulHt8m8zUnyYwweWGxju": [46, 50], "1LLLphV_Wm9dMonhnErbdTT1EMUATGO8e": [57, 45], "1UtVEU1LjGKZs4j5hAOWzDLb95ugxAW7J": [48, 50], "1eE3JXtLjc0XtqoX5H7Rw5EtiRtBR-E_f": [50, 55], "1pfNecfyk_xUCOYIdSmFIn47Id_zz5W8T": [55, 45]}, // punto (x%, y%) donde están los novios en cada foto de la portada
+  portadaFoco: {"1CBHjabQZpS0J2_BswBlnxIv8kgyC-udD": [45, 17], "1ytzHfpk1MSuR5ew1vvr1SImpkE9apYPo": [48, 27], "1-phkGVM-GpAIXKD_MJdo9EHKuK2Ry-E4": [46, 30], "1zSguzoC3h-hGulHt8m8zUnyYwweWGxju": [46, 30], "1LLLphV_Wm9dMonhnErbdTT1EMUATGO8e": [57, 32], "1UtVEU1LjGKZs4j5hAOWzDLb95ugxAW7J": [48, 30], "1eE3JXtLjc0XtqoX5H7Rw5EtiRtBR-E_f": [50, 20], "1pfNecfyk_xUCOYIdSmFIn47Id_zz5W8T": [55, 30]}, // centro de las cabezas (x%, y%) en cada foto de la portada: la página lo usa para no cortar a nadie
   portadaIds: ["1CBHjabQZpS0J2_BswBlnxIv8kgyC-udD", "1ytzHfpk1MSuR5ew1vvr1SImpkE9apYPo", "1-phkGVM-GpAIXKD_MJdo9EHKuK2Ry-E4", "1zSguzoC3h-hGulHt8m8zUnyYwweWGxju", "1LLLphV_Wm9dMonhnErbdTT1EMUATGO8e", "1UtVEU1LjGKZs4j5hAOWzDLb95ugxAW7J", "1eE3JXtLjc0XtqoX5H7Rw5EtiRtBR-E_f", "1pfNecfyk_xUCOYIdSmFIn47Id_zz5W8T"], // fotos elegidas a mano (felices) que se usan mientras ese momento esté vacío
   // Mensaje de agradecimiento. Cada línea en blanco es un párrafo nuevo.
   gracias:  'Gracias por abrirnos las puertas de un día que guardarán para siempre. Fue un privilegio estar ahí, cerca de cada mirada, cada abrazo y cada momento que no se repite.\n\nEsperamos que al recorrer estas fotos vuelvan a sentir lo que vivieron. Las hicimos con todo nuestro cariño.',
@@ -569,8 +579,14 @@ let slides = [], slideIds = [], si = -1, slideTimer = 0;
 const load = d => new Promise(res => { const im = d.firstChild; if (im.complete && im.src) return res(); im.onload = im.onerror = res; if (!im.src) im.src = im.dataset.src; });
 // la foto llena toda la pantalla, centrada sobre las personas para que no queden cortadas
 function fitSlide(d) {
-  const im = d.firstChild, f = (BODA.portadaFoco || {})[d.dataset.id];
-  im.style.objectPosition = f ? f[0] + '% ' + f[1] + '%' : '50% 38%';
+  const im = d.firstChild; if (!im.naturalWidth || !d.clientHeight) return;
+  const f = (BODA.portadaFoco || {})[d.dataset.id] || [50, 30];   // [x%, y%] del centro de las cabezas en la foto
+  const A = im.naturalWidth / im.naturalHeight, V = d.clientWidth / d.clientHeight;
+  // coloca las cabezas en el centro (horizontal) o en el tercio superior (vertical) de lo que se ve
+  const pos = (foc, vis, s) => Math.max(0, Math.min(100, (foc - s * vis) / (1 - vis) * 100));
+  let px = 50, py = 50;
+  if (A > V) px = pos(f[0] / 100, V / A, .5); else if (A < V) py = pos(f[1] / 100, A / V, .3);
+  im.style.objectPosition = px + '% ' + py + '%';
 }
 addEventListener('resize', () => slides.forEach(fitSlide));
 async function showSlide(n) {
