@@ -345,6 +345,7 @@ const BODA = {
   titulo:   '',                       // se usa solo si "novios" está vacío
   fecha:    '21 de noviembre 2026',
   lugar:    'El Quincho',             // opcional
+  portada:  'SESION EXPRESS',         // opcional: nombre del momento cuyas fotos se usan en la portada (slide del inicio)
   // Mensaje de agradecimiento. Cada línea en blanco es un párrafo nuevo.
   gracias:  'Gracias por abrirnos las puertas de un día que guardarán para siempre. Fue un privilegio estar ahí, cerca de cada mirada, cada abrazo y cada momento que no se repite.\n\nEsperamos que al recorrer estas fotos vuelvan a sentir lo que vivieron. Las hicimos con todo nuestro cariño.',
   firma:    'Diego',
@@ -587,9 +588,34 @@ function setSlides(ids) {
   if (slides.length > 1 && !slideTimer) slideTimer = setInterval(() => showSlide((si + 1) % slides.length), 6000);
 }
 let HERO = null;
-const heroKey = 'vsHero2:' + (G || BODA.driveId) + (innerWidth >= innerHeight ? 'L' : 'P');
+const heroKey = 'vsHero3:' + (G || BODA.driveId) + (innerWidth >= innerHeight ? 'L' : 'P');
 // portada de la página principal: fotos distintas a las portadas de los momentos (una de cada momento, repartidas por todo el día)
+const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const isPortada = a => !!BODA.portada && norm(a.name).includes(norm(BODA.portada));
+let heroN = -1;
+// portada con las fotos de un momento concreto (p. ej. la sesión express), sin repetir las portadas de los momentos
+async function buildPortada(d) {
+  const al = (d.albums || []).find(isPortada);
+  if (!al || !al.count) return null;
+  const x = await fetch(API + '?format=json&g=' + encodeURIComponent(al.id), { credentials: 'omit' }).then(r => r.json()).catch(() => null);
+  const ph = (x && x.photos) || [];
+  if (!ph.length) return null;
+  const used = new Set((d.albums || []).map(a => a.cover));
+  (d.albums || []).forEach(a => { try { const c = localStorage.getItem('vsCov1:' + a.id); if (c) used.add(c); } catch (e) {} });
+  const wantL = innerWidth >= innerHeight, land = p => !p.w || p.w >= p.h;
+  let pool = ph.filter(p => !used.has(p.id));
+  if (!pool.length) pool = ph;
+  const good = pool.filter(p => land(p) === wantL), src = good.length >= 3 ? good : good.concat(pool.filter(p => land(p) !== wantL));
+  const n = Math.min(8, src.length), out = [];
+  for (let i = 0; i < n; i++) out.push(src[Math.floor(i * src.length / n)].id);
+  heroN = al.count;
+  return out;
+}
 async function buildHero(d) {
+  if (BODA.portada) {
+    const r = await buildPortada(d).catch(() => null);
+    if (r) { try { localStorage.setItem(heroKey, JSON.stringify(r)); } catch (e) {} return r; }
+  }
   const als = (d.albums || []).filter(a => a.count !== 0).slice(0, 8);
   if (!als.length) return null;
   const lists = await Promise.all(als.map(a => fetch(API + '?format=json&g=' + encodeURIComponent(a.id), { credentials: 'omit' }).then(r => r.json()).then(x => x.photos || []).catch(() => [])));
@@ -600,7 +626,7 @@ async function buildHero(d) {
   [...lists.keys()].sort((a, b) => lists[b].length - lists[a].length).slice(0, 2).forEach(i => { const p = take(lists[i], .72); if (p) { used.add(p.id); out.push(p.id); } });
   if (out.length < 3) return null;
   const r = out.slice(0, 8);
-  try { localStorage.setItem(heroKey, JSON.stringify(r)); } catch (e) {}
+  if (!BODA.portada) { try { localStorage.setItem(heroKey, JSON.stringify(r)); } catch (e) {} }
   return r;
 }
 const pickSlides = d => {
@@ -609,7 +635,7 @@ const pickSlides = d => {
 };
 if (!sub) {
   try { HERO = JSON.parse(localStorage.getItem(heroKey) || 'null'); } catch (e) {}
-  if (HERO && HERO.length) buildHero(D).catch(() => {});
+  if (!BODA.portada && HERO && HERO.length) buildHero(D).catch(() => {});
   else HERO = await Promise.race([buildHero(D).catch(() => null), new Promise(r => setTimeout(() => r(null), 3500))]);
 }
 setSlides(pickSlides(D));
@@ -788,6 +814,13 @@ async function poll() {
       renderAlbums(N.albums || [], false);
       const after = AL.reduce((s, a) => s + a.count, 0);
       if (added) { layout(); if (cur >= 0) ui(); }
+      if (BODA.portada && !sub) {
+        const pa = (N.albums || []).find(isPortada);
+        if (pa && pa.count && pa.count !== heroN) {
+          const h = await buildPortada(N).catch(() => null);
+          if (h && h.join() !== (HERO || []).join()) { HERO = h; try { localStorage.setItem(heroKey, JSON.stringify(h)); } catch (e) {} slides = []; slideIds = []; si = -1; slideBox.innerHTML = ''; }
+        }
+      }
       setSlides(pickSlides(N));
       refreshMeta();
       if (wasEmpty && added && !sub) { /* primera tanda */ }
