@@ -364,8 +364,9 @@ const BODA = {
   fecha:    '21 de noviembre 2026',
   lugar:    'El Quincho',             // opcional
   portada:  'SESION EXPRESS',         // opcional: nombre del momento cuyas fotos se usan en la portada (slide del inicio)
-  portadaFoco: {"1CBHjabQZpS0J2_BswBlnxIv8kgyC-udD": [45, 17], "1ytzHfpk1MSuR5ew1vvr1SImpkE9apYPo": [48, 27], "1zSguzoC3h-hGulHt8m8zUnyYwweWGxju": [46, 30], "1LLLphV_Wm9dMonhnErbdTT1EMUATGO8e": [57, 32], "1UtVEU1LjGKZs4j5hAOWzDLb95ugxAW7J": [48, 30], "1eE3JXtLjc0XtqoX5H7Rw5EtiRtBR-E_f": [50, 20], "1pfNecfyk_xUCOYIdSmFIn47Id_zz5W8T": [55, 30]}, // centro de las cabezas (x%, y%) en cada foto de la portada: la página lo usa para no cortar a nadie
-  portadaIds: ["1CBHjabQZpS0J2_BswBlnxIv8kgyC-udD", "1ytzHfpk1MSuR5ew1vvr1SImpkE9apYPo", "1zSguzoC3h-hGulHt8m8zUnyYwweWGxju", "1LLLphV_Wm9dMonhnErbdTT1EMUATGO8e", "1UtVEU1LjGKZs4j5hAOWzDLb95ugxAW7J", "1eE3JXtLjc0XtqoX5H7Rw5EtiRtBR-E_f", "1pfNecfyk_xUCOYIdSmFIn47Id_zz5W8T"], // fotos elegidas a mano (felices) que se usan mientras ese momento esté vacío
+  portadaFoco: {"134Vp4SJOKUYIjVnHN6CwjtkngUFTjVCO": [50, 30], "1Uau2OuVBNmcex-_bWoTTLLONmoBwrt5U": [50, 40], "1irzo2djwJMcV1eAItg8IOQx67jKXtq1N": [48, 28], "19mbP-nrPOeND2W4NE5c35uWoTqNAwvyR": [50, 35], "15EUyTbJJ2pYrL3_sdU6uqUtpahplcfFb": [58, 26], "1P7ULUPOJn3EiRBi4YQ1IqYq39Gy-8CsZ": [50, 35], "1Ma9MuuOI9AP6-TuN7MtQfFEzJSwEqu5n": [49, 30], "1-nlV04GNqm8u7SKRjR_yFHZ1uBfGMHLv": [50, 24]}, // centro de las cabezas (x%, y%) en cada foto de la portada: la página lo usa para no cortar a nadie (en el celular se recorta a lo ancho, así que x centra a la pareja)
+  portadaIds: ["134Vp4SJOKUYIjVnHN6CwjtkngUFTjVCO", "1Uau2OuVBNmcex-_bWoTTLLONmoBwrt5U", "1irzo2djwJMcV1eAItg8IOQx67jKXtq1N", "19mbP-nrPOeND2W4NE5c35uWoTqNAwvyR", "15EUyTbJJ2pYrL3_sdU6uqUtpahplcfFb", "1P7ULUPOJn3EiRBi4YQ1IqYq39Gy-8CsZ", "1Ma9MuuOI9AP6-TuN7MtQfFEzJSwEqu5n", "1-nlV04GNqm8u7SKRjR_yFHZ1uBfGMHLv"], // mezcla elegida a mano: sesión express + ceremonia, fotos de cuerpo entero y centradas para que en el celular no se recorten brazos ni piernas
+  portadaFija: true,                  // true = la portada usa siempre estas fotos (no las elige sola del momento)
   // Mensaje de agradecimiento. Cada línea en blanco es un párrafo nuevo.
   gracias:  'Gracias por abrirnos las puertas de un día que guardarán para siempre. Fue un privilegio estar ahí, cerca de cada mirada, cada abrazo y cada momento que no se repite.\n\nEsperamos que al recorrer estas fotos vuelvan a sentir lo que vivieron. Las hicimos con todo nuestro cariño.',
   firma:    'Diego',
@@ -630,6 +631,7 @@ const isPortada = a => !!BODA.portada && norm(a.name).includes(norm(BODA.portada
 let heroN = -1;
 // portada con las fotos de un momento concreto (p. ej. la sesión express), sin repetir las portadas de los momentos
 async function buildPortada(d) {
+  if (BODA.portadaFija && BODA.portadaIds && BODA.portadaIds.length) return BODA.portadaIds.slice();
   const al = (d.albums || []).find(isPortada);
   if (!al || !al.count) return null;
   const x = await fetch(API + '?format=json&g=' + encodeURIComponent(al.id), { credentials: 'omit' }).then(r => r.json()).catch(() => null);
