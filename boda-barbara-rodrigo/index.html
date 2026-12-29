@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrega de fotografías · VS Wedding</title>
+<meta name="description" content="Galería de fotografías por VS Wedding. Descarga en alta resolución.">
+<meta property="og:title" content="Entrega de fotografías · VS Wedding">
+<meta property="og:description" content="Sus fotografías en alta resolución · VS Wedding">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://lh3.googleusercontent.com/d/1QfJp62qV4dABl9iOcBFuh4vft95sQVwn=w1200-h630-c">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F8F1E2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23F7F3EC'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia,serif' font-size='14' fill='%23A88A5E'%3EVS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://lh3.googleusercontent.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VS Wedding: marfil cálido, tinta suave y dorado champaña */
+:root{--bg:#F8F1E2;--panel:#EDE4D0;--ink:#13202F;--mute:#6E6C66;--line:#E4D9C2;--acc:#A3966C;--acc2:#CDBF93;--dark:#13202F;--gap:8px;--ease:cubic-bezier(.2,.8,.2,1);--cine:cubic-bezier(.77,0,.18,1);--serif:'Cormorant Garamond',Georgia,serif;--sans:Jost,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{background:var(--bg)}
+:root{--grain:linear-gradient(transparent,transparent);--grainL:linear-gradient(transparent,transparent);--wash:radial-gradient(ellipse 70% 40% at 12% 0,rgba(205,191,147,.26),transparent 70%),radial-gradient(ellipse 50% 45% at 100% 38%,rgba(205,191,147,.16),transparent 70%),radial-gradient(ellipse 60% 40% at 0 78%,rgba(163,150,108,.17),transparent 70%),radial-gradient(ellipse 70% 30% at 80% 100%,rgba(205,191,147,.22),transparent 70%)}
+body{background-color:var(--bg);background-image:var(--wash),var(--grain);background-size:100% 100%,100% 100%,100% 100%,100% 100%,220px 220px;color:var(--ink);font:300 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:1px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1600px;margin:0 auto;padding:0 clamp(14px,3vw,40px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* logo VS WEDDING */
+.lg{display:inline-block;line-height:0;color:var(--ink)}
+.lg svg{display:block;height:100%;width:auto}
+.lg.ic{height:1em}.lg.ic svg{overflow:visible}.lg.ic .g{fill:var(--acc)}
+.lg.fu{height:1em}
+
+/* intro: logo que entra en foco y cortina que se abre */
+.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;cursor:pointer}
+.intro::before,.intro::after{content:"";position:absolute;left:0;right:0;height:50.5%;background:var(--grain),var(--bg);transition:transform 1.7s var(--cine) .45s}
+.intro::before{top:0}.intro::after{bottom:0}
+.intro.out{pointer-events:none}
+.intro.out::before{transform:translateY(-100%)}.intro.out::after{transform:translateY(100%)}
+.intro.fast::before,.intro.fast::after{transition-delay:.05s;transition-duration:1.3s}
+#inBox{position:relative;z-index:1;display:grid;justify-items:center;gap:clamp(18px,3vh,30px);padding:24px;text-align:center;transition:opacity 1s ease,filter 1s ease,transform 1.4s cubic-bezier(.4,0,.2,1)}
+.intro.out #inBox{opacity:0;filter:blur(12px);transform:scale(1.08)}
+.intro .who{font:italic 300 clamp(26px,4vw,40px)/1.1 var(--serif);color:var(--mute);opacity:0;transform:translateY(10px);animation:rise 1.2s var(--ease) 4.3s forwards}
+.intro .who small{display:block;margin-top:10px;font:400 11px var(--sans);letter-spacing:.38em;text-transform:uppercase;font-style:normal}
+.intro.fast .who{animation-delay:.1s;animation-duration:.8s}
+/* logo: el monograma se transforma en el logo completo */
+.mo{width:min(88vw,580px);line-height:0}
+.mo svg{display:block;width:100%;height:auto;overflow:visible}
+.mo .full .l{opacity:0}
+.mo .iv,.mo .ig{opacity:0}
+.mo .ig path{fill:var(--acc)}
+.mo .iv path{fill:var(--ink)}
+.mo .vf{opacity:0}
+.intro.fast .mo .full .l,.intro.done .mo .full .l{opacity:1!important;transform:none!important}
+.intro.fast .mo .iv,.intro.fast .mo .ig,.intro.done .mo .iv,.intro.done .mo .ig{display:none!important}
+.intro .wait{font:400 11px var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--acc);opacity:0;transition:opacity .8s;display:flex;flex-direction:column;align-items:center;gap:12px}
+.intro .wait::after{content:"";width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--acc),transparent);background-size:200% 100%;animation:shim 1.4s linear infinite}
+.intro .wait.on{opacity:1}
+@keyframes shim{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes focus{to{opacity:1;filter:blur(0);letter-spacing:.06em}}
+@keyframes line{to{transform:none}}
+@keyframes spread{to{opacity:1;letter-spacing:.62em}}
+@keyframes rise{to{opacity:1;transform:none}}
+#slides{position:absolute;inset:0}
+.reveal #slides{animation:settle 3.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes settle{from{transform:scale(1.15);filter:brightness(.6) saturate(.7)}to{transform:none;filter:none}}
+
+/* entrada cinematográfica a un momento (la foto crece hasta llenar la pantalla) */
+.zoom{position:fixed;z-index:120;overflow:hidden;background:#2a241e;pointer-events:none}
+.zoom img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.zoom::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(20,16,12,.15),rgba(20,16,12,.6));opacity:0;transition:opacity 1s ease}
+.zoom.full{inset:0}
+.zoom.full::after,.zoom.dim::after{opacity:1}
+.zoom .zt{position:absolute;inset:0;z-index:1;display:grid;place-content:center;justify-items:center;gap:14px;color:#fff;text-align:center;padding:24px}
+.zoom .zt small{font:400 12px var(--sans);letter-spacing:.38em;text-transform:uppercase;color:var(--acc2);opacity:0;transform:translateY(10px);transition:opacity .9s ease .35s,transform 1.1s var(--ease) .35s}
+.zoom .zt b{font:italic 300 clamp(48px,8vw,110px)/1 var(--serif);text-transform:capitalize;opacity:0;filter:blur(12px);letter-spacing:.12em;transition:opacity 1.1s ease .2s,filter 1.1s ease .2s,letter-spacing 1.6s var(--ease) .2s;text-shadow:0 2px 30px rgba(0,0,0,.3)}
+.zoom.dim .zt small,.zoom.full .zt small{opacity:1;transform:none}
+.zoom.dim .zt b,.zoom.full .zt b{opacity:1;filter:none;letter-spacing:0}
+.zoom.out{transition:opacity 1.5s ease,filter 1.5s ease,transform 1.8s var(--ease);opacity:0;filter:blur(10px);transform:scale(1.06)}
+
+/* velo para volver: cortina marfil que se cierra */
+.veil{position:fixed;inset:0;z-index:130;pointer-events:none}
+.veil::before,.veil::after{content:"";position:absolute;left:0;right:0;height:50.5%;background:var(--grain),var(--bg);transition:transform .9s var(--cine)}
+.veil::before{top:0;transform:translateY(-100%)}.veil::after{bottom:0;transform:translateY(100%)}
+.veil.on{pointer-events:auto}
+.veil.on::before,.veil.on::after{transform:none}
+
+/* barra superior */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px clamp(16px,3vw,40px);color:#fff;opacity:0;transition:background .4s,padding .4s,color .4s,box-shadow .4s,opacity 1.2s ease 1.4s}
+.go .top{opacity:1}
+.top.solid{background:rgba(247,243,236,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding-block:12px;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.mark .lg{font-size:40px;color:currentColor;transition:font-size .4s}
+.top.solid .mark .lg{font-size:34px}
+.top .actions{gap:18px}
+.back{font:400 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;display:inline-flex;gap:6px;align-items:center;opacity:.9}
+.back:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 26px;border-radius:999px;font:400 13px var(--sans);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;transition:transform .25s var(--ease),background .25s,color .25s,box-shadow .25s,border-color .25s}
+.btn.a{background:var(--acc);color:var(--ink)}
+.btn.a:hover{transform:translateY(-2px);background:#B4A77C;box-shadow:0 10px 26px rgba(163,150,108,.35)}
+.btn.o{border:1px solid rgba(255,255,255,.7);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.btn.o:hover{background:#fff;color:var(--ink)}
+.top .btn{height:40px;padding:0 18px;font-size:12px}
+
+/* portada */
+.hero{position:relative;height:100svh;min-height:560px;max-height:1000px;display:flex;align-items:flex-end;overflow:hidden;background:linear-gradient(160deg,#4a4138,#26211c);color:#fff}
+.sl{position:absolute;inset:0;opacity:0;transition:opacity 2s ease}
+.sl.on{opacity:1}
+.sl img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,12,.42) 0,rgba(20,16,12,0) 24%,rgba(20,16,12,0) 42%,rgba(20,16,12,.66) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(40px,7vw,90px);text-align:center;display:flex;flex-direction:column;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:14px;font:400 12px var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--acc2);margin-bottom:18px}
+.kicker::before,.kicker::after{content:"";width:28px;height:1px;background:currentColor}
+h1{font:italic 300 clamp(50px,9vw,128px)/.95 var(--serif);letter-spacing:-.01em;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.25);max-width:14ch}
+h1 .amp{font-style:normal;color:var(--acc2);font-weight:300;margin:0 .08em}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:22px 0 32px;color:#f3efe8;font:400 13px var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.meta span+span::before{content:"·";margin-right:14px;color:var(--acc2)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+.sdots{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;z-index:1;display:flex;gap:6px}
+.sdots i{width:22px;height:2px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden;position:relative}
+.sdots i.on::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:prog 6s linear forwards}
+@keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.fade{opacity:0;transform:translateY(24px)}
+.go .fade{animation:up 1.3s var(--ease) 1.1s forwards}
+.go .fade:nth-child(2){animation-delay:1.25s}.go .fade:nth-child(3){animation-delay:1.4s}.go .fade:nth-child(4){animation-delay:1.55s}
+.sub.go .fade{animation-delay:.5s}.sub.go .fade:nth-child(2){animation-delay:.65s}.sub.go .fade:nth-child(3){animation-delay:.8s}.sub.go .fade:nth-child(4){animation-delay:.95s}
+@keyframes up{to{opacity:1;transform:none}}
+@media(max-width:600px){.top .btn span{display:none}.top .btn{width:40px;padding:0;justify-content:center}.sdots{display:none}.meta{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.intro .who,.fade,.zoom .zt *{opacity:1!important;transform:none!important;filter:none!important}}
+
+/* agradecimiento */
+.note{padding:clamp(64px,10vw,130px) 0 clamp(20px,3vw,36px);text-align:center}
+.note .kicker{color:var(--acc);white-space:nowrap}
+.note h2{font:italic 300 clamp(40px,5.5vw,68px)/1.05 var(--serif);margin-bottom:26px;text-wrap:balance}
+.note p{font:300 clamp(20px,2.2vw,27px)/1.55 var(--serif);max-width:40ch;margin:0 auto 16px;text-wrap:pretty;color:#4a433b}
+.note .sig{display:block;margin-top:26px;font:italic 400 26px var(--serif);color:var(--acc)}
+.note .sig small{display:block;margin-top:4px;font:400 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--mute);font-style:normal}
+.note .exp{display:inline-block;margin-top:28px;padding:10px 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mute)}
+
+/* en vivo */
+.live{display:inline-flex;align-items:center;gap:8px;font:400 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--acc)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgba(168,138,94,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(168,138,94,0)}100%{box-shadow:0 0 0 0 rgba(168,138,94,0)}}
+.toast{position:fixed;left:50%;bottom:22px;z-index:60;transform:translate(-50%,30px);opacity:0;background:var(--dark);color:#f3efe8;padding:12px 20px;border-radius:999px;font:400 13px var(--sans);letter-spacing:.06em;box-shadow:0 14px 40px rgba(0,0,0,.25);transition:opacity .5s,transform .6s var(--ease);display:flex;gap:10px;align-items:center;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast i{width:7px;height:7px;border-radius:50%;background:var(--acc2)}
+
+/* secciones */
+.sec{padding-top:clamp(40px,5vw,72px);scroll-margin-top:70px}
+.sec h2{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 16px;font:400 clamp(30px,3.2vw,42px)/1.1 var(--serif);margin-bottom:24px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.sec h2 .r{display:flex;gap:18px;align-items:center}
+.sec h2 .c{font:400 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:clamp(14px,2vw,26px);counter-reset:al}
+.album{position:relative;aspect-ratio:3/2;outline:1px solid rgba(255,255,255,.42);outline-offset:-14px;border-radius:2px;overflow:hidden;background:var(--panel);transition:transform .7s var(--ease),box-shadow .7s;opacity:0;transform:translateY(30px)}
+.album.vis{opacity:1;transform:none;transition:opacity 1s ease,transform 1s var(--ease),box-shadow .7s}
+.album:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(60,45,25,.16)}
+.album img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease),filter 1s,opacity .8s}
+.album:hover img{transform:scale(1.05)}
+[hidden]{display:none!important}
+.album:hover{outline-offset:-9px;outline-color:rgba(255,255,255,.75)}
+.album::after{counter-increment:al;content:"N\00B0  " counter(al,decimal-leading-zero);position:absolute;top:26px;left:30px;font:italic 400 20px/1 var(--serif);letter-spacing:.14em;color:rgba(255,255,255,.92);text-shadow:0 1px 12px rgba(0,0,0,.4)}
+@media(min-width:1150px){.album:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:21/9}}
+@media(max-width:600px){.album{aspect-ratio:4/3;outline-offset:-10px}.album::after{top:20px;left:24px;font-size:17px}.album div{padding:80px 20px 26px}.album b{font-size:36px}.album small{margin-top:10px;font-size:12px}}
+.album div{position:absolute;inset:auto 0 0;padding:100px 28px 34px;background:linear-gradient(transparent,rgba(25,20,15,.74));color:#fff;text-align:center}
+.album b{display:block;font:italic 400 clamp(36px,4vw,56px)/1.05 var(--serif);text-shadow:0 2px 24px rgba(0,0,0,.35);text-transform:capitalize}
+.album small{display:block;margin-top:12px;font:400 12px var(--sans);letter-spacing:.3em;text-transform:uppercase;opacity:.85}
+.album em{display:inline-block;margin-top:14px;font:400 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;font-style:normal;color:var(--acc2);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .5s var(--ease)}
+.album:hover em,.album:focus-visible em{opacity:1;transform:none}
+@media (hover:none){.album em{opacity:1;transform:none}}
+.album.new::before{content:"Nuevas fotos";position:absolute;top:22px;right:26px;z-index:1;background:var(--acc);color:#fff;font:400 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.grid{padding-bottom:40px}
+.row{display:flex;gap:var(--gap);margin-bottom:var(--gap)}
+.ph{position:relative;flex:none;overflow:hidden;background:var(--panel);border-radius:2px;cursor:zoom-in;opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s var(--ease)}
+.ph.vis{opacity:1;transform:none}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease,transform 1.2s var(--ease)}
+.ph img.ok{opacity:1}
+.ph:hover img{transform:scale(1.035)}
+.ph .dl{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.9);color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.12);opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s var(--ease),background .2s,color .2s}
+.ph:hover .dl,.ph:focus-within .dl,.ph:focus .dl{opacity:1;transform:none}
+.ph .dl:hover{background:var(--acc);color:#fff}
+@media (hover:none){.ph .dl{opacity:1;transform:none;width:32px;height:32px;right:6px;bottom:6px}.ph .dl svg{width:15px;height:15px}}
+.empty{padding:70px 0 90px;text-align:center;color:var(--mute);font:italic 300 24px/1.5 var(--serif)}
+.empty .live{display:flex;justify-content:center;margin-bottom:14px}
+
+/* cierre */
+.love{background:radial-gradient(ellipse 60% 50% at 50% 0,rgba(163,150,108,.2),transparent 70%),radial-gradient(ellipse 50% 40% at 100% 100%,rgba(163,150,108,.12),transparent 70%),var(--grainL),var(--dark);color:#f3efe8;margin-top:32px;text-align:center}
+.love .wrap{padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(64px,9vw,120px);display:flex;flex-direction:column;align-items:center}
+.love h2{font:italic 300 clamp(40px,6vw,76px)/1 var(--serif);text-wrap:balance;max-width:16ch}
+.love .lead{color:#c9c1b4;font-size:17px;margin:20px 0 36px;max-width:50ch}
+.love .btn.o{border-color:rgba(255,255,255,.35)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;width:100%;max-width:980px;margin-top:56px;text-align:left}
+.steps div{border:1px solid #34302b;border-radius:2px;padding:20px 22px}
+.steps b{display:block;font:italic 400 24px/1.1 var(--serif);color:var(--acc2);margin-bottom:6px}
+.steps span{color:#a9a196;font-size:14px}
+footer{padding:40px 0 52px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 32px;align-items:center}
+footer .lg{font-size:62px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:13px;letter-spacing:.08em}
+footer a:hover{color:var(--acc)}
+
+/* visor */
+.lb{position:fixed;inset:0;z-index:50;display:none;-webkit-user-select:none;user-select:none}
+.lb.on{display:block}
+.lb .bg{position:absolute;inset:0;background:var(--bg);opacity:0}
+.stage{position:absolute;inset:0;overflow:hidden;touch-action:none}
+.stage img{position:absolute;transform-origin:0 0;border-radius:2px;box-shadow:0 30px 80px rgba(60,45,25,.22);-webkit-user-drag:none;will-change:transform}
+.ui{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:10px;padding:12px clamp(12px,2vw,24px);opacity:0;transition:opacity .35s}
+.count{font:italic 400 22px var(--serif);white-space:nowrap}
+.count span{color:var(--mute)}
+.name{flex:1;color:var(--mute);font-size:12px;letter-spacing:.06em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:background .2s}
+.ic:hover{background:var(--panel)}
+.ui .btn{height:42px;padding:0 18px;font-size:12px}
+.nav{position:absolute;top:50%;margin-top:-26px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 6px 20px rgba(60,45,25,.12);opacity:0;transition:opacity .35s,background .2s,color .2s}
+.nav:hover{background:var(--acc);color:#fff}
+.nav[disabled]{visibility:hidden}
+.nav.p{left:clamp(8px,2vw,24px)}.nav.n{right:clamp(8px,2vw,24px)}
+.lb.ready .ui,.lb.ready .nav{opacity:1}
+.bar{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--acc);opacity:0;transition:opacity .3s}
+.lb.loading .bar{opacity:1;animation:load 2.5s cubic-bezier(.1,.7,.2,1) forwards}
+@keyframes load{from{width:0}to{width:85%}}
+@media(max-width:600px){.nav{display:none}.ui .btn span{display:none}.ui .btn{width:42px;padding:0;justify-content:center}}
+
+/* registro antes de descargar */
+.gate{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(30,25,20,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;overflow-y:auto}
+.gate.on{opacity:1;visibility:visible}
+.gcard{position:relative;width:min(460px,100%);background:var(--bg);border-radius:4px;padding:34px 28px 24px;box-shadow:0 30px 80px rgba(0,0,0,.25);transform:translateY(18px) scale(.98);transition:transform .45s var(--ease);text-align:center}
+.gate.on .gcard{transform:none}
+.gcard .lg{font-size:70px;margin-bottom:18px}
+.gcard h3{font:italic 400 30px/1.1 var(--serif);margin-bottom:8px}
+.gcard p{color:var(--mute);font-size:14px;margin-bottom:6px}
+.gcard .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:420px){.gcard .two{grid-template-columns:1fr}}
+.gcard label{display:block;text-align:left;font:400 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;margin:14px 0 6px}
+.gcard input{width:100%;height:48px;border:1px solid var(--line);border-radius:2px;padding:0 14px;font:300 16px var(--sans);background:#fff;color:var(--ink)}
+.gcard input:focus{outline:1px solid var(--acc);border-color:var(--acc)}
+.gcard .btn{width:100%;justify-content:center;margin-top:14px}
+.gcard small{display:block;color:var(--mute);font-size:12px;margin-top:14px;line-height:1.5}
+.gerr{color:#a3341c;font-size:13px;min-height:18px;margin-top:8px}
+.gx{position:absolute;top:10px;right:10px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+</style>
+<script>
+/* textura de papel: grano generado en el navegador (sin costuras) */
+(function(){try{var mk=function(r,g,b,a){var S=220,c=document.createElement('canvas');c.width=c.height=S;var x=c.getContext('2d'),im=x.createImageData(S,S),d=im.data;for(var i=0;i<d.length;i+=4){var v=Math.random();d[i]=r;d[i+1]=g;d[i+2]=b;d[i+3]=v*v*a}x.putImageData(im,0,0);return 'url('+c.toDataURL()+')'},s=document.documentElement.style;s.setProperty('--grain',mk(92,72,40,50));s.setProperty('--grainL',mk(245,236,214,26))}catch(e){}})();
+</script>
+</head>
+<body>
+<div class="intro" id="intro" aria-hidden="true"><div id="inBox"></div></div>
+<div class="veil" id="veil" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<header class="top" id="top">
+  <a class="mark" id="mark" href="#" aria-label="VS Wedding"></a>
+  <nav class="actions" id="topnav"></nav>
+</header>
+
+<section class="hero" id="hero">
+  <div id="slides"></div>
+  <div class="wrap">
+    <p class="kicker fade" id="kick">Entrega de fotografías</p>
+    <h1 class="fade" id="title"></h1>
+    <p class="meta fade" id="meta"></p>
+    <div class="actions fade">
+      <button class="btn a" id="see"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>Ver fotos</button>
+      <a class="btn o" id="all" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 17v3h16v-3"/></svg>Descargar todo</a>
+    </div>
+  </div>
+  <div class="sdots" id="dots"></div>
+</section>
+
+<div class="wrap">
+  <section class="note" id="note" hidden></section>
+  <section class="sec" id="albums" hidden></section>
+  <section class="sec" id="fotos">
+    <h2>Fotografías <span class="r"><span class="live" id="live1" hidden><i></i>En vivo</span><span class="c" id="count"></span></span></h2>
+    <div class="grid" id="grid"></div>
+  </section>
+</div>
+
+<section class="love" id="love">
+  <div class="wrap">
+    <p class="kicker">Gracias por elegirnos</p>
+    <h2>Fue un honor contar su historia</h2>
+    <p class="lead">Si disfrutaron sus fotos, nos ayudan muchísimo compartiéndolas y contándole a otras parejas. Así seguimos acompañando matrimonios como el suyo.</p>
+    <div class="actions" id="loveBtns"></div>
+    <div class="steps">
+      <div><b>Compartan</b><span>Publiquen sus favoritas y etiquétennos en Instagram.</span></div>
+      <div><b>Recomienden</b><span>Si alguien se casa pronto, cuéntenle de nosotros.</span></div>
+      <div><b>Respalden</b><span>Descarguen todo y guarden una copia en otro lugar.</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><a id="flogo" href="#"></a><p id="foot" style="margin-top:12px"></p></div>
+    <nav id="links"></nav>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visor de fotos">
+  <div class="bg"></div>
+  <div class="stage" id="stage"></div>
+  <div class="ui">
+    <span class="count" id="cnt"></span>
+    <span class="name" id="nm"></span>
+    <a class="btn a" id="dl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 17v3h16v-3"/></svg><span>Descargar</span></a>
+    <button class="ic" id="close" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <button class="nav p" id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="nav n" id="next" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="bar"></div>
+</div>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gT">
+  <form class="gcard" id="gateForm" novalidate>
+    <button type="button" class="ic gx" id="gClose" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div id="gLogo"></div>
+    <h3 id="gT">Antes de descargar</h3>
+    <p>Déjennos sus datos. Solo se los pediremos una vez.</p>
+    <div class="two">
+      <div><label for="gName">Nombre</label><input id="gName" autocomplete="given-name" required></div>
+      <div><label for="gLast">Apellido</label><input id="gLast" autocomplete="family-name" required></div>
+    </div>
+    <label for="gMail">Correo</label><input id="gMail" type="email" autocomplete="email" inputmode="email" required>
+    <label for="gPhone">WhatsApp / teléfono</label><input id="gPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+56 9 1234 5678" required>
+    <input id="gHp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="gerr" id="gErr" role="alert"></div>
+    <button class="btn a" type="submit"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 17v3h16v-3"/></svg>Descargar</button>
+    <small>Usamos estos datos solo para saber quién descargó las fotos y poder escribirles sobre su galería. No los compartimos con nadie.</small>
+  </form>
+</div>
+
+<script>
+/* ================== DATOS DE CADA ENTREGA (editar solo esto) ================== */
+const BODA = {
+  driveId:  '1RtoxAUMhDQQGhVj4cg-c5svu-1ATgP7K', // ID de la carpeta de Drive de la boda (lo que va después de /folders/)
+  novios:   'Bárbara & Rodrigo',
+  titulo:   '',                       // se usa solo si "novios" está vacío
+  fecha:    '21 de noviembre 2026',
+  lugar:    'El Quincho',             // opcional
+  // Mensaje de agradecimiento. Cada línea en blanco es un párrafo nuevo.
+  gracias:  'Gracias por abrirnos las puertas de un día que guardarán para siempre. Fue un privilegio estar ahí, cerca de cada mirada, cada abrazo y cada momento que no se repite.\n\nEsperamos que al recorrer estas fotos vuelvan a sentir lo que vivieron. Las hicimos con todo nuestro cariño.',
+  firma:    'Diego',
+  enVivo:   true,                     // true mientras sigues subiendo fotos (muestra "En vivo"); la página igual revisa cambios cada pocos minutos
+  hasta:    '',                       // opcional: '31 de marzo 2027' para avisar hasta cuándo estará disponible
+  resena:   '',                       // opcional: link para dejar reseña
+  web:      'https://vshootbodas.netlify.app',
+  instagram:'vshootbodas',
+  whatsapp: '56934344425',
+  correo:   'visualshootls@gmail.com'
+};
+// URL del Apps Script "VS Wedding" (Code.gs). Lee las fotos de Drive y guarda los registros en la hoja de BASE DE DATOS.
+// Es la misma para todas las bodas: se pega una sola vez.
+const API_URL = 'https://script.google.com/macros/s/AKfycbxhn0SBGS7gYNua_RSOgqhEVcjT2l2TQjI75DPv7QMtw4RWJUeDGzL5hXrIMOaOLHkE/exec';
+/* ============================================================================== */
+
+(async () => {
+const API = API_URL;
+const G = new URLSearchParams(location.search).get('g') || '';
+const sub = !!G && G !== BODA.driveId;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap = s => String(s).toLowerCase().replace(/(^|\s)\S/g, m => m.toUpperCase());
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DPR = Math.min(window.devicePixelRatio || 1, 2);
+const IMG = (id, w) => 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(id) + '=w' + w;
+const DL = id => 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(id);
+const THUMB = innerWidth < 600 ? 600 : 1000;
+const HI = () => Math.min(3200, Math.ceil(Math.max(innerWidth, innerHeight) * DPR / 200) * 200);
+const ICON_DL = '<svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 17v3h16v-3"/></svg>';
+const LF = ["M740 205C739 204 738 203 737 201C736 199 735 195 733 192C730 186 729 184 726 176C725 173 722 169 721 166C720 163 718 159 717 158C716 155 714 152 709 139C707 136 705 132 705 131C703 127 699 117 696 112C695 109 693 106 693 105C692 103 690 98 684 87C683 84 681 80 680 78C678 72 675 65 672 60C671 58 669 54 668 52C663 41 662 38 659 31C652 17 646 11 638 9C628 7 630 4 640 4C645 5 661 5 677 5C706 5 706 5 706 6C706 8 706 8 698 9C692 10 689 12 687 15C685 18 685 26 687 28C687 29 688 31 689 33C689 34 691 38 693 41C697 50 698 53 700 58C702 62 704 67 708 74C709 77 711 80 711 81C713 85 716 93 719 98C720 101 722 104 723 106C724 110 726 114 730 122C731 125 733 128 733 129C735 133 738 140 741 146C743 150 744 153 744 153C744 153 745 156 747 160C749 163 750 166 750 167C750 169 752 167 753 164C755 159 757 154 757 153C758 152 758 150 759 149C760 147 761 145 761 144C762 143 762 141 762 141C762 141 762 139 763 138C764 135 766 132 768 126C769 123 770 120 771 119C771 117 773 114 777 103C780 94 782 89 783 87C784 86 784 84 785 83C786 81 787 79 787 78C788 77 788 75 788 75C788 75 788 73 789 72C790 69 792 66 794 60C795 57 796 54 797 53C802 40 806 29 806 24C806 15 796 8 785 9C782 10 780 6 782 5C783 4 807 5 810 5C811 6 843 5 843 4C844 4 847 5 847 7C847 8 845 9 841 10C833 10 824 16 819 25C815 29 812 36 812 37C812 38 812 39 811 40C811 41 810 43 809 45C808 46 808 48 807 49C807 50 806 52 805 54C805 56 804 58 803 59C803 60 801 65 799 70C797 75 795 80 795 81C794 82 793 85 792 88C790 94 788 97 787 100C786 101 786 103 786 103C786 103 786 105 785 106C785 107 784 109 783 111C782 112 782 114 781 115C781 117 779 121 775 131C772 140 770 145 769 147C768 148 768 150 767 151C766 153 765 155 765 156C764 157 764 159 764 159C764 159 764 161 763 162C763 163 762 165 761 167C760 168 760 170 759 171C758 173 754 186 748 199C746 205 744 207 740 205Z", "M866 210C864 210 864 208 865 207C865 206 868 206 871 206C885 205 889 203 891 195C893 188 893 23 891 19C888 12 884 10 872 9C867 8 865 8 865 6C865 5 867 4 869 4C873 5 942 5 943 4C944 4 947 5 947 7C947 9 945 9 941 9C927 9 921 13 920 24C919 29 919 186 920 192C921 202 925 205 940 206C946 206 946 206 946 208C946 210 946 210 906 210C885 210 866 210 866 210Z", "M1026 214C1020 213 1019 213 1010 211C1002 209 999 207 992 203C987 201 987 200 986 190C986 177 985 173 985 171C985 169 985 164 984 160C984 155 984 151 984 151C983 149 985 147 986 147C987 148 988 149 989 151C990 156 992 159 994 165C995 167 996 169 996 169C996 170 1004 183 1008 188C1013 195 1024 204 1028 204C1028 204 1029 204 1029 205C1030 206 1042 208 1046 208C1057 208 1067 204 1073 198C1086 186 1086 161 1073 143C1067 134 1058 126 1035 112C1020 103 1013 97 1006 91C1000 85 994 78 993 73C992 72 991 70 991 69C987 58 989 39 995 28C1009 4 1049 -6 1084 5C1093 8 1095 10 1097 12C1098 14 1099 54 1099 56C1097 58 1094 57 1094 54C1094 51 1091 43 1087 35C1076 13 1061 5 1039 8C1017 11 1006 35 1015 58C1020 69 1031 79 1059 96C1064 99 1074 106 1080 111C1093 119 1104 134 1106 145C1107 151 1107 152 1107 158C1107 196 1073 219 1026 214Z", "M1229 215C1221 213 1214 211 1206 208C1188 202 1172 185 1166 166C1162 154 1162 157 1162 89C1161 21 1161 19 1158 15C1155 11 1150 10 1138 9C1135 9 1134 8 1134 6C1135 4 1134 4 1154 5C1160 5 1172 5 1180 5C1215 5 1214 5 1215 6C1216 8 1215 9 1205 10C1199 10 1195 12 1192 15C1188 19 1188 18 1188 82C1188 142 1188 147 1191 155C1191 157 1192 159 1192 160C1196 177 1212 195 1229 201C1261 211 1296 198 1307 171C1307 169 1308 166 1309 165C1310 163 1311 156 1312 151C1313 147 1313 36 1312 33C1309 19 1300 10 1288 10C1284 9 1283 9 1283 7C1283 5 1285 4 1298 5C1310 6 1328 6 1340 5C1347 4 1350 5 1350 7C1350 9 1349 9 1345 10C1336 11 1330 15 1326 23C1323 30 1323 32 1323 88C1323 145 1322 158 1319 164C1318 165 1318 166 1318 166C1318 168 1312 179 1310 184C1303 194 1291 203 1279 209C1277 209 1276 210 1275 210C1275 210 1274 210 1273 211C1264 214 1241 216 1229 215Z", "M1500 211C1497 211 1499 206 1502 207C1502 207 1505 207 1507 206C1520 205 1523 200 1517 187C1517 186 1514 179 1504 160C1503 157 1500 151 1498 146C1495 141 1491 133 1489 127C1486 122 1483 115 1481 112C1478 105 1481 105 1447 105C1415 106 1418 105 1415 113C1414 114 1414 116 1413 117C1413 117 1411 123 1408 129C1405 135 1403 141 1403 141C1402 141 1402 142 1402 142C1402 143 1401 145 1400 148C1399 150 1398 153 1397 154C1397 155 1396 157 1395 159C1390 171 1388 174 1387 181C1384 195 1393 205 1411 206C1418 207 1419 207 1420 209C1420 211 1418 211 1411 211C1407 211 1397 211 1389 210C1378 210 1368 210 1358 211C1343 212 1341 211 1341 209C1341 207 1342 207 1347 206C1350 206 1353 205 1357 203C1363 201 1372 189 1378 176C1380 171 1380 170 1384 163C1385 161 1386 158 1387 156C1387 155 1388 153 1388 153C1388 153 1391 147 1393 142C1393 141 1394 138 1395 137C1396 136 1396 134 1397 133C1397 133 1399 127 1402 121C1405 115 1407 109 1407 109C1408 109 1408 108 1408 108C1408 107 1409 105 1410 102C1411 99 1413 96 1414 94C1414 93 1415 91 1415 90C1416 88 1419 81 1421 78C1421 77 1422 75 1422 75C1422 75 1423 73 1427 63C1428 62 1429 60 1429 59C1429 58 1431 55 1432 53C1432 51 1434 48 1435 46C1436 42 1439 37 1441 32C1441 31 1442 29 1442 29C1442 29 1443 27 1444 25C1445 22 1447 19 1447 17C1448 15 1449 13 1449 12C1454 1 1457 -1 1460 5C1461 7 1465 15 1469 24C1473 32 1477 42 1479 45C1481 48 1484 56 1487 62C1492 72 1499 86 1507 103C1509 106 1512 114 1515 120C1518 126 1523 136 1526 143C1529 149 1534 158 1536 163C1538 168 1540 172 1541 173C1541 174 1542 176 1544 179C1554 197 1561 205 1570 206C1574 207 1575 208 1575 209C1575 212 1574 212 1554 211C1540 210 1507 211 1503 212C1502 212 1501 212 1500 211ZM1474 96C1473 95 1470 89 1467 81C1451 48 1448 42 1448 41C1448 40 1446 41 1445 44C1444 45 1443 48 1442 51C1441 53 1440 55 1440 55C1440 55 1439 57 1438 59C1436 65 1434 68 1432 74C1430 78 1429 81 1429 81C1428 81 1428 82 1428 82C1428 83 1427 85 1426 87C1423 94 1422 97 1422 97C1423 99 1474 97 1474 96Z", "M1586 211C1582 210 1586 206 1590 207C1602 208 1610 203 1611 195C1613 186 1613 23 1611 19C1608 13 1604 11 1593 10C1588 10 1586 10 1586 9C1583 5 1587 5 1612 6C1619 6 1631 6 1643 6C1665 5 1666 5 1666 8C1666 10 1666 10 1659 10C1645 11 1641 14 1640 23C1640 25 1639 172 1639 184C1639 195 1641 200 1647 202C1651 203 1693 204 1700 203C1706 202 1715 199 1717 197C1717 196 1718 196 1719 196C1722 196 1738 176 1738 172C1738 172 1738 171 1739 171C1739 170 1742 162 1742 161C1742 159 1744 157 1745 157C1747 157 1747 159 1747 163C1746 165 1746 170 1746 173C1745 177 1745 181 1745 183C1744 188 1744 192 1744 201C1744 213 1754 211 1664 212C1622 212 1587 211 1586 211Z", "M361 766C353 765 347 765 340 763C330 761 315 756 307 753C306 752 304 751 302 751C298 749 292 746 289 744C288 743 287 742 286 742C285 742 283 740 280 738C252 720 230 695 209 657C207 653 193 625 191 621C190 620 189 617 188 614C182 601 180 597 180 597C180 597 179 594 177 591C173 582 172 579 170 574C168 570 166 565 162 558C161 555 159 552 159 551C158 550 157 547 156 544C154 539 152 537 148 528C146 523 144 519 141 512C140 509 138 506 137 504C135 499 134 495 131 489C127 482 127 480 124 475C123 473 121 469 120 466C119 463 117 460 117 459C115 455 112 448 109 442C107 438 106 435 106 435C106 435 105 432 103 429C99 420 98 417 96 412C94 408 92 403 88 396C87 393 85 390 85 389C84 388 83 385 82 382C81 379 79 375 78 373C77 371 75 368 75 367C74 366 73 363 72 360C70 357 68 353 67 350C64 344 62 338 61 337C60 336 58 332 56 328C40 302 30 295 2 292C-1 291 -1 285 1 283C3 282 22 283 33 284C47 285 102 285 143 283C172 282 179 282 179 287C179 291 178 292 173 292C153 292 137 299 132 309C130 313 128 322 129 324C129 325 129 326 129 326C129 328 131 336 135 346C137 350 139 356 140 359C141 362 143 365 143 367C144 368 144 370 145 372C145 373 146 376 147 377C148 379 148 381 149 383C150 384 150 387 151 388C152 390 153 392 153 393C154 396 156 401 157 403C157 404 158 407 160 411C162 417 164 422 165 425C166 426 166 428 167 429C168 431 169 433 169 434C170 435 170 437 170 437C170 437 170 439 171 440C172 441 172 443 173 444C174 445 174 447 174 447C174 447 174 449 175 450C176 451 176 453 177 454C180 461 184 472 185 474C186 475 186 477 187 478C188 479 188 481 188 481C188 482 188 483 189 483C189 483 190 486 192 490C193 493 195 497 195 498C199 506 200 509 200 510C200 510 200 511 201 511C201 511 202 515 204 518C206 522 208 527 208 528C212 536 213 539 215 542C216 546 217 547 221 556C226 568 230 577 236 588C238 593 242 600 243 603C279 678 307 715 341 736C365 750 396 754 421 747C422 746 425 746 427 745C447 739 465 724 474 706C484 685 485 653 475 630C472 623 470 618 469 616C468 615 466 612 464 609C449 584 423 561 375 531C318 494 297 477 278 448C275 443 267 428 266 425C266 424 265 422 264 420C257 401 257 376 263 356C273 327 291 306 320 288C326 284 341 278 346 276C347 276 349 275 350 275C351 274 353 274 355 273C366 270 365 270 378 268C382 268 386 267 388 267C395 266 432 266 442 268C451 269 468 272 469 273C469 273 471 274 472 274C474 274 477 275 480 276C482 277 485 278 486 278C497 281 507 286 510 289C514 293 514 295 515 324C516 346 516 351 516 359C518 395 517 401 510 397C507 396 506 394 505 387C504 384 503 380 503 379C502 377 502 375 502 375C502 372 496 356 491 345C463 287 395 261 348 292C309 318 302 365 330 412C342 432 362 451 391 470C396 473 432 495 434 496C435 497 436 498 440 500C442 501 443 502 444 502C445 502 447 504 450 506C453 508 457 510 459 512C462 513 465 516 467 517C469 519 472 521 473 521C483 528 506 550 512 558C515 563 522 573 522 573C522 573 523 575 524 576C530 586 535 603 536 616C537 619 537 622 537 622C537 624 537 638 537 642C537 651 532 674 529 679C528 679 528 680 528 681C528 682 521 695 518 701C502 726 473 747 440 758C434 760 431 760 422 763C406 767 379 768 361 766Z", "M590 749C588 749 588 744 589 741C589 740 594 740 601 740C608 740 614 739 615 739C616 739 619 738 622 738C642 735 650 726 652 703C653 695 653 341 652 333C649 305 640 298 603 297C589 296 588 296 589 290C590 286 589 286 643 288C656 289 686 289 686 289C687 289 693 289 701 289C709 289 723 288 733 288C742 288 753 287 758 287C762 287 767 287 770 287C776 286 778 287 778 292C778 296 776 297 769 297C737 297 720 304 715 319C712 330 712 327 712 417L712 500L846 500C919 500 980 500 980 499C981 499 981 340 980 332C977 305 966 297 925 297C916 297 915 296 915 292C915 286 913 286 967 288C980 289 1038 289 1049 288C1053 288 1065 288 1074 288C1083 287 1093 287 1096 287C1102 286 1104 287 1104 292C1104 296 1104 296 1096 297C1055 298 1045 303 1041 328C1040 335 1039 694 1040 703C1043 728 1051 736 1071 738C1073 739 1075 739 1076 739C1077 739 1084 740 1090 740C1099 740 1102 740 1103 741C1104 742 1104 748 1103 749C1102 749 1085 750 1068 749C1058 749 957 749 949 749C921 750 914 750 915 744C916 740 916 740 929 740C936 740 943 739 944 739C945 739 947 739 950 738C969 736 977 728 980 706C981 698 981 519 980 518C978 517 713 517 712 518C711 520 711 704 713 710C718 733 727 739 763 740C770 740 776 740 776 741C778 742 778 748 776 749C775 749 759 750 742 749C727 748 604 749 595 750C593 750 591 750 590 749Z", "M1361 749C1347 747 1334 745 1323 742C1320 741 1317 740 1316 740C1313 739 1304 736 1297 733C1283 728 1262 716 1251 707C1237 697 1220 679 1211 669C1204 659 1192 642 1190 638C1190 637 1189 636 1188 635C1187 632 1178 616 1177 614C1175 607 1174 606 1173 604C1169 593 1168 591 1166 584C1161 568 1159 555 1158 544C1157 542 1157 539 1157 538C1156 534 1156 507 1157 503C1159 487 1159 483 1162 474C1163 471 1164 467 1164 466C1165 463 1169 451 1171 445C1174 437 1182 421 1185 415C1187 413 1188 411 1188 410C1188 410 1196 397 1200 392C1235 346 1286 311 1340 295C1350 292 1350 292 1363 289C1365 289 1369 288 1372 288C1376 288 1378 287 1379 287C1379 287 1384 286 1391 286C1409 285 1426 286 1444 290C1454 292 1455 292 1460 294C1468 296 1470 297 1473 298C1475 299 1478 300 1478 300C1479 300 1481 301 1482 301C1484 302 1486 303 1488 304C1494 306 1502 310 1507 313C1509 315 1512 316 1512 316C1512 316 1516 319 1516 319C1516 319 1513 322 1509 325C1498 332 1489 340 1477 350C1472 355 1471 355 1470 354C1469 352 1451 341 1447 338C1439 334 1426 328 1425 328C1425 328 1424 328 1423 327C1418 325 1414 324 1405 321C1400 320 1393 319 1388 318C1385 318 1382 317 1380 317C1367 315 1340 317 1324 321C1276 333 1243 356 1222 392C1218 398 1211 415 1210 420C1210 421 1209 423 1209 423C1209 424 1206 435 1206 440C1205 442 1205 444 1205 445C1205 445 1205 447 1204 449C1202 467 1206 503 1214 531C1215 533 1216 535 1216 536C1217 540 1221 550 1223 555C1223 556 1224 558 1225 560C1226 563 1227 566 1231 574C1237 588 1250 611 1256 620C1279 652 1298 671 1323 688C1363 715 1409 725 1451 716C1461 714 1472 711 1476 709C1477 708 1478 708 1479 708C1481 708 1498 699 1505 695C1536 675 1557 646 1566 611C1572 591 1574 560 1571 540C1571 539 1570 536 1570 533C1568 516 1561 490 1552 469C1551 465 1549 461 1548 460C1540 437 1520 405 1505 388C1503 386 1502 384 1502 383C1502 380 1519 366 1532 358C1538 354 1550 348 1551 348C1555 348 1582 382 1590 397C1594 404 1602 421 1602 421C1602 422 1602 423 1603 423C1605 425 1614 455 1616 466C1618 476 1619 483 1619 488C1620 495 1620 524 1619 528C1619 530 1618 534 1618 537C1617 545 1615 557 1612 566C1611 569 1610 573 1610 574C1610 575 1609 576 1609 577C1609 577 1608 578 1608 580C1607 583 1604 591 1603 595C1602 596 1601 598 1601 599C1599 603 1591 620 1589 623C1587 625 1586 627 1586 628C1586 628 1579 639 1575 645C1559 668 1530 695 1507 709C1504 711 1501 713 1500 713C1497 715 1485 722 1481 724C1478 725 1474 727 1472 728C1470 729 1467 730 1466 730C1466 730 1465 730 1465 731C1465 731 1464 732 1462 732C1461 732 1459 733 1457 734C1451 736 1440 740 1435 741C1433 742 1430 742 1428 743C1426 743 1421 744 1418 745C1415 746 1410 746 1409 747C1400 749 1372 750 1361 749Z", "M1607 751C1588 748 1579 746 1566 742C1557 739 1547 735 1543 733C1542 732 1540 731 1538 730C1524 724 1516 718 1520 717C1523 716 1544 699 1554 689C1560 683 1563 681 1563 681C1564 681 1566 683 1569 685C1573 688 1580 693 1587 698C1590 699 1605 707 1610 709C1611 710 1613 710 1614 711C1621 714 1639 719 1648 721C1673 725 1705 722 1723 715C1724 714 1725 714 1726 714C1726 714 1728 714 1729 713C1731 712 1732 712 1733 711C1756 702 1778 686 1793 669C1798 662 1804 654 1804 653C1804 653 1804 652 1805 651C1808 648 1815 633 1819 621C1823 607 1828 579 1827 566C1827 565 1827 562 1827 560C1827 556 1826 545 1825 541C1825 540 1825 538 1824 536C1823 526 1820 511 1817 502C1817 501 1816 498 1815 496C1814 493 1814 491 1813 490C1813 489 1812 487 1811 484C1787 412 1737 354 1679 331C1674 329 1673 329 1669 327C1631 315 1593 317 1554 332C1552 333 1550 334 1549 334C1548 334 1528 344 1526 346C1504 358 1484 379 1474 398C1471 405 1468 412 1468 413C1468 413 1468 414 1467 415C1456 443 1456 489 1467 528C1467 530 1468 533 1469 535C1470 537 1471 540 1471 541C1472 542 1472 544 1472 544C1472 545 1472 546 1473 547C1473 549 1474 551 1475 552C1476 555 1478 561 1481 567C1481 568 1484 574 1487 581C1489 585 1492 590 1495 596C1496 599 1498 601 1498 602C1502 610 1517 632 1527 645C1529 647 1531 650 1532 650C1533 652 1516 670 1506 678C1497 684 1486 691 1483 691C1480 691 1458 663 1449 648C1441 637 1430 615 1430 612C1430 612 1430 611 1429 611C1429 611 1428 610 1428 608C1427 606 1427 605 1424 597C1423 595 1422 592 1421 589C1421 587 1420 584 1419 582C1418 577 1416 571 1415 565C1414 562 1414 558 1413 557C1412 549 1411 537 1411 524C1411 514 1411 512 1412 502C1413 489 1418 467 1424 452C1425 450 1426 448 1426 447C1429 436 1444 410 1454 396C1466 380 1490 356 1508 342C1529 327 1553 313 1575 305C1576 304 1578 304 1579 303C1585 301 1599 297 1606 295C1609 294 1612 294 1613 293C1647 285 1695 289 1730 302C1732 303 1734 304 1735 304C1740 305 1756 313 1764 318C1798 338 1825 366 1847 404C1848 407 1855 421 1857 426C1858 427 1858 429 1859 430C1860 433 1863 442 1864 445C1867 453 1868 457 1868 459C1868 460 1869 464 1870 467C1872 476 1873 486 1874 499C1876 524 1872 556 1863 580C1863 581 1862 583 1862 584C1861 588 1859 592 1859 593C1858 593 1858 594 1858 595C1858 595 1858 597 1857 598C1857 599 1856 601 1855 602C1854 605 1845 622 1845 623C1844 624 1843 626 1842 629C1823 662 1787 698 1753 717C1751 719 1748 720 1746 721C1739 725 1724 732 1714 736C1695 743 1676 748 1659 750C1657 751 1655 751 1654 751C1649 752 1613 752 1607 751Z", "M1992 749C1990 749 1990 748 1990 745C1990 740 1991 740 2001 740C2045 739 2058 732 2061 705C2061 699 2062 340 2061 333C2058 308 2049 303 2006 303C1981 303 1971 304 1955 311C1954 311 1953 312 1952 312C1952 312 1949 314 1946 316C1922 330 1906 355 1895 395C1895 397 1894 400 1893 402C1892 404 1892 406 1892 407C1892 411 1886 412 1883 410C1882 409 1882 409 1883 401C1883 397 1884 390 1885 386C1885 382 1885 378 1886 377C1886 375 1886 371 1886 367C1887 362 1887 359 1887 359C1887 358 1887 356 1888 353C1888 351 1888 347 1888 344C1889 342 1889 338 1889 335C1889 333 1889 329 1890 328C1890 327 1890 322 1890 318C1891 313 1891 308 1891 306C1891 304 1892 295 1892 286C1893 267 1893 268 1895 267C1898 266 1901 268 1902 271C1904 282 1913 286 1941 287C1945 287 1953 287 1960 288C2008 289 2122 290 2176 288C2190 288 2212 287 2224 287C2251 287 2261 286 2264 285C2265 285 2267 285 2269 284C2272 284 2275 283 2279 281C2282 279 2287 274 2289 270C2291 266 2293 265 2296 266C2298 267 2299 268 2298 276C2298 279 2297 284 2297 286C2297 288 2297 292 2296 295C2296 297 2296 302 2296 305C2295 308 2295 313 2295 316C2295 319 2295 321 2295 322C2295 323 2294 328 2294 333C2294 338 2293 346 2293 350C2293 354 2293 360 2292 363C2292 371 2291 401 2291 405C2291 413 2283 414 2282 406C2279 379 2275 364 2267 347C2259 332 2243 316 2232 312C2231 312 2230 311 2229 311C2220 307 2210 305 2202 304C2200 303 2197 303 2196 303C2193 303 2167 303 2161 303C2133 305 2124 312 2122 335C2121 343 2121 698 2122 705C2125 732 2135 739 2177 740C2191 740 2192 740 2192 745C2191 748 2189 750 2187 750C2182 748 1997 748 1994 750C1994 750 1993 750 1992 749Z", "M497 1016C497 1015 496 1014 496 1013C496 1013 495 1010 494 1006C493 1003 492 999 491 997C488 987 486 980 484 975C483 972 481 966 480 962C479 958 478 954 477 952C477 951 476 948 475 946C474 943 473 941 473 939C472 938 472 937 472 936C472 935 472 934 471 933C471 931 469 928 468 924C467 921 466 917 465 915C465 913 464 909 463 907C462 905 461 902 461 901C461 899 460 897 459 895C459 893 457 888 456 885C450 867 450 867 451 866C453 865 480 865 481 866C482 867 483 870 485 878C486 880 486 883 487 885C488 887 488 890 489 892C489 894 490 897 491 899C492 901 492 904 493 906C493 908 494 911 495 913C496 916 497 919 497 921C499 926 501 936 503 942C504 944 504 947 505 949C506 951 506 954 507 956C507 958 508 961 509 963C510 965 510 968 511 970C514 980 515 982 516 978C516 976 518 970 519 965C519 964 520 960 521 958C522 956 523 952 523 951C523 949 524 946 525 943C526 938 528 933 529 929C529 927 530 924 531 921C532 919 533 916 533 914C533 912 534 909 535 907C536 904 537 901 537 899C537 898 538 894 539 892C540 890 541 886 541 885C541 883 542 880 543 877C544 875 545 871 545 869L546 866L561 865C576 865 576 865 577 870C578 873 579 878 581 883C581 885 582 888 583 891C584 895 585 898 587 906C587 907 588 911 589 913C590 915 590 919 591 921C592 922 592 926 593 928C593 929 594 933 595 935C596 937 596 941 597 943C598 944 598 948 599 950C599 951 600 955 601 957C603 963 604 968 605 971C606 973 606 975 606 976C606 980 609 980 610 976C610 975 611 972 611 971C612 969 612 966 613 964C614 962 614 959 615 957C616 955 617 951 617 950C619 943 620 938 621 935C621 934 622 931 623 929C623 927 624 924 625 921C626 919 627 916 627 914C627 913 628 910 629 907C630 903 631 898 633 893C635 886 636 883 637 879C638 876 639 873 639 872C640 870 640 869 640 868C640 866 643 865 657 865C673 865 673 865 670 873C669 876 667 881 667 883C666 885 665 887 665 889C665 890 664 893 663 895C662 899 658 910 657 914C657 916 656 919 655 921C654 923 653 926 653 927C653 929 652 931 651 934C650 936 649 939 649 940C648 942 647 946 646 950C645 954 643 960 642 963C641 966 639 971 639 973C638 975 637 977 637 979C637 980 636 983 635 985C635 987 633 991 632 995C631 998 629 1003 629 1005C628 1007 627 1009 627 1011C626 1012 626 1013 626 1014C626 1018 625 1019 609 1019C594 1019 593 1018 592 1015C592 1013 591 1010 589 1003C589 1002 588 998 587 996C586 994 585 990 585 988C583 980 582 977 581 974C579 968 577 959 575 954C575 952 574 948 573 946C572 944 571 940 571 939C571 938 570 934 569 932C568 930 567 926 567 924C566 922 565 919 565 917C562 907 561 905 560 908C559 910 557 918 556 924C555 926 554 929 554 930C554 931 553 934 552 937C551 940 550 943 550 944C550 945 549 949 548 951C545 960 545 962 544 966C543 969 542 972 542 974C541 976 540 978 540 980C539 984 537 991 536 995C535 996 534 999 534 1002C533 1004 532 1007 532 1009C531 1011 530 1013 530 1015C529 1018 529 1019 513 1019C499 1019 499 1019 497 1016Z", "M762 1018C761 1017 761 867 762 866C763 866 778 865 816 865L870 866L870 878C870 887 870 889 869 889C869 889 851 889 830 889C802 889 791 890 790 890C789 891 789 927 790 928C791 928 801 929 827 929C846 929 862 929 863 929C864 930 863 949 862 950C861 951 858 951 826 951C797 951 790 951 790 952C789 954 789 993 790 994C791 994 802 995 830 995C851 995 869 995 869 995C870 995 870 997 870 1006L870 1018L816 1019C775 1019 763 1018 762 1018Z", "M968 1018C967 1018 967 1018 967 1017C966 983 967 866 967 866C967 866 982 866 1000 866C1030 866 1035 866 1046 868C1062 871 1079 880 1088 891C1091 896 1098 909 1098 911C1098 911 1098 913 1099 915C1104 930 1104 955 1099 971C1090 999 1069 1014 1035 1018C1029 1019 970 1019 968 1018ZM1032 994C1061 990 1073 974 1073 942C1073 912 1062 896 1036 891C1030 890 996 889 995 890C995 890 994 969 995 993C995 995 1022 995 1032 994Z", "M1198 1018C1196 1017 1196 867 1198 866C1201 865 1264 866 1273 867C1300 872 1317 884 1326 904C1338 930 1335 971 1320 991C1309 1005 1298 1011 1277 1016C1269 1018 1201 1020 1198 1018ZM1270 993C1289 988 1299 977 1303 957C1308 926 1298 902 1277 894C1267 890 1229 887 1226 890C1225 891 1225 992 1226 994C1228 995 1263 995 1270 993Z", "M1428 1018C1427 1017 1427 867 1428 866C1429 866 1433 865 1442 865L1456 866L1456 942L1456 1018L1442 1019C1432 1019 1429 1018 1428 1018Z", "M1558 1018C1557 1017 1557 867 1558 866C1559 866 1563 865 1573 865L1588 866L1598 882C1604 891 1611 901 1614 905C1629 929 1648 957 1654 967C1657 971 1659 974 1660 974C1660 974 1660 960 1660 920C1661 891 1661 867 1661 866C1661 865 1686 865 1688 866C1690 867 1690 1017 1688 1018C1686 1019 1659 1019 1658 1018C1657 1017 1653 1010 1648 1003C1643 996 1635 984 1631 977C1608 942 1601 931 1594 921C1591 916 1588 912 1588 911C1585 908 1585 912 1585 965C1585 994 1585 1018 1585 1018C1584 1019 1559 1019 1558 1018Z", "M1851 1020C1826 1017 1809 1007 1796 988C1794 985 1789 974 1788 972C1788 971 1787 968 1786 965C1775 925 1794 883 1830 869C1849 862 1877 862 1898 869C1907 873 1919 879 1919 881C1919 881 1918 885 1916 889C1914 893 1912 897 1912 898C1911 902 1909 902 1906 900C1876 883 1842 885 1825 904C1810 922 1808 954 1821 975C1836 998 1871 1004 1893 987C1900 981 1900 982 1900 968L1900 956L1880 956C1870 955 1861 955 1861 955C1860 955 1861 934 1861 933C1862 932 1927 933 1928 934C1930 936 1929 988 1927 991C1923 998 1906 1012 1899 1014C1898 1014 1896 1015 1894 1016C1882 1021 1865 1022 1851 1020Z"];
+const LNF = ["M1232 1666C1232 1665 1230 1665 1228 1665C1220 1664 1205 1663 1202 1663C1200 1663 1196 1662 1192 1662C1178 1660 1173 1660 1157 1657C1142 1654 1136 1653 1129 1652C1126 1651 1123 1650 1121 1650C1120 1650 1114 1648 1109 1647C1104 1646 1099 1644 1098 1644C1085 1641 1067 1635 1061 1633C1060 1632 1059 1632 1058 1632C1058 1632 1056 1632 1055 1631C1054 1630 1050 1629 1045 1627C1038 1625 1036 1624 1026 1620C1017 1616 1002 1609 996 1607C993 1605 988 1603 986 1602C963 1591 929 1570 907 1555C905 1553 902 1550 900 1549C896 1547 891 1543 880 1534C852 1511 810 1470 807 1462C802 1447 790 1432 776 1423C773 1421 770 1418 769 1416C758 1403 734 1367 722 1347C719 1343 717 1339 717 1338C713 1331 701 1311 700 1309C700 1308 699 1307 698 1306C696 1302 690 1290 683 1278C675 1263 649 1211 643 1198C641 1193 637 1183 634 1178C633 1175 631 1172 631 1171C630 1170 629 1166 627 1163C626 1160 624 1156 623 1154C621 1150 613 1132 606 1117C602 1108 602 1108 602 1100C601 1079 592 1060 576 1044C570 1038 570 1037 556 1006C548 988 544 980 539 970C537 966 536 963 536 963C536 963 535 960 533 957C529 949 528 945 526 940C525 938 522 933 521 930C519 927 516 919 514 914C505 894 501 887 493 871C487 860 484 852 482 847C480 839 466 810 460 799C458 796 456 792 456 791C455 786 450 776 445 764C442 758 439 751 438 749C437 747 435 743 434 740C433 737 431 734 431 733C430 732 429 729 428 726C427 723 425 719 424 717C420 709 417 701 413 694C412 691 410 688 409 686C407 681 406 677 403 671C400 665 400 664 396 656C395 654 393 650 392 647C391 645 389 642 389 641C388 640 387 637 386 634C380 621 378 617 378 617C378 617 377 614 375 611C374 608 372 603 371 601C369 598 368 595 367 594C367 592 365 589 364 587C363 585 361 581 360 578C359 575 357 572 357 571C355 567 352 560 349 554C347 550 346 547 346 547C346 547 345 544 343 541C339 532 338 529 336 524C335 522 332 516 329 511C327 505 324 499 323 497C322 494 319 487 315 481C299 448 294 437 292 432C290 425 287 418 284 413C283 411 282 408 281 406C280 404 278 399 277 395C266 372 263 365 261 362C261 360 259 357 259 356C256 350 253 342 251 340C251 338 249 335 248 333C247 331 245 327 244 324C243 321 241 318 241 317C239 313 236 306 233 300C231 296 230 293 230 293C230 293 229 290 227 287C223 277 222 275 220 270C218 266 206 242 202 234C200 232 198 227 197 225C180 194 155 159 136 139C107 109 69 91 30 88C18 87 15 87 12 87C3 87 -1 79 2 66C3 55 3 55 27 56C38 56 53 57 62 57C75 57 87 58 104 59C112 60 129 61 130 61C132 61 143 61 149 62C165 62 185 63 233 63C260 63 289 63 296 63C303 63 321 62 335 62C350 62 369 61 378 61C404 60 422 60 433 60C439 59 447 59 452 59C464 59 480 58 486 58C492 57 495 57 527 56C557 55 585 55 588 56C591 57 593 62 593 71C593 84 591 87 581 87C570 87 549 88 545 88C541 89 538 89 534 90C496 94 462 109 445 129C442 133 435 144 434 147C434 148 433 150 432 152C427 166 426 191 429 211C431 218 432 224 433 227C438 242 442 253 447 264C448 267 450 271 451 274C453 276 454 279 454 280C455 282 458 291 461 300C462 303 464 306 464 307C464 308 465 311 466 313C467 315 468 319 469 322C470 325 472 330 473 333C474 336 476 339 476 340C476 341 477 343 478 345C479 347 480 350 480 351C480 352 484 361 488 373C493 384 496 394 497 396C498 401 500 407 504 415C507 422 512 435 524 467C526 473 529 479 529 480C529 481 530 483 531 484C531 486 533 490 535 495C537 499 539 505 540 508C541 511 543 515 543 516C543 517 544 519 545 521C546 522 546 524 547 525C547 526 548 528 549 530C549 532 550 534 551 535C551 536 554 544 558 553C565 572 567 575 567 577C568 578 569 580 569 582C570 584 571 586 571 587C572 588 572 590 573 591C574 593 575 596 575 597C576 598 579 605 581 612C584 618 586 624 587 625C587 626 588 628 589 630C592 637 592 638 593 640C594 641 594 643 594 643C594 643 594 645 595 646C596 648 597 651 599 655C600 657 601 660 602 662C603 664 603 666 603 666C603 666 609 680 611 684C613 689 621 708 624 715C625 719 628 725 630 728C631 731 633 735 633 737C635 743 640 757 644 764C646 768 651 780 656 792C661 803 669 820 673 829C695 881 693 875 689 886C672 930 696 981 742 996L748 998L754 1010C758 1017 762 1027 764 1032C766 1036 770 1044 772 1049C774 1053 777 1059 779 1062C780 1065 783 1071 785 1075C793 1091 798 1103 800 1107C801 1109 804 1115 806 1120C823 1155 838 1186 851 1211C854 1218 858 1225 860 1228C865 1238 887 1279 893 1289C896 1294 896 1294 896 1307C897 1332 904 1351 921 1367C929 1375 943 1384 952 1387C954 1387 956 1389 963 1399C1024 1484 1088 1542 1157 1576C1169 1582 1177 1585 1191 1591C1200 1594 1203 1595 1206 1596C1207 1596 1209 1597 1210 1597C1211 1598 1214 1598 1216 1599C1218 1600 1222 1601 1223 1601C1225 1601 1229 1602 1232 1603C1235 1604 1238 1604 1240 1605C1258 1609 1280 1611 1304 1611C1337 1611 1359 1608 1387 1602C1396 1600 1402 1598 1406 1597C1408 1597 1411 1596 1413 1595C1415 1594 1418 1594 1419 1593C1420 1593 1422 1592 1424 1591C1494 1568 1552 1516 1579 1455C1580 1454 1580 1452 1581 1450C1582 1449 1582 1447 1583 1446C1584 1443 1587 1434 1588 1432C1588 1431 1589 1429 1589 1428C1590 1426 1592 1421 1593 1415C1594 1413 1594 1410 1595 1408C1595 1406 1597 1401 1597 1397C1598 1392 1599 1388 1599 1386C1600 1384 1600 1381 1600 1379C1601 1377 1601 1371 1602 1366C1605 1340 1602 1300 1597 1271C1594 1255 1593 1253 1589 1238C1588 1234 1582 1216 1580 1211C1579 1209 1578 1207 1578 1206C1578 1204 1577 1203 1577 1203C1576 1203 1576 1202 1576 1202C1576 1201 1575 1199 1574 1197C1573 1195 1572 1192 1571 1190C1557 1158 1535 1123 1511 1093C1509 1090 1505 1086 1503 1083C1468 1040 1405 985 1336 937C1333 935 1329 932 1327 931C1324 929 1318 925 1312 921C1297 911 1285 903 1270 894C1268 892 1264 890 1260 887C1257 885 1250 881 1246 878C1241 875 1235 871 1231 869C1228 867 1224 864 1222 863C1220 862 1216 859 1213 857C1209 855 1205 852 1203 851C1199 848 1192 844 1176 833C1158 822 1131 803 1120 796C1117 794 1113 791 1111 789C1103 784 1072 760 1062 752C997 700 947 645 913 588C910 583 908 578 907 577C905 574 893 550 891 546C891 544 890 542 889 541C889 540 888 538 887 537C887 535 886 532 885 530C884 528 883 526 883 525C882 523 880 519 879 516C877 510 877 508 876 506C876 505 875 504 875 503C874 501 874 499 871 490C865 470 861 447 859 423C859 416 859 384 859 380C859 379 860 376 860 372C861 364 862 352 863 347C864 346 865 341 865 337C866 333 868 326 869 321C870 316 872 311 872 310C873 308 878 291 879 288C880 286 881 283 884 276C890 260 901 238 912 220C919 209 930 192 937 184C971 141 1009 106 1056 78C1062 75 1067 72 1067 72C1067 72 1069 71 1070 70C1075 67 1095 57 1107 52C1118 47 1120 46 1131 42C1139 38 1149 35 1152 34C1153 34 1155 33 1157 33C1158 32 1160 31 1161 31C1168 29 1183 24 1196 21C1209 17 1230 13 1242 11C1246 10 1251 9 1254 9C1257 8 1260 8 1261 8C1263 8 1265 8 1266 7C1266 7 1271 6 1275 6C1279 6 1283 5 1283 5C1284 5 1287 5 1290 4C1293 4 1297 4 1299 4C1306 3 1323 2 1345 1C1350 1 1358 0 1361 0C1365 0 1368 0 1369 0C1369 1 1374 1 1380 1C1390 1 1416 2 1423 3C1425 3 1427 3 1428 3C1443 4 1482 9 1508 14C1513 15 1532 19 1535 19C1536 20 1539 20 1542 21C1548 22 1572 28 1575 29C1577 30 1579 30 1581 31C1588 33 1592 34 1595 35C1597 35 1601 37 1605 38C1609 39 1613 40 1615 41C1619 42 1622 43 1624 44C1626 45 1636 48 1641 50C1643 51 1645 52 1646 52C1647 52 1649 53 1651 54C1653 55 1656 56 1657 56C1658 56 1660 57 1662 58C1664 59 1666 60 1667 60C1669 60 1684 68 1689 72C1704 83 1708 98 1709 141C1709 145 1709 159 1710 174C1710 182 1711 189 1711 190C1711 194 1711 210 1712 222C1712 230 1713 242 1713 247C1713 253 1714 264 1714 272C1714 280 1715 287 1715 288C1715 292 1715 308 1716 321C1716 329 1717 340 1717 345C1717 355 1719 384 1719 386C1719 387 1719 390 1719 393C1719 396 1719 404 1720 411C1720 428 1719 431 1712 436C1707 440 1695 438 1689 431C1683 424 1682 420 1677 395C1674 377 1670 363 1664 343C1661 332 1660 329 1659 327C1659 326 1658 324 1657 321C1656 318 1655 315 1654 313C1651 305 1651 304 1650 302C1650 300 1649 299 1649 299C1648 299 1648 298 1648 297C1648 297 1648 295 1647 294C1646 292 1642 283 1642 283C1642 282 1629 255 1624 246C1622 242 1620 239 1620 239C1620 239 1617 235 1614 229C1570 155 1509 101 1434 69C1429 67 1423 64 1422 64C1421 64 1418 63 1416 62C1414 61 1411 60 1410 60C1409 60 1408 59 1407 59C1406 58 1403 58 1401 57C1399 56 1396 56 1396 55C1385 51 1348 45 1330 44C1291 41 1257 46 1222 57C1163 76 1109 117 1080 163C1078 166 1076 168 1076 169C1071 177 1065 189 1059 201C1057 208 1051 223 1049 232C1049 235 1048 238 1047 239C1038 276 1039 335 1050 377C1051 380 1052 383 1052 385C1052 386 1053 389 1054 392C1055 394 1056 397 1056 398C1057 401 1060 411 1062 416C1063 418 1064 420 1064 421C1064 423 1065 425 1067 429C1068 430 1068 431 1068 432C1068 432 1069 434 1070 436C1071 438 1072 441 1073 443C1074 445 1086 470 1088 472C1088 473 1090 476 1092 479C1093 482 1095 486 1096 487C1097 488 1098 489 1098 490C1098 491 1099 492 1099 493C1100 494 1103 498 1106 503C1112 512 1122 526 1130 536C1154 565 1194 604 1227 629C1259 653 1289 674 1320 693C1349 712 1363 720 1393 738C1459 777 1484 792 1497 800C1499 801 1503 804 1506 806C1514 811 1549 834 1556 839C1559 841 1564 845 1566 846C1577 854 1595 868 1609 880C1625 893 1629 896 1643 910C1683 947 1715 987 1738 1029C1739 1031 1752 1057 1753 1058C1753 1059 1754 1061 1755 1063C1755 1065 1756 1067 1757 1068C1758 1069 1758 1071 1758 1071C1758 1072 1758 1073 1759 1073C1759 1074 1760 1077 1766 1093C1771 1110 1772 1111 1774 1121C1779 1143 1783 1163 1784 1182C1784 1187 1785 1192 1785 1194C1786 1199 1786 1237 1786 1239C1785 1239 1785 1241 1785 1243C1784 1266 1779 1298 1775 1315C1774 1316 1773 1319 1773 1322C1771 1328 1770 1334 1769 1336C1769 1338 1768 1341 1767 1343C1766 1345 1765 1348 1765 1349C1763 1355 1763 1356 1762 1358C1762 1359 1761 1361 1761 1362C1760 1364 1759 1367 1756 1374C1755 1376 1754 1379 1754 1381C1753 1382 1752 1384 1751 1386C1750 1388 1750 1390 1749 1391C1747 1396 1735 1419 1733 1423C1732 1425 1730 1427 1730 1428C1729 1431 1723 1440 1716 1451C1701 1473 1685 1492 1664 1513C1642 1534 1619 1553 1595 1569C1591 1572 1588 1574 1586 1575C1584 1577 1566 1587 1562 1589C1560 1590 1556 1593 1553 1594C1546 1598 1522 1610 1514 1614C1511 1615 1507 1617 1506 1617C1504 1618 1490 1624 1486 1625C1472 1631 1465 1633 1462 1634C1461 1634 1459 1635 1457 1635C1456 1636 1454 1637 1453 1637C1451 1637 1449 1638 1446 1639C1444 1640 1441 1641 1439 1641C1433 1643 1426 1645 1418 1647C1415 1647 1412 1648 1410 1649C1404 1650 1398 1652 1391 1653C1388 1654 1384 1655 1381 1655C1377 1656 1372 1657 1358 1659C1354 1660 1348 1660 1343 1661C1338 1662 1332 1662 1330 1663C1327 1663 1322 1663 1318 1664C1315 1664 1309 1664 1307 1664C1304 1665 1300 1665 1299 1665C1297 1665 1295 1665 1295 1666C1294 1666 1232 1666 1232 1666Z"];
+const LN = ["M1232 1666C1232 1665 1230 1665 1228 1665C1220 1664 1205 1663 1202 1663C1200 1663 1196 1662 1192 1662C1178 1660 1173 1660 1157 1657C1142 1654 1136 1653 1129 1652C1126 1651 1123 1650 1121 1650C1120 1650 1114 1648 1109 1647C1104 1646 1099 1644 1098 1644C1085 1641 1067 1635 1061 1633C1060 1632 1059 1632 1058 1632C1058 1632 1056 1632 1055 1631C1054 1630 1050 1629 1045 1627C1038 1625 1036 1624 1026 1620C1017 1616 1002 1609 996 1607C993 1605 988 1603 986 1602C963 1591 929 1570 907 1555C905 1553 902 1550 900 1549C894 1545 876 1530 867 1523C855 1513 834 1492 823 1480C816 1474 811 1468 810 1468C806 1466 810 1464 815 1464C819 1464 823 1463 826 1460C828 1459 829 1458 833 1458C838 1458 839 1457 842 1455C844 1454 847 1452 849 1452C850 1451 853 1450 855 1449C857 1447 860 1446 861 1446C862 1446 865 1444 866 1443C868 1442 871 1440 872 1440C874 1440 877 1438 878 1437C880 1436 883 1434 885 1434C887 1433 889 1432 891 1431C892 1430 895 1428 897 1428C899 1427 901 1426 901 1426C904 1422 912 1417 915 1416C917 1415 919 1414 926 1407C933 1400 934 1399 938 1398C941 1397 943 1396 947 1392C951 1388 953 1387 954 1387C954 1387 959 1393 964 1400C969 1407 975 1415 977 1418C980 1421 983 1426 986 1429C1036 1495 1097 1547 1157 1576C1169 1582 1177 1585 1191 1591C1200 1594 1203 1595 1206 1596C1207 1596 1209 1597 1210 1597C1211 1598 1214 1598 1216 1599C1218 1600 1222 1601 1223 1601C1225 1601 1229 1602 1232 1603C1235 1604 1238 1604 1240 1605C1258 1609 1280 1611 1304 1611C1337 1611 1359 1608 1387 1602C1396 1600 1402 1598 1406 1597C1408 1597 1411 1596 1413 1595C1415 1594 1418 1594 1419 1593C1420 1593 1422 1592 1424 1591C1494 1568 1552 1516 1579 1455C1580 1454 1580 1452 1581 1450C1582 1449 1582 1447 1583 1446C1584 1443 1587 1434 1588 1432C1588 1431 1589 1429 1589 1428C1590 1426 1592 1421 1593 1415C1594 1413 1594 1410 1595 1408C1595 1406 1597 1401 1597 1397C1598 1392 1599 1388 1599 1386C1600 1384 1600 1381 1600 1379C1601 1377 1601 1371 1602 1366C1605 1340 1602 1300 1597 1271C1594 1255 1593 1253 1589 1238C1588 1234 1582 1216 1580 1211C1579 1209 1578 1207 1578 1206C1578 1204 1577 1203 1577 1203C1576 1203 1576 1202 1576 1202C1576 1201 1575 1199 1574 1197C1573 1195 1572 1192 1571 1190C1557 1158 1535 1123 1511 1093C1509 1090 1505 1086 1503 1083C1468 1040 1405 985 1336 937C1333 935 1329 932 1327 931C1324 929 1318 925 1312 921C1297 911 1285 903 1270 894C1268 892 1264 890 1260 887C1257 885 1250 881 1246 878C1241 875 1235 871 1231 869C1228 867 1224 864 1222 863C1220 862 1216 859 1213 857C1209 855 1205 852 1203 851C1199 848 1192 844 1176 833C1158 822 1131 803 1120 796C1117 794 1113 791 1111 789C1103 784 1072 760 1062 752C997 700 947 645 913 588C910 583 908 578 907 577C905 574 893 550 891 546C891 544 890 542 889 541C889 540 888 538 887 537C887 535 886 532 885 530C884 528 883 526 883 525C882 523 880 519 879 516C877 510 877 508 876 506C876 505 875 504 875 503C874 501 874 499 871 490C865 470 861 447 859 423C859 416 859 384 859 380C859 379 860 376 860 372C861 364 862 352 863 347C864 346 865 341 865 337C866 333 868 326 869 321C870 316 872 311 872 310C873 308 878 291 879 288C880 286 881 283 884 276C890 260 901 238 912 220C919 209 930 192 937 184C971 141 1009 106 1056 78C1062 75 1067 72 1067 72C1067 72 1069 71 1070 70C1075 67 1095 57 1107 52C1118 47 1120 46 1131 42C1139 38 1149 35 1152 34C1153 34 1155 33 1157 33C1158 32 1160 31 1161 31C1168 29 1183 24 1196 21C1209 17 1230 13 1242 11C1246 10 1251 9 1254 9C1257 8 1260 8 1261 8C1263 8 1265 8 1266 7C1266 7 1271 6 1275 6C1279 6 1283 5 1283 5C1284 5 1287 5 1290 4C1293 4 1297 4 1299 4C1306 3 1323 2 1345 1C1350 1 1358 0 1361 0C1365 0 1368 0 1369 0C1369 1 1374 1 1380 1C1390 1 1416 2 1423 3C1425 3 1427 3 1428 3C1443 4 1482 9 1508 14C1513 15 1532 19 1535 19C1536 20 1539 20 1542 21C1548 22 1572 28 1575 29C1577 30 1579 30 1581 31C1588 33 1592 34 1595 35C1597 35 1601 37 1605 38C1609 39 1613 40 1615 41C1619 42 1622 43 1624 44C1626 45 1636 48 1641 50C1643 51 1645 52 1646 52C1647 52 1649 53 1651 54C1653 55 1656 56 1657 56C1658 56 1660 57 1662 58C1664 59 1666 60 1667 60C1669 60 1684 68 1689 72C1704 83 1708 98 1709 141C1709 145 1709 159 1710 174C1710 182 1711 189 1711 190C1711 194 1711 210 1712 222C1712 230 1713 242 1713 247C1713 253 1714 264 1714 272C1714 280 1715 287 1715 288C1715 292 1715 308 1716 321C1716 329 1717 340 1717 345C1717 355 1719 384 1719 386C1719 387 1719 390 1719 393C1719 396 1719 404 1720 411C1720 428 1719 431 1712 436C1707 440 1695 438 1689 431C1683 424 1682 420 1677 395C1674 377 1670 363 1664 343C1661 332 1660 329 1659 327C1659 326 1658 324 1657 321C1656 318 1655 315 1654 313C1651 305 1651 304 1650 302C1650 300 1649 299 1649 299C1648 299 1648 298 1648 297C1648 297 1648 295 1647 294C1646 292 1642 283 1642 283C1642 282 1629 255 1624 246C1622 242 1620 239 1620 239C1620 239 1617 235 1614 229C1570 155 1509 101 1434 69C1429 67 1423 64 1422 64C1421 64 1418 63 1416 62C1414 61 1411 60 1410 60C1409 60 1408 59 1407 59C1406 58 1403 58 1401 57C1399 56 1396 56 1396 55C1385 51 1348 45 1330 44C1291 41 1257 46 1222 57C1163 76 1109 117 1080 163C1078 166 1076 168 1076 169C1071 177 1065 189 1059 201C1057 208 1051 223 1049 232C1049 235 1048 238 1047 239C1038 276 1039 335 1050 377C1051 380 1052 383 1052 385C1052 386 1053 389 1054 392C1055 394 1056 397 1056 398C1057 401 1060 411 1062 416C1063 418 1064 420 1064 421C1064 423 1065 425 1067 429C1068 430 1068 431 1068 432C1068 432 1069 434 1070 436C1071 438 1072 441 1073 443C1074 445 1086 470 1088 472C1088 473 1090 476 1092 479C1093 482 1095 486 1096 487C1097 488 1098 489 1098 490C1098 491 1099 492 1099 493C1100 494 1103 498 1106 503C1112 512 1122 526 1130 536C1154 565 1194 604 1227 629C1259 653 1289 674 1320 693C1349 712 1363 720 1393 738C1459 777 1484 792 1497 800C1499 801 1503 804 1506 806C1514 811 1549 834 1556 839C1559 841 1564 845 1566 846C1577 854 1595 868 1609 880C1625 893 1629 896 1643 910C1683 947 1715 987 1738 1029C1739 1031 1752 1057 1753 1058C1753 1059 1754 1061 1755 1063C1755 1065 1756 1067 1757 1068C1758 1069 1758 1071 1758 1071C1758 1072 1758 1073 1759 1073C1759 1074 1760 1077 1766 1093C1771 1110 1772 1111 1774 1121C1779 1143 1783 1163 1784 1182C1784 1187 1785 1192 1785 1194C1786 1199 1786 1237 1786 1239C1785 1239 1785 1241 1785 1243C1784 1266 1779 1298 1775 1315C1774 1316 1773 1319 1773 1322C1771 1328 1770 1334 1769 1336C1769 1338 1768 1341 1767 1343C1766 1345 1765 1348 1765 1349C1763 1355 1763 1356 1762 1358C1762 1359 1761 1361 1761 1362C1760 1364 1759 1367 1756 1374C1755 1376 1754 1379 1754 1381C1753 1382 1752 1384 1751 1386C1750 1388 1750 1390 1749 1391C1747 1396 1735 1419 1733 1423C1732 1425 1730 1427 1730 1428C1729 1431 1723 1440 1716 1451C1701 1473 1685 1492 1664 1513C1642 1534 1619 1553 1595 1569C1591 1572 1588 1574 1586 1575C1584 1577 1566 1587 1562 1589C1560 1590 1556 1593 1553 1594C1546 1598 1522 1610 1514 1614C1511 1615 1507 1617 1506 1617C1504 1618 1490 1624 1486 1625C1472 1631 1465 1633 1462 1634C1461 1634 1459 1635 1457 1635C1456 1636 1454 1637 1453 1637C1451 1637 1449 1638 1446 1639C1444 1640 1441 1641 1439 1641C1433 1643 1426 1645 1418 1647C1415 1647 1412 1648 1410 1649C1404 1650 1398 1652 1391 1653C1388 1654 1384 1655 1381 1655C1377 1656 1372 1657 1358 1659C1354 1660 1348 1660 1343 1661C1338 1662 1332 1662 1330 1663C1327 1663 1322 1663 1318 1664C1315 1664 1309 1664 1307 1664C1304 1665 1300 1665 1299 1665C1297 1665 1295 1665 1295 1666C1294 1666 1232 1666 1232 1666Z", "M571 1040C571 1039 570 1038 570 1038C570 1038 569 1035 568 1033C567 1030 565 1027 565 1025C564 1024 562 1020 561 1017C558 1011 557 1010 554 1003C553 1000 551 996 550 994C549 991 547 988 547 987C545 983 542 976 539 970C537 966 536 963 536 963C536 963 535 960 533 957C529 948 528 945 526 940C523 934 521 931 519 925C515 918 515 916 512 911C511 909 509 905 508 902C507 899 505 896 505 895C504 894 502 890 500 885C498 881 497 877 496 876C496 875 495 873 494 871C492 870 491 867 490 865C490 863 488 860 487 859C485 856 485 855 485 849C484 845 484 844 482 842C480 840 479 837 479 836C478 834 477 832 476 830C474 828 473 825 473 824C472 822 471 820 470 818C469 816 467 814 467 812C466 810 465 808 464 806C462 804 461 801 461 799C460 797 458 794 457 794C456 794 456 793 457 792C457 791 457 790 455 786C454 783 452 780 451 778C451 776 449 773 449 772C446 766 443 758 441 756C441 754 439 751 438 749C437 747 435 743 434 740C433 737 431 734 431 733C430 732 429 729 428 726C426 721 424 719 420 710C418 705 416 701 413 694C412 691 410 688 409 686C407 681 406 677 403 671C400 665 399 664 396 656C395 654 393 650 392 648C391 645 389 642 389 641C388 640 387 637 386 634C380 621 378 617 378 617C378 617 377 614 375 611C374 608 372 603 371 601C369 598 368 595 367 594C367 592 365 589 364 587C363 585 361 581 360 578C359 575 357 572 357 571C355 567 352 560 349 554C347 550 346 547 346 547C346 547 345 544 343 541C339 532 338 529 336 524C333 518 331 515 329 509C326 503 325 502 322 494C321 492 319 488 318 485C317 483 315 480 315 479C314 478 313 476 313 474C312 472 311 471 310 470C310 470 309 469 309 468C309 467 309 466 308 465C307 464 306 461 305 459C305 457 303 454 302 453C301 451 300 449 299 447C299 445 297 442 296 441C294 438 294 437 293 433C293 427 293 426 290 423C289 421 288 419 287 417C286 414 285 412 284 411C283 410 282 409 282 408C282 407 281 404 280 402C278 397 276 394 272 386C271 382 269 378 265 370C264 367 262 364 261 362C261 360 259 357 259 356C256 350 253 342 251 340C251 338 249 335 248 333C247 331 245 327 244 324C243 321 241 318 241 317C239 313 236 306 233 300C231 296 230 293 230 293C230 293 229 290 227 287C223 277 222 275 220 270C218 266 206 242 202 234C200 232 198 227 197 225C175 184 145 145 121 125C95 104 62 90 30 88C18 87 15 87 12 87C3 87 -1 79 2 66C3 55 3 55 27 56C38 56 53 57 62 57C75 57 87 58 104 59C112 60 129 61 130 61C132 61 143 61 149 62C165 62 185 63 233 63C260 63 289 63 296 63C303 63 321 62 335 62C350 62 369 61 378 61C404 60 422 60 433 60C439 59 447 59 452 59C464 59 480 58 486 58C492 57 495 57 527 56C557 55 585 55 588 56C591 57 593 62 593 71C593 84 591 87 581 87C570 87 549 88 545 88C541 89 538 89 534 90C496 94 462 109 445 129C442 133 435 144 434 147C434 148 433 150 432 152C427 166 426 191 429 211C431 218 432 224 433 227C438 242 442 253 447 264C448 266 450 271 451 274C453 277 454 280 454 280C454 280 454 282 455 283C455 284 457 289 459 294C461 298 463 303 463 305C464 306 464 308 465 310C465 311 466 314 467 315C467 316 469 322 471 326C473 331 475 336 475 338C476 339 476 341 477 342C477 344 478 346 479 348C480 349 480 352 481 354C482 355 483 357 483 359C484 360 484 363 485 364C487 369 488 372 489 375C489 376 490 378 491 380C492 382 493 384 493 386C494 387 495 390 496 392C497 394 497 395 496 396C494 399 495 403 498 406C499 408 500 411 501 413C502 415 503 416 504 417C505 417 506 420 511 433C512 434 512 436 513 438C516 446 519 454 520 457C521 460 522 463 523 464C524 465 525 469 526 472C527 475 529 479 529 480C529 481 530 483 531 484C531 486 533 490 535 495C537 499 539 505 540 508C541 511 543 515 543 516C543 517 544 519 545 521C546 522 546 524 547 525C547 526 548 528 549 530C549 532 550 534 551 535C551 536 554 544 558 553C565 572 567 575 567 577C568 578 569 580 569 582C570 584 571 586 571 587C572 588 572 590 573 591C574 593 575 596 575 597C576 598 579 605 581 612C584 618 586 624 587 625C587 626 588 628 589 630C592 637 592 638 593 640C594 641 594 643 594 643C594 643 594 645 595 646C596 648 597 651 599 655C600 657 601 660 602 662C603 664 603 666 603 666C603 666 609 679 611 684C612 686 617 699 619 703C619 704 620 706 621 707C621 709 623 714 625 718C630 729 631 732 632 732C632 733 633 733 632 735C632 739 633 743 635 747C637 749 638 750 638 755C639 762 640 765 644 768C646 769 650 776 650 778C650 778 650 779 651 779C651 779 652 782 654 786C655 789 656 792 657 793C657 793 659 799 662 805C665 811 667 817 667 817C668 818 668 820 669 821C671 825 671 826 674 832C675 834 676 837 676 837C676 838 677 840 681 848C681 849 682 851 682 851C682 851 683 853 684 856C685 858 687 862 688 865C689 867 690 869 690 870C690 870 690 871 691 872C693 874 692 880 689 884C688 885 687 887 686 889C686 891 684 894 683 895C682 896 681 899 680 901C680 903 678 906 677 907C676 908 675 911 674 913C673 916 672 918 668 922C664 926 663 928 662 931C662 933 660 936 659 937C658 938 657 941 656 943C655 947 654 948 647 955C640 962 639 963 638 967C637 971 636 972 629 979C622 986 621 987 620 991C619 995 619 995 597 1017C573 1042 573 1041 571 1040Z", "M772 1419C771 1419 765 1411 762 1407C761 1406 759 1403 758 1402C750 1391 731 1362 722 1347C719 1343 717 1339 717 1338C713 1331 701 1311 700 1309C700 1308 699 1307 698 1306C696 1302 690 1290 683 1278C675 1263 649 1211 643 1198C641 1193 637 1183 634 1178C633 1175 631 1172 631 1171C630 1170 629 1167 628 1164C626 1159 624 1157 620 1148C617 1141 616 1137 613 1131C611 1128 610 1125 610 1125C610 1125 604 1112 603 1110C601 1107 602 1106 606 1105C608 1104 610 1103 610 1102C611 1101 613 1100 615 1100C617 1099 620 1098 621 1097C623 1095 624 1095 629 1093C631 1092 633 1091 634 1090C636 1089 637 1088 638 1088C640 1088 645 1085 650 1081C652 1078 655 1076 655 1076C659 1076 662 1074 667 1070C671 1066 673 1065 676 1064C680 1063 680 1062 713 1030C739 1004 746 997 747 997C748 997 749 1000 751 1004C753 1007 755 1013 757 1017C759 1020 761 1024 761 1026C763 1029 768 1040 773 1050C775 1054 777 1059 779 1062C783 1071 797 1100 800 1107C801 1109 804 1115 806 1120C823 1155 838 1187 851 1211C854 1218 858 1225 860 1228C863 1234 869 1246 873 1253C874 1255 876 1258 876 1258C876 1259 878 1263 880 1266C882 1270 884 1273 884 1273C884 1273 894 1291 895 1292C896 1294 897 1296 896 1298C896 1298 895 1300 895 1302C895 1305 894 1306 886 1313C880 1320 878 1322 878 1324C877 1329 874 1332 840 1366C805 1401 804 1401 800 1402C797 1403 796 1404 791 1408C787 1412 785 1414 782 1414C780 1415 778 1416 777 1417C773 1419 772 1420 772 1419Z"];
+const LG = ["M821 737C821 737 820 736 819 736C817 736 813 734 809 733C805 732 801 730 799 730C797 729 794 728 792 728C789 727 776 723 773 722C762 720 745 716 741 716C735 715 734 714 735 709C736 694 734 662 729 639C727 629 723 614 721 610C721 609 720 607 720 606C719 604 716 595 715 592C713 588 712 586 711 583C694 540 658 497 615 466C608 461 606 460 596 453C590 449 571 439 566 437C564 436 561 434 558 433C555 432 549 429 537 425C528 422 507 416 506 417C504 418 502 416 501 412C500 411 499 408 498 406C492 399 495 394 503 395C509 396 527 401 535 403C536 404 539 404 541 405C545 406 564 412 567 413C568 414 570 414 571 415C572 415 577 417 580 418C583 420 587 421 587 421C587 422 589 422 591 423C600 426 630 441 634 445C635 445 637 447 640 448C648 451 679 472 686 478C688 480 690 482 691 482C701 487 754 540 754 545C754 546 756 548 758 550C761 554 765 560 775 575C776 576 777 578 778 580C778 582 779 584 780 585C783 587 794 609 795 613C795 614 795 615 796 616C796 617 797 619 798 620C799 621 800 624 801 625C801 627 803 631 804 633C806 639 807 642 807 644C807 645 808 648 809 650C811 654 813 660 813 663C813 664 814 665 814 666C816 668 819 682 819 686C819 687 820 689 820 690C821 691 822 695 822 698C826 716 826 735 824 736C822 737 822 738 821 737Z", "M417 1138C404 1137 387 1136 382 1135C380 1134 374 1133 369 1133C347 1129 322 1122 296 1113C281 1107 255 1096 241 1087C238 1086 234 1084 233 1083C224 1078 205 1066 197 1060C195 1059 192 1057 191 1056C189 1054 178 1046 169 1039C135 1011 100 967 80 926C75 916 69 903 69 902C69 902 68 901 67 899C67 898 65 894 64 890C63 887 62 884 61 883C60 879 56 866 53 856C53 853 52 850 51 849C50 845 47 827 46 823C46 821 45 817 45 813C44 809 44 804 44 801C43 794 43 744 44 737C45 721 47 707 50 692C52 682 53 681 54 675C55 672 56 669 56 667C56 666 57 663 58 660C59 658 60 655 60 654C60 653 61 650 62 648C63 645 64 643 64 642C64 641 65 638 66 636C67 634 68 632 68 631C68 629 70 626 71 622C72 621 72 620 73 619C73 618 74 616 75 615C75 613 77 610 77 608C112 528 177 458 247 424C254 421 260 418 261 417C262 417 263 416 265 416C266 415 269 414 273 412C282 408 285 409 287 417C288 419 289 421 290 423C293 426 293 427 293 433C294 437 294 438 296 441C297 442 299 445 299 447C300 449 301 451 302 453C303 454 305 457 305 459C306 461 307 464 308 465C310 468 310 471 307 473C299 479 279 498 266 513C262 518 256 524 253 527C250 531 247 534 246 535C246 537 243 541 240 546C232 556 213 585 210 590C209 592 199 610 197 613C197 613 195 616 194 620C192 623 190 627 189 628C188 630 184 639 181 646C180 648 179 651 177 653C176 656 175 658 175 658C175 659 173 664 170 670C169 672 168 675 168 675C168 676 167 679 166 682C162 692 160 700 155 715C154 717 154 719 154 719C154 720 153 722 152 724C151 727 150 729 150 732C150 736 147 747 146 749C145 750 144 752 144 759C144 766 143 772 141 781C141 783 141 786 141 787C141 788 140 790 139 792C137 796 138 866 139 869C140 870 141 873 141 876C142 878 142 883 143 886C144 890 144 894 144 897C144 901 144 902 146 906C147 908 148 910 148 910C148 912 148 912 153 928C156 937 159 946 161 949C161 950 162 952 162 954C162 956 163 959 165 961C166 963 168 966 168 968C169 969 170 972 172 973C173 975 174 976 174 977C174 977 183 993 185 995C185 996 186 997 186 998C187 999 188 1002 190 1004C192 1006 197 1011 200 1016C220 1040 251 1066 281 1082C294 1089 302 1092 319 1099C326 1101 338 1105 349 1107C351 1108 355 1109 356 1109C358 1110 363 1110 367 1110C371 1111 376 1111 378 1111C382 1111 413 1112 416 1111C417 1111 420 1111 423 1110C426 1110 430 1110 433 1109C436 1108 440 1108 443 1107C449 1106 455 1104 459 1103C461 1103 464 1102 466 1101C470 1100 473 1099 478 1097C479 1096 482 1096 483 1095C494 1091 512 1082 524 1075C540 1066 547 1061 569 1044C572 1042 584 1030 597 1018C619 995 619 995 620 991C621 987 622 986 629 979C636 972 637 971 638 967C639 963 640 962 647 955C654 948 655 947 656 943C657 941 658 938 659 937C660 936 662 933 662 931C663 928 664 926 668 922C672 918 673 916 674 913C675 911 676 908 677 907C678 906 680 903 680 901C681 899 682 896 683 895C684 894 686 891 686 889C687 887 688 885 689 884C691 881 692 879 692 877C692 877 692 876 693 876C694 875 695 873 698 867C699 865 700 862 701 860C701 859 702 856 703 854C705 850 705 849 707 846C707 845 708 843 708 842C708 841 709 839 710 837C712 832 715 821 718 813C719 809 720 804 721 803C721 801 723 796 724 792C726 781 726 782 737 783C747 785 754 786 759 788C767 789 773 791 773 792C773 792 775 793 777 793C783 795 790 797 807 806C825 815 824 814 822 823C822 827 821 832 820 833C820 834 819 836 819 837C819 842 817 853 815 856C814 858 813 860 813 861C813 867 804 897 798 908C797 910 795 913 795 915C794 917 793 919 792 920C790 922 789 924 789 926C789 928 782 942 780 945C779 946 778 947 778 948C778 949 775 955 771 961C770 963 767 967 766 969C765 971 763 973 762 975C761 976 760 977 760 977C760 978 759 980 757 982C755 985 752 988 751 990C749 993 733 1010 714 1028C680 1062 680 1063 676 1064C672 1065 671 1066 667 1070C662 1074 659 1076 655 1076C655 1076 652 1078 650 1081C645 1085 640 1088 638 1088C637 1088 636 1089 634 1090C633 1091 631 1092 629 1093C624 1095 623 1095 621 1097C620 1098 617 1099 615 1100C613 1100 611 1101 611 1102C610 1103 605 1105 604 1105C604 1105 600 1107 597 1108C594 1110 590 1112 589 1112C588 1112 585 1113 583 1114C581 1115 578 1116 575 1117C572 1118 570 1119 569 1119C567 1120 555 1123 550 1125C541 1127 537 1128 533 1129C530 1130 527 1130 526 1131C519 1132 506 1134 495 1136C491 1136 486 1137 484 1137C466 1139 438 1140 417 1138Z", "M664 1484C652 1483 648 1483 643 1482C642 1482 640 1482 637 1482C630 1481 612 1478 606 1477C604 1476 601 1476 598 1475C587 1473 577 1470 566 1466C563 1465 559 1464 558 1464C556 1463 554 1463 546 1460C501 1443 458 1418 419 1387C387 1361 355 1323 335 1287C332 1282 321 1259 319 1255C317 1250 316 1248 315 1246C314 1245 314 1243 314 1243C314 1242 314 1241 313 1241C313 1240 312 1238 307 1225C304 1216 303 1211 301 1203C298 1192 298 1190 295 1179C294 1172 291 1152 291 1145C290 1136 291 1136 298 1138C306 1141 317 1145 326 1147C328 1148 332 1149 334 1149C336 1150 340 1151 342 1151C348 1152 355 1154 362 1155C365 1156 371 1157 375 1158C387 1159 385 1157 386 1178C386 1195 386 1204 388 1217C388 1220 389 1226 389 1231C390 1236 390 1239 391 1240C391 1241 392 1244 393 1247C394 1249 394 1253 395 1254C395 1255 395 1257 395 1259C395 1260 396 1262 396 1263C398 1265 399 1269 400 1275C401 1277 402 1280 403 1282C405 1287 407 1293 407 1296C407 1297 408 1299 410 1301C411 1302 412 1305 413 1307C413 1309 415 1312 416 1313C417 1315 418 1317 419 1319C419 1321 420 1323 422 1325C424 1327 425 1329 426 1331C426 1332 427 1333 428 1334C428 1335 430 1338 432 1340C433 1342 436 1347 439 1350C441 1354 443 1357 443 1357C443 1358 458 1373 464 1380C472 1388 488 1402 492 1405C495 1407 501 1411 505 1414C519 1423 524 1426 536 1432C551 1439 556 1441 569 1446C583 1450 599 1454 603 1454C603 1454 605 1454 606 1455C607 1455 611 1456 615 1456C619 1456 623 1457 624 1457C629 1458 658 1457 668 1456C682 1455 691 1453 709 1448C713 1447 723 1444 728 1442C730 1441 732 1440 733 1440C736 1439 749 1433 755 1430C765 1425 771 1422 771 1421C772 1419 779 1415 783 1414C785 1414 787 1412 791 1408C796 1404 797 1403 800 1402C804 1401 805 1401 840 1366C874 1332 877 1329 878 1324C878 1322 880 1320 886 1313C894 1305 895 1305 895 1301C895 1298 896 1298 897 1297C899 1296 904 1289 910 1279C912 1276 914 1273 914 1272C915 1271 916 1270 916 1269C916 1269 917 1267 919 1264C928 1249 941 1224 949 1205C951 1200 952 1196 953 1195C954 1191 956 1186 958 1181C959 1178 960 1174 961 1173C962 1170 965 1159 967 1153C973 1134 975 1122 979 1099C984 1068 984 1028 979 999C977 986 973 968 971 963C970 962 970 959 969 957C968 952 966 949 962 938C961 935 960 932 959 931C956 922 950 911 947 906C946 903 944 901 944 900C943 898 940 894 935 886C924 869 906 848 889 834C875 821 862 812 843 799C834 794 830 791 817 785C804 779 799 776 798 776C798 776 796 776 795 775C792 773 776 768 766 765C757 763 745 760 737 760C735 759 733 759 732 759C728 758 694 758 691 759C689 759 685 760 682 760C672 761 652 766 648 768C644 770 639 764 638 755C638 750 637 749 635 747C632 742 631 736 633 733C636 731 682 731 691 733C694 734 696 734 698 734C700 733 709 734 714 735C715 735 718 736 721 736C730 737 744 740 754 742C757 743 762 744 763 744C764 744 768 745 771 746C774 747 778 748 780 748C782 749 784 750 785 750C786 751 788 751 790 752C794 752 800 754 803 756C804 757 806 757 808 758C810 758 812 758 814 759C821 762 824 763 826 764C840 768 882 789 900 801C924 816 938 827 949 838C954 842 959 846 960 847C963 848 980 865 981 868C981 869 985 873 990 878C997 885 1008 899 1011 904C1012 905 1014 908 1016 911C1018 914 1020 917 1022 920C1023 922 1025 925 1026 927C1027 928 1028 931 1028 932C1029 933 1030 935 1031 937C1034 940 1040 952 1040 955C1041 957 1041 959 1042 960C1044 962 1046 966 1046 967C1046 967 1047 969 1048 972C1051 979 1052 981 1052 983C1052 986 1053 989 1055 990C1056 992 1057 996 1058 1001C1058 1003 1059 1006 1060 1007C1060 1008 1061 1009 1061 1010C1062 1011 1064 1018 1064 1020C1064 1021 1064 1022 1065 1024C1065 1025 1066 1028 1067 1031C1068 1034 1069 1038 1069 1040C1070 1043 1070 1047 1070 1051C1070 1056 1070 1058 1071 1060C1076 1070 1076 1135 1072 1152C1072 1153 1071 1155 1071 1156C1070 1157 1070 1160 1070 1163C1070 1169 1067 1189 1065 1191C1065 1192 1064 1194 1064 1196C1063 1200 1063 1204 1060 1213C1059 1216 1058 1221 1057 1223C1056 1225 1055 1228 1054 1231C1053 1234 1052 1236 1052 1237C1052 1237 1052 1239 1051 1240C1051 1241 1050 1244 1049 1245C1048 1247 1047 1250 1047 1251C1046 1253 1045 1254 1045 1254C1045 1255 1038 1271 1036 1275C1035 1276 1034 1278 1033 1281C1027 1293 1017 1310 1013 1315C1012 1316 1011 1318 1011 1318C1011 1320 998 1337 986 1352C975 1366 942 1397 938 1398C934 1399 933 1400 926 1407C919 1414 917 1415 915 1416C912 1417 904 1422 901 1426C901 1426 899 1427 897 1428C895 1428 892 1430 890 1431C889 1432 886 1434 884 1434C883 1434 880 1436 878 1437C877 1438 874 1440 873 1440C872 1440 869 1441 867 1443C865 1444 862 1445 861 1446C859 1446 856 1448 855 1449C853 1450 851 1451 849 1452C847 1452 844 1454 842 1455C839 1457 838 1458 833 1458C829 1458 828 1459 826 1460C823 1463 819 1464 815 1464C811 1464 810 1465 806 1467C804 1469 787 1474 771 1477C768 1478 764 1478 763 1479C761 1479 758 1480 755 1480C752 1480 749 1481 748 1481C723 1485 691 1486 664 1484Z", "M383 1088C382 1088 380 1087 377 1087C371 1087 363 1086 354 1084C344 1082 343 1082 338 1080C330 1078 328 1077 325 1076C323 1075 320 1074 319 1074C317 1073 308 1069 301 1066L294 1063L294 1057C294 1055 295 1051 295 1049C296 1048 296 1044 297 1041C300 1027 306 1001 309 995C309 994 310 993 310 992C310 991 311 988 312 986C313 984 314 981 315 978C315 976 316 973 317 972C318 969 320 966 321 962C324 955 334 935 337 929C339 927 340 924 341 922C342 920 343 919 343 918C364 883 383 857 409 832C424 817 438 805 448 798C450 797 452 795 453 795C456 792 460 795 461 800C461 801 462 804 464 806C465 807 466 810 467 812C467 813 468 816 470 818C471 820 472 822 473 824C473 826 475 828 476 829C477 831 478 833 479 835C479 837 481 840 482 842C484 844 484 845 485 849C485 855 485 856 487 859C488 860 490 863 490 865C491 867 492 870 494 871C498 877 498 878 488 889C487 891 485 893 485 894C485 894 485 895 484 896C481 900 477 905 472 913C470 917 466 922 465 924C463 927 461 929 461 930C461 930 459 933 457 937C454 942 452 945 452 946C451 948 447 955 445 957C444 958 443 960 443 961C442 963 441 965 440 967C439 969 437 972 437 974C436 975 435 978 434 980C432 982 431 984 431 984C431 986 429 991 427 992C427 993 425 996 425 998C424 1000 423 1003 423 1005C421 1008 420 1009 419 1014C418 1017 417 1019 417 1019C416 1019 416 1020 416 1021C416 1021 415 1022 415 1023C414 1024 413 1025 413 1026C413 1027 411 1035 408 1042C408 1043 407 1047 406 1050C405 1054 403 1058 403 1059C402 1060 401 1064 401 1066C400 1069 399 1072 399 1074C399 1076 398 1078 398 1079C397 1082 394 1085 392 1087C390 1087 383 1088 383 1088Z"];
+const LC = {"k0": 0.58, "tx0": 632.06, "ty0": 28.86, "sv": 0.3009, "vx": 0.18, "vy": 266.0, "T0": [957.74, 583.98], "T": [1514.23, 518.34], "th": 126.98, "s": 0.6036, "gc": [561.52, 957.1]};
+// LOGO(true) = monograma VS con anillos · LOGO() = logo completo Visual Shoot Wedding
+const LOGO = icon => icon
+  ? '<span class="lg ic"><svg viewBox="0 0 1786 1666" aria-hidden="true"><g class="g">' + LG.map(p => '<path d="' + p + '"/>').join('') + '</g><g fill="currentColor">' + LN.map(p => '<path d="' + p + '"/>').join('') + '</g></svg></span>'
+  : '<span class="lg fu"><svg viewBox="0 0 2300 1024" aria-hidden="true"><g fill="currentColor">' + LF.map(p => '<path d="' + p + '"/>').join('') + '</g></svg></span>';
+const MORPH = '<div class="mo"><svg viewBox="0 0 2300 1024" aria-label="Visual Shoot Wedding"><g class="full" fill="currentColor">' + LF.map((p, i) => '<path class="l" data-i="' + i + '" d="' + p + '"/>').join('') + '</g>' +
+  '<g class="ig"><g class="igi">' + LG.map(p => '<path d="' + p + '"/>').join('') + '</g></g><g class="iv"><g class="ivi"><g class="vf">' + LNF.map(p => '<path d="' + p + '"/>').join('') + '</g><g class="vo">' + LN.map(p => '<path d="' + p + '"/>').join('') + '</g></g></g></svg></div>';
+const NAME = BODA.novios || BODA.titulo;
+const NAMES = esc(NAME).replace(/\s+(&amp;|y)\s+/, ' <span class="amp">&amp;</span> ');
+const BASE = location.origin + location.pathname;
+const ss = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return null; } };
+if (sub) document.body.classList.add('sub');
+
+/* ---------- entrada a la página ---------- */
+const intro = $('#intro');
+let zoomIn = null;
+try { zoomIn = JSON.parse(ss('vsZoom') || 'null'); } catch (e) {}
+ss('vsZoom', null);
+if (zoomIn && zoomIn.id !== G) zoomIn = null;
+if (sub) {
+  intro.remove();
+  // la foto del momento ocupa la pantalla mientras cargan sus fotos (continúa la animación de la página anterior)
+  const z = document.createElement('div');
+  z.className = 'zoom full';
+  z.innerHTML = (zoomIn && zoomIn.cover ? '<img alt="" src="' + IMG(zoomIn.cover, 800) + '">' : '') + '<div class="zt"><small>' + esc(NAME) + '</small><b>' + esc(zoomIn ? cap(zoomIn.name) : '') + '</b></div>';
+  if (!zoomIn) { z.style.background = 'var(--bg)'; z.querySelector('.zt').style.color = 'var(--ink)'; }
+  document.body.appendChild(z);
+  zoomIn = Object.assign(zoomIn || {}, { el: z });
+} else {
+  // el logo y los nombres se ven desde el primer instante, también mientras cargan los datos
+  const quick = ss('vsSeen'); ss('vsSeen', null); window.__quick = !!quick;
+  document.documentElement.style.overflow = 'hidden';
+  if (quick) intro.classList.add('fast');
+  $('#inBox').innerHTML = MORPH + '<p class="who">' + esc(NAME) + (BODA.fecha ? '<small>' + esc(BODA.fecha) + '</small>' : '') + '</p><p class="wait" id="wait">Preparando sus fotografías</p>';
+  if (RM) intro.classList.add('fast');
+  if (!quick && !RM) {
+    // el monograma aparece, sus letras viajan al "VS" y los anillos giran hasta volverse las "OO" de SHOOT
+    const svg = intro.querySelector('.mo svg'), iv = svg.querySelector('.iv'), ig = svg.querySelector('.ig'), ivi = svg.querySelector('.ivi'), vf = svg.querySelector('.vf'), vo = svg.querySelector('.vo'), igi = svg.querySelector('.igi');
+    const L = svg.querySelectorAll('.full .l'), C = LC, EZ = 'cubic-bezier(.2,.8,.2,1)', CINE = 'cubic-bezier(.76,0,.2,1)';
+    const A = (el, kf, o) => el.animate(kf, Object.assign({ fill: 'both', easing: EZ }, o));
+    const tv = (x, y, k) => 'translate(' + x + 'px,' + y + 'px) scale(' + k + ')';
+    const tr = (x, y, deg, k) => 'translate(' + x + 'px,' + y + 'px) rotate(' + deg + 'deg) scale(' + k + ') translate(' + (-C.gc[0]) + 'px,' + (-C.gc[1]) + 'px)';
+    ivi.style.transform = tv(C.tx0, C.ty0, C.k0);
+    igi.style.transform = tr(C.T0[0], C.T0[1], 0, C.k0);
+    // 1 · aparece el monograma: la V y la S suben a su sitio y los anillos entran girando
+    A(iv, [{ opacity: 0 }, { opacity: 1 }], { duration: 1100, delay: 100 });
+    A(ivi, [{ transform: tv(C.tx0, C.ty0 + 70, C.k0 * .94) }, { transform: tv(C.tx0, C.ty0, C.k0) }], { duration: 1500, delay: 100 });
+    A(ig, [{ opacity: 0 }, { opacity: 1 }], { duration: 1000, delay: 500 });
+    A(igi, [{ transform: tr(C.T0[0], C.T0[1], -40, C.k0 * .8) }, { transform: tr(C.T0[0], C.T0[1], 0, C.k0) }], { duration: 1500, delay: 500 });
+    // 2 · viajan: V+S hacia el "VS" del logo, los anillos giran hasta ser las "OO" y pasan de dorado a azul noche
+    A(ivi, [{ transform: tv(C.tx0, C.ty0, C.k0) }, { transform: tv(C.vx, C.vy, C.sv) }], { duration: 1300, delay: 2100, easing: CINE });
+    A(igi, [{ transform: tr(C.T0[0], C.T0[1], 0, C.k0) }, { transform: tr((C.T0[0] + C.T[0]) / 2, (C.T0[1] + C.T[1]) / 2 - 140, C.th / 2, (C.k0 + C.s) / 2), offset: .5 }, { transform: tr(C.T[0], C.T[1], C.th, C.s) }], { duration: 1300, delay: 2100, easing: CINE });
+    A(igi, [{ fill: 'var(--acc)' }, { fill: 'var(--ink)' }], { duration: 900, delay: 2400, easing: 'ease-in-out' });
+    igi.querySelectorAll('path').forEach(p => A(p, [{ fill: 'var(--acc)' }, { fill: 'var(--ink)' }], { duration: 900, delay: 2400, easing: 'ease-in-out' }));
+    A(vf, [{ opacity: 0 }, { opacity: 1 }], { duration: 350, delay: 2100, fill: 'forwards', easing: 'ease' });
+    A(vo, [{ opacity: 1 }, { opacity: 0 }], { duration: 350, delay: 2350, fill: 'forwards', easing: 'ease' });
+    // 3 · el logo completo se revela letra por letra
+    const out = { fill: 'forwards', easing: 'ease' };
+    A(iv, [{ opacity: 1 }, { opacity: 0 }], Object.assign({ duration: 450, delay: 3250 }, out));
+    A(ig, [{ opacity: 1 }, { opacity: 0 }], Object.assign({ duration: 450, delay: 3250 }, out));
+    const at = (i, delay, dy, dur) => A(L[i], [{ opacity: 0, transform: 'translateY(' + dy + 'px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: dur || 900, delay, fill: 'forwards' });
+    [6, 8, 9].forEach(i => A(L[i], [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 3200, fill: 'forwards', easing: 'ease' }));
+    at(7, 3150, 36); at(10, 3350, 36);
+    for (let i = 0; i < 6; i++) at(i, 3300 + i * 90, -28);
+    for (let i = 11; i < 18; i++) at(i, 3750 + (i - 11) * 85, 26);
+    setTimeout(() => intro.classList.add('done'), 5600);
+  }
+}
+let introDone = false;
+const startPage = () => document.body.classList.add('go', 'reveal');
+const leaveIntro = () => {
+  if (introDone || sub) return; introDone = true;
+  intro.classList.add('out'); startPage();
+  setTimeout(() => { document.documentElement.style.overflow = ''; }, 900);
+  setTimeout(() => intro.remove(), 2300);
+};
+
+/* ---------- datos (se guardan en el teléfono para abrir al instante la próxima vez) ---------- */
+const KEY = 'vsData:' + (G || BODA.driveId);
+const getData = () => fetch(API + '?format=json&g=' + encodeURIComponent(G || BODA.driveId) + '&_=' + Date.now(), { credentials: 'omit', cache: 'no-store' })
+  .then(r => r.json()).then(d => { if (d && d.photos) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} } return d; });
+let cached = null;
+try { cached = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+const fresh = getData();
+const waitT = setTimeout(() => { const w = document.getElementById('wait'); if (w) w.classList.add('on'); }, 1800);
+let D;
+try { D = cached && cached.photos ? cached : await fresh; if (!D || !D.photos) throw 0; } catch (e) {
+  clearTimeout(waitT);
+  if (zoomIn) zoomIn.el.remove();
+  if (!sub) leaveIntro(); else startPage();
+  $('#title').innerHTML = NAMES;
+  $('#meta').textContent = 'No pudimos cargar la galería. Intenten de nuevo en unos segundos.';
+  $('#see').hidden = true; $('#all').hidden = true;
+  return;
+}
+clearTimeout(waitT);
+if (!sub) {
+  const minT = window.__quick ? 900 : 6000;
+  setTimeout(leaveIntro, Math.max(200, minT - performance.now()));
+  intro.addEventListener('click', leaveIntro);
+  addEventListener('keydown', leaveIntro, { once: true });
+}
+document.title = (sub ? cap(D.title) + ' · ' : '') + NAME + ' · VS Wedding';
+
+/* ---------- registro de descargas: nombre, apellido, correo y contacto una sola vez ---------- */
+const getUser = () => { try { return JSON.parse(localStorage.getItem('vsUser2') || 'null') || window.vsUser || null; } catch (e) { return window.vsUser || null; } };
+const send = (url, data) => { try { fetch(url, { method: 'POST', body: JSON.stringify(data), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', keepalive: true, mode: 'no-cors' }).catch(() => {}); } catch (e) {} };
+const LOG = (kind, photo) => {
+  const u = getUser(); if (!u) return;
+  const row = {
+    marca: 'VS Wedding', entrega: NAME, momento: sub ? cap(D.title) : '', nombre: u.nombre, apellido: u.apellido,
+    correo: u.correo, telefono: u.telefono, tipo: kind, foto: photo || '', carpeta: G || BODA.driveId, pagina: location.href, dispositivo: navigator.userAgent
+  };
+  send(API, row);
+};
+let pending = null;
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.dl, a#dl, a#all, a[data-dl]'); if (!a) return;
+  const kind = (a.id === 'all' || a.dataset.dl === 'all') ? 'Descargar todo' : 'Foto';
+  const photo = kind === 'Foto' ? (a.getAttribute('aria-label') || '').replace(/^Descargar /, '') : '';
+  if (getUser()) { LOG(kind, photo); return; }
+  e.preventDefault(); e.stopPropagation();
+  pending = { href: a.href, kind: kind, photo: photo };
+  $('#gate').classList.add('on');
+  setTimeout(() => $('#gName').focus(), 60);
+}, true);
+const closeGate = () => $('#gate').classList.remove('on');
+$('#gClose').addEventListener('click', closeGate);
+$('#gate').addEventListener('click', e => { if (e.target.id === 'gate') closeGate(); });
+$('#gateForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = id => $(id).value.trim();
+  if (v('#gHp')) return;
+  const u = { nombre: v('#gName'), apellido: v('#gLast'), correo: v('#gMail'), telefono: v('#gPhone') };
+  const err = !u.nombre || !u.apellido ? 'Escriban su nombre y apellido.' :
+    !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(u.correo) ? 'Escriban un correo válido.' :
+    u.telefono.replace(/\D/g, '').length < 8 ? 'Escriban un WhatsApp o teléfono válido.' : '';
+  $('#gErr').textContent = err;
+  if (err) return;
+  window.vsUser = u;
+  try { localStorage.setItem('vsUser2', JSON.stringify(u)); } catch (er) {}
+  send(API, Object.assign({ marca: 'VS Wedding', entrega: NAME, momento: sub ? cap(D.title) : '', tipo: 'Registro', carpeta: G || BODA.driveId, pagina: location.href, dispositivo: navigator.userAgent }, u));
+  closeGate();
+  if (pending) { window.open(pending.href, '_blank', 'noopener'); LOG(pending.kind, pending.photo); pending = null; }
+});
+
+/* ---------- textos ---------- */
+$('#mark').innerHTML = LOGO(true);
+$('#flogo').innerHTML = LOGO();
+$('#gLogo').innerHTML = LOGO();
+$('#mark').href = $('#flogo').href = BASE;
+if (sub) { $('#kick').textContent = NAME; $('#title').textContent = cap(D.title); }
+else $('#title').innerHTML = NAMES;
+$('#all').href = D.folderUrl;
+$('#all').title = 'Abre la carpeta en Google Drive para descargar todo en .zip';
+$('#topnav').innerHTML = (sub ? '<a class="back" id="backBtn" href="' + esc(BASE) + '"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Momentos</a>' : '') +
+  '<a class="btn a" data-dl="all" href="' + esc(D.folderUrl) + '" target="_blank" rel="noopener">' + ICON_DL + '<span>Descargar todo</span></a>';
+const topbar = $('#top');
+addEventListener('scroll', () => topbar.classList.toggle('solid', scrollY > innerHeight * .6), { passive: true });
+
+if (!sub && BODA.gracias) {
+  const n = $('#note'); n.hidden = false;
+  n.innerHTML = '<p class="kicker">Un mensaje para ustedes</p><h2>Gracias' + (BODA.novios ? ', ' + NAMES : '') + '</h2>' +
+    BODA.gracias.split(/\n\s*\n/).map(t => '<p>' + esc(t.trim()) + '</p>').join('') +
+    '<span class="sig">' + esc(BODA.firma) + '<small>VS Wedding</small></span>' +
+    (BODA.hasta ? '<br><span class="exp">Galería disponible hasta el ' + esc(BODA.hasta) + '. Descarguen y respalden sus fotos.</span>' : '');
+}
+const WA = 'https://wa.me/' + BODA.whatsapp + '?text=' + encodeURIComponent('Hola Diego, ' + (BODA.novios ? 'somos ' + BODA.novios : 'te escribo por las fotos de ' + NAME) + '. ¡Recibimos nuestras fotos!');
+$('#loveBtns').innerHTML = (BODA.resena ? '<a class="btn a" href="' + esc(BODA.resena) + '" target="_blank" rel="noopener">Dejar una reseña</a>' : '') +
+  '<a class="btn ' + (BODA.resena ? 'o' : 'a') + '" href="https://instagram.com/' + esc(BODA.instagram) + '" target="_blank" rel="noopener">@' + esc(BODA.instagram) + '</a>' +
+  '<a class="btn o" href="' + esc(BODA.web) + '" target="_blank" rel="noopener">Conoce VS Wedding</a>' +
+  '<a class="btn o" href="' + esc(WA) + '" target="_blank" rel="noopener">Escribirnos</a>';
+$('#foot').textContent = '© ' + new Date().getFullYear() + ' VS Wedding · Fotografía y video de matrimonios';
+$('#links').innerHTML = '<a href="' + esc(BODA.web) + '" target="_blank" rel="noopener">vshootbodas.netlify.app</a>' +
+  '<a href="https://instagram.com/' + esc(BODA.instagram) + '" target="_blank" rel="noopener">Instagram @' + esc(BODA.instagram) + '</a>' +
+  '<a href="https://wa.me/' + esc(BODA.whatsapp) + '" target="_blank" rel="noopener">WhatsApp</a>' +
+  '<a href="mailto:' + esc(BODA.correo) + '">' + esc(BODA.correo) + '</a>';
+
+/* ---------- portada: fotos que cambian con fundido y movimiento lento ---------- */
+const slideBox = $('#slides'), dots = $('#dots');
+const HW = Math.min(2400, Math.ceil(innerWidth * DPR / 200) * 200);
+const MOVES = [['-2%,-1%', '2%,1%'], ['2%,1%', '-1%,-2%'], ['0,2%', '0,-2%'], ['-1%,2%', '1%,-1%']];
+let slides = [], slideIds = [], si = -1, slideTimer = 0;
+const load = d => new Promise(res => { const im = d.firstChild; if (im.complete && im.src) return res(); im.onload = im.onerror = res; if (!im.src) im.src = im.dataset.src; });
+async function showSlide(n) {
+  const d = slides[n]; if (!d) return;
+  await load(d);
+  const mv = MOVES[n % MOVES.length];
+  if (!RM) d.firstChild.animate([{ transform: 'scale(1.04) translate(' + mv[0] + ')' }, { transform: 'scale(1.14) translate(' + mv[1] + ')' }], { duration: 9000, easing: 'linear', fill: 'forwards' });
+  slides.forEach((s, k) => s.classList.toggle('on', k === n));
+  [...dots.children].forEach((t, k) => t.classList.toggle('on', k === n));
+  si = n;
+  if (slides[n + 1]) load(slides[n + 1]);
+}
+function setSlides(ids) {
+  ids = [...new Set(ids)].slice(0, 8);
+  if (ids.join() === slideIds.join()) return;
+  const fresh = !slides.length;
+  ids.filter(id => !slideIds.includes(id)).forEach(id => {
+    const d = document.createElement('div'); d.className = 'sl';
+    const im = new Image(); im.alt = ''; im.dataset.src = IMG(id, HW); d.appendChild(im);
+    slideBox.appendChild(d); slides.push(d); slideIds.push(id);
+  });
+  dots.innerHTML = slides.length > 1 ? slides.map(() => '<i></i>').join('') : '';
+  if (fresh && slides.length) showSlide(0);
+  if (slides.length > 1 && !slideTimer) slideTimer = setInterval(() => showSlide((si + 1) % slides.length), 6000);
+}
+let HERO = null;
+const heroKey = 'vsHero2:' + (G || BODA.driveId) + (innerWidth >= innerHeight ? 'L' : 'P');
+// portada de la página principal: fotos distintas a las portadas de los momentos (una de cada momento, repartidas por todo el día)
+async function buildHero(d) {
+  const als = (d.albums || []).filter(a => a.count !== 0).slice(0, 8);
+  if (!als.length) return null;
+  const lists = await Promise.all(als.map(a => fetch(API + '?format=json&g=' + encodeURIComponent(a.id), { credentials: 'omit' }).then(r => r.json()).then(x => x.photos || []).catch(() => [])));
+  const wantL = innerWidth >= innerHeight, used = new Set((d.albums || []).map(a => a.cover)), land = p => !p.w || p.w >= p.h;
+  const take = (ph, q) => { if (ph.length < 3) return null; const i = Math.floor(ph.length * q); for (let k = 0; k < 16; k++) { const p = ph[(i + k) % ph.length]; if (p && !used.has(p.id) && land(p) === wantL) return p; } return null; };
+  const out = [];
+  lists.forEach(ph => { const p = take(ph, .3); if (p) { used.add(p.id); out.push(p.id); } });
+  [...lists.keys()].sort((a, b) => lists[b].length - lists[a].length).slice(0, 2).forEach(i => { const p = take(lists[i], .72); if (p) { used.add(p.id); out.push(p.id); } });
+  if (out.length < 3) return null;
+  const r = out.slice(0, 8);
+  try { localStorage.setItem(heroKey, JSON.stringify(r)); } catch (e) {}
+  return r;
+}
+const pickSlides = d => {
+  const base = !sub && HERO && HERO.length ? HERO : d.slides && d.slides.length ? d.slides : d.photos.length ? d.photos.slice(0, 6).map(p => p.id) : (d.albums || []).filter(a => a.cover).map(a => a.cover);
+  return (sub && zoomIn && zoomIn.cover ? [zoomIn.cover] : []).concat(base);
+};
+if (!sub) {
+  try { HERO = JSON.parse(localStorage.getItem(heroKey) || 'null'); } catch (e) {}
+  if (HERO && HERO.length) buildHero(D).catch(() => {});
+  else HERO = await Promise.race([buildHero(D).catch(() => null), new Promise(r => setTimeout(() => r(null), 3500))]);
+}
+setSlides(pickSlides(D));
+
+/* ---------- momentos (subcarpetas) con entrada cinematográfica ---------- */
+const reveal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); reveal.unobserve(e.target); } }), { rootMargin: '0px 0px -40px 0px' });
+let AL = [], alKey = '';
+function enterAlbum(e, al, card) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
+  e.preventDefault();
+  const r = card.getBoundingClientRect();
+  ss('vsZoom', JSON.stringify({ id: al.id, cover: al.cover, name: al.name }));
+  const href = BASE + '?g=' + encodeURIComponent(al.id);
+  if (RM) { location.href = href; return; }
+  const z = document.createElement('div');
+  z.className = 'zoom';
+  Object.assign(z.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: '2px' });
+  z.innerHTML = (al.cover ? '<img alt="" src="' + IMG(al.cover, 800) + '">' : '') + '<div class="zt"><small>' + esc(NAME) + '</small><b>' + esc(cap(al.name)) + '</b></div>';
+  document.body.appendChild(z);
+  card.style.visibility = 'hidden';
+  document.body.style.transition = 'opacity .8s';
+  z.animate([{ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' }, { left: '0px', top: '0px', width: innerWidth + 'px', height: innerHeight + 'px' }],
+    { duration: 1000, easing: 'cubic-bezier(.77,0,.18,1)', fill: 'forwards' });
+  z.querySelector('img') && z.querySelector('img').animate([{ transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 1400, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' });
+  setTimeout(() => z.classList.add('dim'), 450);
+  setTimeout(() => { location.href = href; }, 1500);
+  addEventListener('pageshow', ev => { if (ev.persisted) { z.remove(); card.style.visibility = ''; } }, { once: true });
+}
+const covGet = id => { try { return localStorage.getItem('vsCov1:' + id); } catch (e) { return null; } };
+// portadas de los momentos en horizontal: si la portada es vertical se busca una foto horizontal del mismo momento
+async function landCover(al, a) {
+  let id = covGet(al.id);
+  if (!id) {
+    try {
+      const x = await fetch(API + '?format=json&g=' + encodeURIComponent(al.id), { credentials: 'omit' }).then(r => r.json());
+      const ph = x.photos || [], used = new Set(HERO || []), land = p => p.w && p.h && p.w >= p.h;
+      const cur = ph.find(p => p.id === al.cover);
+      if (cur && land(cur)) id = cur.id;
+      else { const i = Math.floor(ph.length * .55); for (let k = 0; k < ph.length; k++) { const p = ph[(i + k) % ph.length]; if (land(p) && !used.has(p.id)) { id = p.id; break; } } }
+      if (id) { try { localStorage.setItem('vsCov1:' + al.id, id); } catch (e) {} }
+    } catch (e) {}
+  }
+  if (!id || id === al.cover) return;
+  const img = a.querySelector('img'), n = new Image();
+  n.onload = () => { if (img) { img.style.opacity = 0; setTimeout(() => { img.src = n.src; img.style.opacity = 1; }, 400); } else { const m = document.createElement('img'); m.alt = ''; m.src = n.src; a.prepend(m); } };
+  n.src = IMG(id, 1400);
+}
+function renderAlbums(list, fresh) {
+  const key = JSON.stringify(list.map(a => [a.id, a.count, a.cover, a.name]));
+  if (key === alKey) return; alKey = key;
+  const prev = Object.fromEntries(AL.map(a => [a.id, a.count]));
+  AL = list;
+  const box = $('#albums');
+  box.hidden = !AL.length;
+  if (!AL.length) return;
+  box.innerHTML = '<h2>Momentos <span class="r"><span class="live" id="live2"' + (BODA.enVivo ? '' : ' hidden') + '><i></i>En vivo</span><span class="c">' + AL.length + ' galerías · ' + AL.reduce((s, a) => s + a.count, 0) + ' fotos</span></span></h2><div class="albums"></div>';
+  const wrap = box.querySelector('.albums');
+  AL.forEach((al, k) => {
+    const a = document.createElement('a');
+    a.className = 'album' + (!fresh && (prev[al.id] === undefined || al.count > prev[al.id]) ? ' new' : '');
+    a.href = BASE + '?g=' + encodeURIComponent(al.id);
+    a.innerHTML = (al.cover ? '<img loading="lazy" alt="" src="' + esc(IMG(covGet(al.id) || al.cover, 1400)) + '">' : '') +
+      '<div><b>' + esc(cap(al.name)) + '</b><small>' + (al.count ? al.count + ' fotos' : 'Subiendo fotos…') + '</small><em>Entrar →</em></div>';
+    a.style.transitionDelay = (fresh ? k * 0.12 : 0) + 's';
+    a.addEventListener('click', e => enterAlbum(e, al, a));
+    wrap.appendChild(a);
+    landCover(al, a);
+    if (fresh) reveal.observe(a); else a.classList.add('vis');
+  });
+}
+renderAlbums(D.albums || [], true);
+
+/* ---------- grilla justificada ---------- */
+const grid = $('#grid');
+const P = [], items = [];
+let relayoutTimer = 0, lastW = 0;
+const relayoutSoon = () => { clearTimeout(relayoutTimer); relayoutTimer = setTimeout(layout, 160); };
+function makeItem(p) {
+  const el = document.createElement('figure');
+  el.className = 'ph'; el.tabIndex = 0;
+  el.setAttribute('role', 'button');
+  el.setAttribute('aria-label', 'Ver ' + p.name);
+  el.innerHTML = '<img alt="" loading="lazy" decoding="async"><a class="dl" href="' + esc(DL(p.id)) + '" target="_blank" rel="noopener" aria-label="Descargar ' + esc(p.name) + '" title="Descargar en alta calidad">' + ICON_DL + '</a>';
+  const img = el.firstChild;
+  img.onload = () => {
+    img.classList.add('ok');
+    if (!p.w) { const r = img.naturalWidth / img.naturalHeight; if (r && Math.abs(r - p.r) > .02) { p.r = r; relayoutSoon(); } }
+  };
+  let tries = 0;
+  img.onerror = () => { if (tries++ < 6) setTimeout(() => { img.src = IMG(p.id, THUMB) + '-rj?' + tries; }, 4000 * tries); };
+  img.src = IMG(p.id, THUMB);
+  el.addEventListener('click', e => { if (!e.target.closest('.dl')) open(p.i); });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(p.i); } });
+  reveal.observe(el);
+  return el;
+}
+function addPhotos(list) {
+  const known = new Set(P.map(p => p.id));
+  const add = list.filter(p => !known.has(p.id));
+  add.forEach(p => { const q = Object.assign({}, p, { i: P.length, r: p.w && p.h ? p.w / p.h : 1.5 }); P.push(q); items.push(makeItem(q)); });
+  return add.length;
+}
+function layout() {
+  if (!P.length) {
+    grid.innerHTML = '<div class="empty">' + (BODA.enVivo ? '<span class="live"><i></i>Subiendo fotos</span>' : '') +
+      'Estamos subiendo sus fotografías.<br>Esta página se actualiza sola: déjenla abierta o vuelvan en un rato.</div>';
+    return;
+  }
+  const W = grid.clientWidth; lastW = W;
+  const gap = W < 600 ? 4 : 8, target = W < 600 ? 160 : W < 1100 ? 260 : 340;
+  grid.style.setProperty('--gap', gap + 'px');
+  const frag = document.createDocumentFragment();
+  let row = [], sum = 0;
+  const flush = last => {
+    if (!row.length) return;
+    const free = W - gap * (row.length - 1) - 1;
+    const h = last ? Math.min(target, free / sum) : free / sum;
+    const r = document.createElement('div'); r.className = 'row';
+    row.forEach(p => { const el = items[p.i]; el.style.width = (p.r * h).toFixed(2) + 'px'; el.style.height = h.toFixed(2) + 'px'; r.appendChild(el); });
+    frag.appendChild(r); row = []; sum = 0;
+  };
+  P.forEach(p => { row.push(p); sum += p.r; if (sum * target + gap * (row.length - 1) >= W) flush(false); });
+  flush(true);
+  grid.replaceChildren(frag);
+}
+new ResizeObserver(() => { if (Math.abs(grid.clientWidth - lastW) > 1) layout(); }).observe(grid);
+
+function refreshMeta() {
+  const albumOnly = !P.length && AL.length > 0;
+  const total = albumOnly ? AL.reduce((s, a) => s + a.count, 0) : P.length;
+  $('#meta').innerHTML = (sub ? '' : (BODA.fecha ? '<span>' + esc(BODA.fecha) + '</span>' : '') + (BODA.lugar ? '<span>' + esc(BODA.lugar) + '</span>' : '')) +
+    (total ? '<span>' + total + ' fotografías</span>' : '<span>Subiendo fotografías</span>') + (albumOnly ? '<span>' + AL.length + ' momentos</span>' : '');
+  $('#count').textContent = P.length ? P.length + ' fotos' : '';
+  $('#fotos').hidden = albumOnly;
+  $('#live1').hidden = !BODA.enVivo || !P.length;
+  $('#see').lastChild.textContent = albumOnly ? 'Ver momentos' : 'Ver fotos';
+  $('#see').hidden = $('#all').hidden = !total;
+}
+$('#see').addEventListener('click', () => $(!P.length && AL.length ? '#albums' : '#fotos').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }));
+addPhotos(D.photos);
+layout();
+refreshMeta();
+
+/* ---------- salida de la foto del momento (página de un momento) ---------- */
+if (sub) {
+  const z = zoomIn.el;
+  await Promise.race([slides[0] ? load(slides[0]) : Promise.resolve(), new Promise(r => setTimeout(r, 2500))]);
+  setTimeout(() => {
+    startPage();
+    z.classList.add('out');
+    setTimeout(() => z.remove(), 1900);
+  }, zoomIn.cover ? 350 : 700);
+  $('#backBtn').addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    ss('vsSeen', '1');
+    $('#veil').classList.add('on');
+    setTimeout(() => { location.href = BASE; }, RM ? 0 : 950);
+  });
+  addEventListener('pageshow', ev => { if (ev.persisted) $('#veil').classList.remove('on'); });
+}
+
+/* ---------- en vivo: busca fotos nuevas mientras se suben ---------- */
+const toast = $('#toast');
+let toastT = 0;
+const say = t => { toast.innerHTML = '<i></i>' + esc(t); toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), 4200); };
+let polling = false;
+async function poll() {
+  if (polling || document.hidden) return; polling = true;
+  try {
+    const N = await getData();
+    if (N && N.photos) {
+      const wasEmpty = !P.length;
+      const added = addPhotos(N.photos);
+      const before = AL.reduce((s, a) => s + a.count, 0), newAl = (N.albums || []).filter(a => !AL.some(b => b.id === a.id));
+      renderAlbums(N.albums || [], false);
+      const after = AL.reduce((s, a) => s + a.count, 0);
+      if (added) { layout(); if (cur >= 0) ui(); }
+      setSlides(pickSlides(N));
+      refreshMeta();
+      if (wasEmpty && added && !sub) { /* primera tanda */ }
+      if (newAl.length) say(newAl.length === 1 ? 'Nuevo momento: ' + cap(newAl[0].name) : newAl.length + ' momentos nuevos');
+      else if (added) say(added === 1 ? 'Llegó 1 foto nueva' : 'Llegaron ' + added + ' fotos nuevas');
+      else if (after > before) say((after - before) + ' fotos nuevas en los momentos');
+    }
+  } catch (e) {}
+  polling = false;
+}
+setInterval(poll, BODA.enVivo ? 30000 : 180000);
+if (cached) fresh.then(() => poll()).catch(() => {});
+document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+
+/* ---------- visor ---------- */
+const lb = $('#lb'), stage = $('#stage'), bg = lb.querySelector('.bg');
+const EASE = 'cubic-bezier(.2,.8,.2,1)';
+let cur = -1, curImg = null, busy = false;
+const box = () => { const m = innerWidth < 600; return { x: m ? 0 : 88, y: m ? 64 : 76, w: innerWidth - (m ? 0 : 176), h: innerHeight - (m ? 64 + 64 : 76 + 40) }; };
+function fit(p) { const b = box(); let w = b.w, h = w / p.r; if (h > b.h) { h = b.h; w = h * p.r; } return { x: b.x + (b.w - w) / 2, y: b.y + (b.h - h) / 2, w: w, h: h }; }
+function place(img, r) { img.style.left = r.x + 'px'; img.style.top = r.y + 'px'; img.style.width = r.w + 'px'; img.style.height = r.h + 'px'; }
+function makeImg(p) {
+  const img = new Image();
+  img.alt = p.name; img.draggable = false;
+  img.src = IMG(p.id, THUMB);
+  place(img, fit(p));
+  stage.appendChild(img);
+  lb.classList.add('loading');
+  const hi = new Image();
+  hi.onload = () => {
+    if (img.isConnected) {
+      img.src = hi.src;
+      if (!p.w) { const r = hi.naturalWidth / hi.naturalHeight; if (r && Math.abs(r - p.r) > .02) { p.r = r; place(img, fit(p)); relayoutSoon(); } }
+    }
+    if (P[cur] === p) lb.classList.remove('loading');
+  };
+  hi.src = IMG(p.id, HI());
+  return img;
+}
+function ui() {
+  const p = P[cur];
+  $('#cnt').innerHTML = (cur + 1) + ' <span>/ ' + P.length + '</span>';
+  $('#nm').textContent = p.name;
+  $('#dl').href = DL(p.id);
+  $('#dl').setAttribute('aria-label', 'Descargar ' + p.name);
+  $('#prev').disabled = cur === 0;
+  $('#next').disabled = cur === P.length - 1;
+  [cur - 1, cur + 1, cur + 2].forEach(j => { if (P[j]) new Image().src = IMG(P[j].id, HI()); });
+}
+function open(i) {
+  if (busy) return;
+  busy = true; cur = i;
+  const p = P[i], el = items[i], from = el.getBoundingClientRect();
+  lb.classList.add('on');
+  document.documentElement.style.overflow = 'hidden';
+  stage.replaceChildren();
+  curImg = makeImg(p);
+  const to = fit(p);
+  ui();
+  el.style.visibility = 'hidden';
+  bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: RM ? 0 : 450, easing: 'ease', fill: 'forwards' });
+  curImg.style.transformOrigin = '0 0';
+  curImg.animate([{ transform: 'translate(' + (from.left - to.x) + 'px,' + (from.top - to.y) + 'px) scale(' + from.width / to.w + ',' + from.height / to.h + ')' }, { transform: 'none' }],
+    { duration: RM ? 0 : 650, easing: EASE }).onfinish = () => {
+      el.style.visibility = '';
+      curImg.style.transformOrigin = '50% 50%';
+      lb.classList.add('ready');
+      busy = false;
+      $('#close').focus({ preventScroll: true });
+    };
+}
+function close(fromT) {
+  if (busy || cur < 0) return;
+  busy = true;
+  lb.classList.remove('ready');
+  const p = P[cur], el = items[cur], to = el.getBoundingClientRect(), r = fit(p);
+  const visible = to.bottom > 0 && to.top < innerHeight;
+  curImg.style.transform = '';
+  curImg.style.transformOrigin = '0 0';
+  const start = fromT ? fromT.replace(/translate(X|Y)?\(([^)]*)\)/, (m, ax, v) => ax === 'X' ? 'translate(' + v + ',0)' : ax === 'Y' ? 'translate(0,' + v + ')' : m) : 'none';
+  const kf = visible
+    ? [{ transform: start }, { transform: 'translate(' + (to.left - r.x) + 'px,' + (to.top - r.y) + 'px) scale(' + to.width / r.w + ',' + to.height / r.h + ')' }]
+    : [{ transform: start, opacity: 1 }, { transform: 'translate(' + r.w * .05 + 'px,' + r.h * .05 + 'px) scale(.9)', opacity: 0 }];
+  if (visible) el.style.visibility = 'hidden';
+  bg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: RM ? 0 : 420, easing: 'ease', fill: 'forwards' });
+  curImg.animate(kf, { duration: RM ? 0 : 520, easing: EASE, fill: 'forwards' }).onfinish = () => {
+    el.style.visibility = '';
+    lb.classList.remove('on', 'loading');
+    stage.replaceChildren();
+    document.documentElement.style.overflow = '';
+    busy = false;
+    const f = cur; cur = -1;
+    items[f].focus({ preventScroll: true });
+  };
+}
+function go(d, fromT) {
+  const j = cur + d;
+  if (busy || cur < 0) return;
+  if (!P[j]) { curImg.style.transform = ''; curImg.animate([{ transform: fromT || 'translateX(' + (-d * 18) + 'px)' }, { transform: 'none' }], { duration: RM ? 0 : 350, easing: EASE }); return; }
+  busy = true;
+  const old = curImg;
+  cur = j;
+  curImg = makeImg(P[j]);
+  curImg.style.transformOrigin = '50% 50%';
+  ui();
+  items[j].scrollIntoView({ block: 'center' });
+  const dx = Math.min(innerWidth * .2, 180) * d;
+  old.style.transform = '';
+  old.animate([{ transform: fromT || 'none', opacity: 1 }, { transform: 'translateX(' + (-dx) + 'px) scale(.94)', opacity: 0 }], { duration: RM ? 0 : 420, easing: EASE, fill: 'forwards' }).onfinish = () => old.remove();
+  curImg.animate([{ transform: 'translateX(' + dx + 'px) scale(.94)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: RM ? 0 : 520, easing: EASE }).onfinish = () => { busy = false; };
+}
+$('#close').addEventListener('click', () => close());
+$('#prev').addEventListener('click', () => go(-1));
+$('#next').addEventListener('click', () => go(1));
+addEventListener('keydown', e => {
+  if (cur < 0) return;
+  if (e.key === 'Escape') close();
+  else if (e.key === 'ArrowRight') go(1);
+  else if (e.key === 'ArrowLeft') go(-1);
+});
+addEventListener('resize', () => { if (cur >= 0 && curImg && !busy) place(curImg, fit(P[cur])); });
+
+/* gestos táctiles */
+let sx = null, sy = 0, dx = 0, dy = 0, onImg = false;
+stage.addEventListener('pointerdown', e => {
+  if (busy || cur < 0 || e.button > 0) return;
+  sx = e.clientX; sy = e.clientY; dx = dy = 0; onImg = e.target === curImg;
+  stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener('pointermove', e => {
+  if (sx === null || busy) return;
+  dx = e.clientX - sx; dy = e.clientY - sy;
+  if (Math.abs(dy) > Math.abs(dx) && dy > 0) curImg.style.transform = 'translateY(' + dy + 'px) scale(' + (1 - Math.min(dy / 1600, .15)) + ')';
+  else curImg.style.transform = 'translateX(' + dx + 'px)';
+});
+const endDrag = () => {
+  if (sx === null) return;
+  sx = null;
+  const t = curImg.style.transform;
+  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1, t);
+  else if (dy > 110 && dy > Math.abs(dx)) close(t);
+  else if (Math.abs(dx) < 6 && Math.abs(dy) < 6) { curImg.style.transform = ''; if (!onImg) close(); }
+  else { curImg.style.transform = ''; curImg.animate([{ transform: t }, { transform: 'none' }], { duration: RM ? 0 : 300, easing: EASE }); }
+};
+stage.addEventListener('pointerup', endDrag);
+stage.addEventListener('pointercancel', endDrag);
+})();
+</script>
+</body>
+</html>
