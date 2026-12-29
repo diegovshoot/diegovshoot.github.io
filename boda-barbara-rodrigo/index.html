@@ -112,7 +112,7 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 .sl{position:absolute;inset:0;opacity:0;transition:opacity 2s ease}
 .sl.on{opacity:1}
 .sl img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;will-change:transform}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,32,47,.42) 0,rgba(19,32,47,0) 24%,rgba(19,32,47,0) 42%,rgba(19,32,47,.66) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 55% at 12% 0,rgba(255,238,205,.28),transparent 60%),linear-gradient(180deg,rgba(19,32,47,.42) 0,rgba(19,32,47,0) 24%,rgba(19,32,47,0) 42%,rgba(19,32,47,.66) 100%)}
 .hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(40px,7vw,90px);text-align:center;display:flex;flex-direction:column;align-items:center}
 .kicker{display:inline-flex;align-items:center;gap:14px;font:400 12px var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--acc2);margin-bottom:18px}
 .kicker::before,.kicker::after{content:"";width:28px;height:1px;background:currentColor}
@@ -133,14 +133,21 @@ h1 .amp{font-style:normal;color:var(--acc2);font-weight:300;margin:0 .08em}
 @media(max-width:600px){.top .btn span{display:none}.top .btn{width:40px;padding:0;justify-content:center}.sdots{display:none}.meta{font-size:11px}}
 html,body{overflow-x:hidden;overflow-x:clip}
 @media(max-width:600px){.kicker{letter-spacing:.2em;gap:10px;font-size:11px}.kicker::before,.kicker::after{width:18px}.meta{gap:6px 18px}.meta span+span::before{display:none}}
-/* celular en vertical: la foto va arriba completa y los textos debajo, sin tapar a los novios */
+/* cristal translúcido, estilo Apple */
+.top.solid{background:rgba(248,241,226,.72);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8)}
+.top:not(.solid) .btn{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7)}
+.hero .btn.a{background:rgba(205,191,147,.78);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 24px rgba(19,32,47,.18);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+.hero .btn.o{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+.toast{background:rgba(19,32,47,.58);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7)}
+/* celular en vertical: foto a pantalla completa y un panel de cristal con los textos abajo */
 @media (max-aspect-ratio:3/4){
-  .hero{display:block;height:auto;min-height:0;max-height:none;background:#13202F}
-  #slides{position:relative;inset:auto;height:min(112vw,56svh);overflow:hidden}
-  .hero::after{bottom:auto;height:calc(min(112vw,56svh) + 2px);background:linear-gradient(180deg,rgba(19,32,47,.42) 0,rgba(19,32,47,0) 26%,rgba(19,32,47,0) 72%,#13202F 100%)}
-  .hero .wrap{padding-top:6px;padding-bottom:44px}
-  h1{font-size:clamp(44px,13vw,64px)}
-  .meta{margin:18px 0 24px}
+  .hero .wrap{width:auto;margin:0 12px calc(12px + env(safe-area-inset-bottom));padding:18px 16px 16px;border-radius:30px;background:rgba(255,255,255,.13);-webkit-backdrop-filter:blur(28px) saturate(1.8);backdrop-filter:blur(28px) saturate(1.8);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 24px 60px rgba(8,16,28,.32)}
+  .hero::after{background:radial-gradient(120% 50% at 15% 0,rgba(255,238,205,.3),transparent 60%),linear-gradient(180deg,rgba(19,32,47,.3) 0,rgba(19,32,47,0) 20%,rgba(19,32,47,0) 55%,rgba(19,32,47,.42) 100%)}
+  .hero .kicker{font-size:10px;margin-bottom:10px;letter-spacing:.26em}
+  .hero h1{font-size:clamp(34px,10.4vw,46px);max-width:none;white-space:nowrap}
+  .hero .meta{margin:12px 0 16px;font-size:10.5px;letter-spacing:.12em;gap:4px 14px}
+  .hero .actions{flex-wrap:nowrap;gap:8px;width:100%}
+  .hero .actions .btn{flex:1;justify-content:center;padding:0 8px;height:44px;font-size:11px;letter-spacing:.1em;gap:8px}
 }
 @media (prefers-reduced-motion:reduce){.intro .who,.fade,.zoom .zt *{opacity:1!important;transform:none!important;filter:none!important}}
 
@@ -177,7 +184,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .album::after{counter-increment:al;content:"N\00B0  " counter(al,decimal-leading-zero);position:absolute;top:26px;left:30px;font:italic 400 20px/1 var(--serif);letter-spacing:.14em;color:rgba(255,255,255,.92);text-shadow:0 1px 12px rgba(0,0,0,.4)}
 @media(min-width:1150px){.album:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:21/9}}
 @media(max-width:600px){.album{aspect-ratio:4/3;outline-offset:-10px}.album::after{top:20px;left:24px;font-size:17px}.album div{padding:80px 20px 26px}.album b{font-size:36px}.album small{margin-top:10px;font-size:12px}}
-.album div{position:absolute;inset:auto 0 0;padding:100px 28px 34px;background:linear-gradient(transparent,rgba(25,20,15,.74));color:#fff;text-align:center}
+.album div{position:absolute;inset:auto 0 0;padding:100px 28px 34px;background:linear-gradient(transparent,rgba(19,32,47,.58));color:#fff;text-align:center}
 .album b{display:block;font:italic 400 clamp(36px,4vw,56px)/1.05 var(--serif);text-shadow:0 2px 24px rgba(0,0,0,.35);text-transform:capitalize}
 .album small{display:block;margin-top:12px;font:400 12px var(--sans);letter-spacing:.3em;text-transform:uppercase;opacity:.85}
 .album em{display:inline-block;margin-top:14px;font:400 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;font-style:normal;color:var(--acc2);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .5s var(--ease)}
@@ -357,8 +364,8 @@ const BODA = {
   fecha:    '21 de noviembre 2026',
   lugar:    'El Quincho',             // opcional
   portada:  'SESION EXPRESS',         // opcional: nombre del momento cuyas fotos se usan en la portada (slide del inicio)
-  portadaFoco: {"1CBHjabQZpS0J2_BswBlnxIv8kgyC-udD": [45, 17], "1ytzHfpk1MSuR5ew1vvr1SImpkE9apYPo": [48, 27], "1-phkGVM-GpAIXKD_MJdo9EHKuK2Ry-E4": [46, 30], "1zSguzoC3h-hGulHt8m8zUnyYwweWGxju": [46, 30], "1LLLphV_Wm9dMonhnErbdTT1EMUATGO8e": [57, 32], "1UtVEU1LjGKZs4j5hAOWzDLb95ugxAW7J": [48, 30], "1eE3JXtLjc0XtqoX5H7Rw5EtiRtBR-E_f": [50, 20], "1pfNecfyk_xUCOYIdSmFIn47Id_zz5W8T": [55, 30]}, // centro de las cabezas (x%, y%) en cada foto de la portada: la página lo usa para no cortar a nadie
-  portadaIds: ["1CBHjabQZpS0J2_BswBlnxIv8kgyC-udD", "1ytzHfpk1MSuR5ew1vvr1SImpkE9apYPo", "1-phkGVM-GpAIXKD_MJdo9EHKuK2Ry-E4", "1zSguzoC3h-hGulHt8m8zUnyYwweWGxju", "1LLLphV_Wm9dMonhnErbdTT1EMUATGO8e", "1UtVEU1LjGKZs4j5hAOWzDLb95ugxAW7J", "1eE3JXtLjc0XtqoX5H7Rw5EtiRtBR-E_f", "1pfNecfyk_xUCOYIdSmFIn47Id_zz5W8T"], // fotos elegidas a mano (felices) que se usan mientras ese momento esté vacío
+  portadaFoco: {"1CBHjabQZpS0J2_BswBlnxIv8kgyC-udD": [45, 17], "1ytzHfpk1MSuR5ew1vvr1SImpkE9apYPo": [48, 27], "1zSguzoC3h-hGulHt8m8zUnyYwweWGxju": [46, 30], "1LLLphV_Wm9dMonhnErbdTT1EMUATGO8e": [57, 32], "1UtVEU1LjGKZs4j5hAOWzDLb95ugxAW7J": [48, 30], "1eE3JXtLjc0XtqoX5H7Rw5EtiRtBR-E_f": [50, 20], "1pfNecfyk_xUCOYIdSmFIn47Id_zz5W8T": [55, 30]}, // centro de las cabezas (x%, y%) en cada foto de la portada: la página lo usa para no cortar a nadie
+  portadaIds: ["1CBHjabQZpS0J2_BswBlnxIv8kgyC-udD", "1ytzHfpk1MSuR5ew1vvr1SImpkE9apYPo", "1zSguzoC3h-hGulHt8m8zUnyYwweWGxju", "1LLLphV_Wm9dMonhnErbdTT1EMUATGO8e", "1UtVEU1LjGKZs4j5hAOWzDLb95ugxAW7J", "1eE3JXtLjc0XtqoX5H7Rw5EtiRtBR-E_f", "1pfNecfyk_xUCOYIdSmFIn47Id_zz5W8T"], // fotos elegidas a mano (felices) que se usan mientras ese momento esté vacío
   // Mensaje de agradecimiento. Cada línea en blanco es un párrafo nuevo.
   gracias:  'Gracias por abrirnos las puertas de un día que guardarán para siempre. Fue un privilegio estar ahí, cerca de cada mirada, cada abrazo y cada momento que no se repite.\n\nEsperamos que al recorrer estas fotos vuelvan a sentir lo que vivieron. Las hicimos con todo nuestro cariño.',
   firma:    'Diego',
